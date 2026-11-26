@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ClaudeWatch | Claude Code on your iPhone</title>
-  <meta name="description" content="Follow Claude Code sessions on your iPhone, get local alerts, and send prompts back to your Mac. Free to download with five days of Pro.">
+  <meta name="description" content="Follow Claude Code on iPhone or iPhone Duo. See sessions in Dynamic Island, get local alerts, and send prompts back to your Mac.">
   <meta name="theme-color" content="#131416">
   <meta name="apple-itunes-app" content="app-id=6760924403">
   <meta property="og:type" content="website">
@@ -17,6 +17,7 @@
   <script defer src="/_vercel/speed-insights/script.js"></script>
   <script defer src="landing-i18n.js"></script>
   <script defer src="landing.js"></script>
+  <script defer src="web-demo.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-copy="skip">Skip to content</a>
@@ -28,7 +29,7 @@
         ClaudeWatch
       </a>
       <nav class="nav-links" aria-label="Main menu" data-label="navigation">
-        <a href="#features" data-copy="features">Features</a>
+        <a href="#demo" data-copy="demo_nav">Demo</a>
         <a href="#howto" data-copy="setup">Set up on Mac</a>
         <a href="#pricing" data-copy="pricing">Pricing</a>
       </nav>
@@ -52,13 +53,13 @@
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="product-label" data-copy="product">For Mac + iPhone</p>
-        <h1 id="hero-title"><span data-copy="hero_title">Your Claude Code sessions.</span> <em data-copy="hero_accent">On your iPhone.</em></h1>
-        <p class="hero-description" data-copy="hero_body">Step away from your Mac and stay in the loop. Follow live sessions, get notified when Claude is waiting, and send the next prompt from your iPhone.</p>
+        <h1 id="hero-title"><span data-copy="hero_title">Your Claude Code sessions.</span> <em data-copy="hero_accent">In your Dynamic Island.</em></h1>
+        <p class="hero-description" data-copy="hero_body">See what Claude Code is doing on your iPhone. Get an alert when a session needs you and send your next prompt to your Mac.</p>
         <div class="hero-actions">
           <a class="button button-primary store-link" href="https://apps.apple.com/app/id6760924403">
             <span data-copy="store">Download on the App Store</span><span class="arrow" aria-hidden="true">↗</span>
           </a>
-          <a class="button button-outline" href="#howto" data-copy="setup">Set up on Mac</a>
+          <a class="button button-outline" href="#demo" data-copy="demo_cta">Try the demo</a>
         </div>
         <p class="hero-note" data-copy="hero_note">Free download · 5 days of Pro · Connect over your local Wi-Fi</p>
       </div>
@@ -90,21 +91,163 @@
       </div>
     </section>
 
+    <section class="section product-demo" id="demo" aria-labelledby="demo-title" data-demo data-demo-active="island">
+      <div class="wrap">
+        <header class="demo-intro">
+          <h2 id="demo-title" data-copy="demo_title">Try a Claude Code workflow.</h2>
+          <p data-copy="demo_body">See what happens when Claude needs you, send a sample follow-up, or switch between the two iPhone Duo layouts.</p>
+        </header>
+
+        <div class="demo-shell">
+          <div class="demo-modes" role="group" aria-label="Choose a ClaudeWatch preview" data-label="demo_modes" data-demo-controls hidden>
+            <button type="button" data-demo-target="island" aria-pressed="true">Dynamic Island</button>
+            <button type="button" data-demo-target="remote" aria-pressed="false" data-copy="demo_remote_tab">Remote control</button>
+            <button type="button" data-demo-target="duo" aria-pressed="false">iPhone Duo</button>
+          </div>
+
+          <article class="demo-panel" data-demo-panel="island" data-demo-state="running">
+            <div class="demo-copy">
+              <h3 data-copy="demo_island_title">Codi in your Dynamic Island.</h3>
+              <p data-copy="demo_island_body">See active session counts and the status of your work at a glance. Live Activities also show on the Lock Screen when enabled on supported iPhones.</p>
+              <div class="demo-choices" role="group" aria-label="Simulate session status" data-label="demo_status_group" data-demo-options hidden>
+                <button type="button" data-demo-choice="running" aria-pressed="true" data-copy="demo_running">Running</button>
+                <button type="button" data-demo-choice="waiting" aria-pressed="false" data-copy="demo_waiting">Waiting</button>
+                <button type="button" data-demo-choice="done" aria-pressed="false" data-copy="demo_done">Done</button>
+              </div>
+              <span class="sr-only" role="status" data-demo-announcement></span>
+            </div>
+            <div class="demo-visual island-visual">
+              <div class="demo-visual-tag" data-copy="demo_illustration">Illustrated preview</div>
+              <div class="island-workspace">
+                <div class="island-device" aria-hidden="true">
+                  <div class="island-pill">
+                    <img src="img/demo-codi.webp" width="128" height="116" alt="" decoding="async">
+                    <span class="island-dot"></span>
+                  </div>
+                </div>
+                <div class="island-results">
+                  <div class="island-result" data-demo-result="running">
+                    <span class="island-project">Orbit <span class="state-dot"></span></span>
+                    <strong data-copy="demo_running_message" data-demo-message>Claude is working on your changes.</strong>
+                  </div>
+                  <div class="island-result" data-demo-result="waiting" hidden>
+                    <span class="island-project">Orbit <span class="state-dot"></span></span>
+                    <strong data-copy="demo_waiting_message" data-demo-message>Claude is waiting for your input.</strong>
+                  </div>
+                  <div class="island-result" data-demo-result="done" hidden>
+                    <span class="island-project">Orbit <span class="state-dot"></span></span>
+                    <strong data-copy="demo_done_message" data-demo-message>The session is complete.</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="demo-panel" data-demo-panel="remote" data-demo-state="draft" hidden>
+            <div class="demo-copy">
+              <h3 data-copy="demo_remote_title">Pick up where you left off.</h3>
+              <p data-copy="demo_remote_body">Open an active session and send your next prompt from your iPhone. ClaudeWatch sends it to Claude Code running on your Mac over your local Wi-Fi.</p>
+              <div class="demo-choices" role="group" aria-label="Try a sample follow-up" data-label="demo_prompt_group" data-demo-options hidden>
+                <button type="button" data-demo-choice="draft" aria-pressed="true" data-copy="demo_prompt">View prompt</button>
+                <button type="button" data-demo-choice="reply" aria-pressed="false" data-copy="demo_reply">Simulate send</button>
+              </div>
+              <span class="sr-only" role="status" data-demo-announcement></span>
+            </div>
+            <div class="demo-visual remote-visual">
+              <div class="demo-visual-tag" data-copy="demo_simulated">Simulation</div>
+              <div class="demo-terminal">
+                <div class="terminal-top"><span>Orbit</span><span class="demo-terminal-product">Claude Code</span></div>
+                <div class="demo-terminal-body">
+                  <div class="demo-prompt"><span aria-hidden="true">❯</span><span data-copy="demo_prompt_text">Summarize the changes and suggest the next test.</span></div>
+                  <div class="demo-terminal-response" data-demo-result="draft">
+                    <span data-copy="demo_draft_message" data-demo-message>Sample prompt ready to send.</span>
+                  </div>
+                  <div class="demo-terminal-response" data-demo-result="reply" hidden>
+                    <span data-copy="demo_reply_message" data-demo-message>I updated the session list. Next, test switching projects while a session is running.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="demo-panel" data-demo-panel="duo" data-demo-state="open" hidden>
+            <div class="demo-copy">
+              <h3 data-copy="demo_duo_title">See more on iPhone Duo.</h3>
+              <p data-copy="demo_duo_body">Open iPhone Duo to keep the session list and terminal detail side by side. Fold it to focus on one session on the outer screen.</p>
+              <div class="demo-choices" role="group" aria-label="Choose an iPhone Duo screen" data-label="demo_duo_group" data-demo-options hidden>
+                <button type="button" data-demo-choice="open" aria-pressed="true" data-copy="demo_duo_inner">Inner display</button>
+                <button type="button" data-demo-choice="folded" aria-pressed="false" data-copy="demo_duo_outer">Outer display</button>
+              </div>
+              <span class="sr-only" role="status" data-demo-announcement></span>
+            </div>
+            <div class="demo-visual duo-visual">
+              <div class="demo-visual-tag" data-copy="demo_capture">App screenshots</div>
+              <figure class="duo-display" data-demo-result="open">
+                <img src="img/demo-duo-open.webp" width="1320" height="928" alt="ClaudeWatch on iPhone Duo showing the session list alongside an open terminal" data-alt="demo_duo_open_alt" loading="lazy" decoding="async">
+                <figcaption class="sr-only" data-copy="demo_duo_open_message" data-demo-message>Inner display showing the session list and terminal side by side.</figcaption>
+              </figure>
+              <figure class="duo-display duo-display-folded" data-demo-result="folded" hidden>
+                <img src="img/demo-duo-folded.webp" width="720" height="1048" alt="ClaudeWatch on the iPhone Duo outer screen showing a single terminal session" data-alt="demo_duo_folded_alt" loading="lazy" decoding="async">
+                <figcaption class="sr-only" data-copy="demo_duo_folded_message" data-demo-message>Outer display focused on one terminal session.</figcaption>
+              </figure>
+            </div>
+          </article>
+          <p class="demo-note" data-copy="demo_note">The demo uses sample sessions. ClaudeWatch connects to your Mac after you set it up.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section product-clips" id="videos" aria-labelledby="videos-title">
+      <h2 id="videos-title" data-copy="videos_title">See it in motion.</h2>
+      <div class="clip-grid">
+        <figure class="product-clip">
+          <video controls playsinline preload="none" width="960" height="540" poster="img/demo-island-poster.webp" aria-labelledby="clip-island-title" aria-describedby="clip-island-summary">
+            <source src="img/demo-island.mp4" type="video/mp4">
+          </video>
+          <figcaption>
+            <h3 id="clip-island-title" data-copy="clip_island_title">From Dynamic Island to your session</h3>
+            <p id="clip-island-summary" data-copy="clip_island_summary">An illustration shows Codi while Claude is working and waiting for input, followed by the app’s Remote screen on iPhone.</p>
+          </figcaption>
+        </figure>
+        <figure class="product-clip">
+          <video controls playsinline preload="none" width="960" height="540" poster="img/demo-duo-poster.webp" aria-labelledby="clip-duo-title" aria-describedby="clip-duo-summary">
+            <source src="img/demo-duo.mp4" type="video/mp4">
+          </video>
+          <figcaption>
+            <h3 id="clip-duo-title" data-copy="clip_duo_title">One session, two iPhone Duo displays</h3>
+            <p id="clip-duo-summary" data-copy="clip_duo_summary">App screenshots show the outer display focused on one terminal and the inner display with the session list beside it.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section class="feature-strip" id="features" aria-labelledby="features-title">
       <div class="wrap feature-shell">
-        <h2 id="features-title" data-copy="features_title">Stay with the session when you leave your desk.</h2>
+        <h2 id="features-title" data-copy="features_title">Keep your coding sessions within reach.</h2>
         <div class="features">
           <div>
             <h3 data-copy="feature_live">See what’s running</h3>
-            <p data-copy="feature_live_body">Check your active Claude Code sessions and read recent activity from your iPhone.</p>
+            <p data-copy="feature_live_body">See which projects are active, check the Git branch, and review recent messages and tool calls.</p>
           </div>
           <div>
             <h3 data-copy="feature_alerts">Know when Claude needs you</h3>
-            <p data-copy="feature_alerts_body">Get an alert when a session finishes or pauses for confirmation.</p>
+            <p data-copy="feature_alerts_body">Get local alerts when a session completes or pauses for input, so you can step away and come back when it matters.</p>
           </div>
           <div>
             <h3 data-copy="feature_remote">Keep the work moving</h3>
-            <p data-copy="feature_remote_body">Send a prompt or a quick command back to a session on your Mac.</p>
+            <p data-copy="feature_remote_body">Send a follow-up prompt, start a new session in a project, or stop a running command from your iPhone.</p>
+          </div>
+          <div>
+            <h3 data-copy="feature_duo">Two views on iPhone Duo</h3>
+            <p data-copy="feature_duo_body">Keep the session list visible alongside the detail or terminal when the device is unfolded.</p>
+          </div>
+          <div>
+            <h3 data-copy="feature_usage">Plan around usage limits</h3>
+            <p data-copy="feature_usage_body">See estimated usage for the rolling five-hour window and the week before starting more work.</p>
+          </div>
+          <div>
+            <h3 data-copy="feature_shortcuts">Siri, Shortcuts and widgets</h3>
+            <p data-copy="feature_shortcuts_body">Use Siri Shortcuts to check session status and see active sessions in a Home Screen widget.</p>
           </div>
         </div>
       </div>
