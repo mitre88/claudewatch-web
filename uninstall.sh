@@ -23,6 +23,7 @@ echo ""
 
 # Stop and remove LaunchAgent
 echo -e "  ${BOLD}[1/4]${NC} Stopping server..."
+"$INSTALL_DIR/watch-server.sh" stop >/dev/null 2>&1 || true
 launchctl bootout "gui/$(id -u)/$LAUNCH_AGENT_NAME" 2>/dev/null || true
 rm -f "$LAUNCH_AGENT_PLIST"
 

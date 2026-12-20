@@ -1,0 +1,9 @@
+# Sources and scratch files that should not be published
+/tools
+/content
+/.claude
+/.playwright-mcp
+/hero-qr-*.png
+/get-app-section-final.png
+/qr-section-screenshot.png
+.DS_Store

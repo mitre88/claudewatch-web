@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claude Code Usage Limits: 5-Hour Window and Weekly Cap</title>
+  <meta name="description" content="When the five-hour window starts, when the weekly limit resets, how to see what you have left, and the habits that make your Claude Code usage last.">
+  <meta name="theme-color" content="#131416">
+  <meta name="apple-itunes-app" content="app-id=6760924403">
+  <link rel="canonical" href="https://claudemonitor.app/guides/claude-code-usage-limits/">
+  <link rel="alternate" hreflang="en" href="https://claudemonitor.app/guides/claude-code-usage-limits/">
+  <link rel="alternate" hreflang="es" href="https://claudemonitor.app/es/guias/limites-de-uso-de-claude-code/">
+  <link rel="alternate" hreflang="x-default" href="https://claudemonitor.app/guides/claude-code-usage-limits/">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="ClaudeWatch" href="/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ClaudeWatch">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Claude Code Usage Limits: 5-Hour Window and Weekly Cap">
+  <meta property="og:description" content="When the five-hour window starts, when the weekly limit resets, how to see what you have left, and the habits that make your Claude Code usage last.">
+  <meta property="og:url" content="https://claudemonitor.app/guides/claude-code-usage-limits/">
+  <meta property="og:image" content="https://claudemonitor.app/img/og/en-limits.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="article:published_time" content="2026-12-19">
+  <meta property="article:modified_time" content="2026-12-19">
+  <link rel="stylesheet" href="/landing.css">
+  <link rel="stylesheet" href="/guides.css">
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+  <script defer src="/guides.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://claudemonitor.app/guides/claude-code-usage-limits/#article","headline":"Claude Code usage limits: the two clocks behind them","description":"When the five-hour window starts, when the weekly limit resets, how to see what you have left, and the habits that make your Claude Code usage last.","datePublished":"2026-12-19","dateModified":"2026-12-19","inLanguage":"en","mainEntityOfPage":"https://claudemonitor.app/guides/claude-code-usage-limits/","image":"https://claudemonitor.app/img/og/en-limits.jpg","author":{"@id":"https://claudemonitor.app/#organization"},"publisher":{"@id":"https://claudemonitor.app/#organization"},"citation":["https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work","https://code.claude.com/docs/en/costs","https://code.claude.com/docs/en/interactive-mode#wait-for-a-usage-limit-to-reset","https://code.claude.com/docs/en/statusline","https://www.anthropic.com/claude-opus-5-5"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://claudemonitor.app/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://claudemonitor.app/guides/"},{"@type":"ListItem","position":3,"name":"Claude Code usage limits: the two clocks behind them","item":"https://claudemonitor.app/guides/claude-code-usage-limits/"}]},{"@type":"Organization","@id":"https://claudemonitor.app/#organization","name":"ClaudeWatch","url":"https://claudemonitor.app/","logo":{"@type":"ImageObject","url":"https://claudemonitor.app/img/icon-512.png","width":512,"height":512}}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav-shell">
+      <a class="wordmark" href="/" aria-label="ClaudeWatch"><span class="wordmark-icon" aria-hidden="true">[cw]</span> ClaudeWatch</a>
+      <nav class="nav-links" aria-label="Main menu">
+        <a href="/guides/" aria-current="page">Guides</a>
+        <a href="/guides/tips/">Tips</a>
+        <a href="/news/">News</a>
+        <a href="/#howto">Set up on Mac</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="lang-link" href="/es/guias/limites-de-uso-de-claude-code/" hreflang="es" lang="es">Español</a>
+        <a class="nav-store store-link" href="https://apps.apple.com/app/id6760924403"><span>App Store</span><span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <nav class="wrap crumbs" aria-label="Breadcrumb"><ol><li><a href="/guides/">Guides</a></li><li>Usage</li></ol></nav>
+    <article class="wrap">
+      <header class="article-head">
+        <h1>Claude Code usage limits: the two clocks behind them</h1>
+        <p class="deck">There are two clocks. One starts with your first message. The other belongs to your account and ignores when you start. Knowing which one stopped you tells you what to do next.</p>
+        <p class="meta"><span>Updated <time datetime="2026-12-19">December 19, 2026</time></span><span>3 min read</span><span>Based on the docs for Claude Code 2.1.353</span></p>
+      </header>
+      <div class="article-body">
+        <div class="prose">
+<div class="box box-answer"><p class="box-title">Short answer</p><p>Paid plans have a five-hour limit that starts with your first message and resets in full five hours later. They also have a weekly limit that resets at a fixed time assigned to your account. Claude Code, claude.ai and the desktop app spend from the same two. Run <code>/usage</code> to see both.</p></div>
+<h2 id="the-two-clocks">The two clocks</h2>
+<figure class="clocks">
+<div class="clock">
+<p class="clock-name">Five-hour limit</p>
+<div class="clock-track" role="img" aria-label="Example: a first message at 9:10 AM opens the window, which resets in full at 2:10 PM."><span class="clock-fill"></span><span class="clock-mark" style="--at:0%">9:10 AM<small>first message</small></span><span class="clock-mark clock-end" style="--at:100%">2:10 PM<small>full reset</small></span></div>
+</div>
+<div class="clock">
+<p class="clock-name">Weekly limit</p>
+<div class="clock-track clock-week" role="img" aria-label="The weekly limit resets at the same day and time every week, whatever time you start."><span class="clock-fill"></span><span class="clock-mark" style="--at:0%">Your reset<small>fixed day and time</small></span><span class="clock-mark clock-end" style="--at:100%">Next reset<small>one week later</small></span></div>
+</div>
+<figcaption>The first clock moves with you. The second doesn't.</figcaption>
+</figure>
+<p><strong>The five-hour limit</strong> opens with your first message. If you send it at 9:10 AM, it resets at 2:10 PM. A light prompt at 8:00 AM, on your way to the desk, moves that reset to 1:00 PM, before your afternoon.</p>
+<p><strong>The weekly limit</strong> covers all models and resets on the same day and at the same time every week. It doesn't matter when you subscribed or when you started working. Some plans also have a separate weekly limit for Fable.</p>
+<p>Verified Ultra accounts don't have a five-hour limit.</p>
+<h2 id="see-what-you-have-left">See what you have left</h2>
+<p>Inside Claude Code, run:</p>
+<div class="code" data-wrap><div class="code-bar"><span>Claude Code</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre><code>/usage</code></pre></div>
+<p>It shows your plan's bars and a breakdown of what's using them. To keep both numbers in view, ask for a status line in plain words:</p>
+<div class="code" data-wrap><div class="code-bar"><span>Claude Code</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre><code>/statusline show my five-hour and weekly usage percentages with the time each one resets</code></pre></div>
+<h2 id="why-usage-climbs-when-you-barely-typed">Why usage climbs when you barely typed</h2>
+<p>Claude Code sends the conversation along with each request. A one-line question in a session that has been open all day still carries the whole day. These also add up:</p>
+<ul><li><strong>Coming back after a long break.</strong> The saved context has expired, so your first message processes everything again.</li><li><strong>Subagents and parallel sessions.</strong> Each one makes its own requests. Ten sessions spend about ten times as fast as one.</li><li><strong>Scheduled tasks and loops.</strong> They run while the session looks idle.</li></ul>
+<h2 id="habits-that-make-it-last">Habits that make it last</h2>
+<ol><li><strong>Clear between tasks.</strong> <code>/clear login-fix</code> starts fresh and saves the old conversation under that name, so you can return with <code>/resume</code>.</li><li><strong>Point at the file.</strong> "Add validation to the login function in auth.ts" reads far less than "improve this codebase".</li><li><strong>Plan before big changes.</strong> In plan mode you correct a paragraph instead of paying for a rewrite.</li><li><strong>Stop early.</strong> Press <code>Esc</code> as soon as it goes the wrong way, then <code>/rewind</code> to the last good point.</li><li><strong>Match the model to the job.</strong> Run <code>/model</code> and press <code>s</code> on a lighter model to use it in this session only.</li><li><strong>Compact with a purpose.</strong> <code>/compact focus on the failing tests</code> keeps what you need. It does read the whole conversation once, so <code>/clear</code> is cheaper when you don't need the past.</li></ol>
+<h2 id="when-you-reach-the-limit">When you reach the limit</h2>
+<p>Leave the session open. If you're signed in with a claude.ai plan, Claude Code shows when the limit resets and continues the task by itself at that time. If your Mac slept for more than about half an hour, it waits for you to press Return.</p>
+<p>To go on right away, paid plans can buy usage credits. They're billed apart from your plan, at pay-as-you-go rates.</p>
+<h2 id="what-changed-this-year">What changed this year</h2>
+<p>On September 22, along with Claude Opus 5.5, Anthropic raised the five-hour limits for Pro, Max, Team and seat-based Enterprise plans. It also says it can adjust limits at any time, so trust <code>/usage</code> over any number you read in an article.</p>
+<h2 id="what-claudewatch-shows">What ClaudeWatch shows</h2>
+<p>The usage figures in ClaudeWatch are an estimate. The app counts the messages in your Mac's Claude Code history for the last five hours and the current week. It can't see what you use on claude.ai or on another computer, and it doesn't know your plan's real cap. Use it to pace yourself, and <code>/usage</code> when the exact number matters.</p>
+          <section class="cta" aria-label="ClaudeWatch">
+            <div>
+              <h2>A rough gauge on your iPhone</h2>
+              <p>ClaudeWatch estimates your last five hours and your week from the Claude Code history on your Mac.</p>
+              <a class="button button-dark store-link" href="https://apps.apple.com/app/id6760924403"><span>Download on the App Store</span><span class="arrow" aria-hidden="true">↗</span></a>
+              <small>Free download. 5-day trial, then a paid Pro plan.</small>
+            </div>
+            <img src="/img/preview-home.webp" width="720" height="1565" loading="lazy" decoding="async" alt="">
+          </section>
+          <section class="sources" aria-labelledby="sources">
+            <h2 id="sources">Sources</h2>
+            <ul><li><a href="https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work" rel="noopener">Claude Help Center: How do usage and length limits work?</a></li><li><a href="https://code.claude.com/docs/en/costs" rel="noopener">Claude Code docs: Manage costs effectively</a></li><li><a href="https://code.claude.com/docs/en/interactive-mode#wait-for-a-usage-limit-to-reset" rel="noopener">Claude Code docs: Wait for a usage limit to reset</a></li><li><a href="https://code.claude.com/docs/en/statusline" rel="noopener">Claude Code docs: Customize your status line</a></li><li><a href="https://www.anthropic.com/claude-opus-5-5" rel="noopener">Anthropic: Claude Opus 5.5</a></li></ul>
+          </section>
+        </div>
+        <aside class="toc">
+          <nav aria-label="On this page">
+            <details open>
+              <summary>On this page</summary>
+              <ol>
+            <li><a href="#the-two-clocks">The two clocks</a></li>
+            <li><a href="#see-what-you-have-left">See what you have left</a></li>
+            <li><a href="#why-usage-climbs-when-you-barely-typed">Why usage climbs when you barely typed</a></li>
+            <li><a href="#habits-that-make-it-last">Habits that make it last</a></li>
+            <li><a href="#when-you-reach-the-limit">When you reach the limit</a></li>
+            <li><a href="#what-changed-this-year">What changed this year</a></li>
+            <li><a href="#what-claudewatch-shows">What ClaudeWatch shows</a></li>
+              </ol>
+            </details>
+          </nav>
+        </aside>
+      </div>
+    </article>
+    <section class="related" aria-labelledby="related">
+      <div class="wrap">
+        <h2 id="related">Keep reading</h2>
+        <ul class="rows">
+        <li><a href="/guides/tips/"><span class="key">Tips</span><div><h3>20 Claude Code tips you can use today</h3><p>Short Claude Code tips checked against the official docs: better prompts, shortcuts, lower usage, parallel sessions and prompts from your iPhone.</p></div><span class="time">3 min</span></a></li>
+        <li><a href="/guides/parallel-claude-code-sessions/"><span class="key">Parallel work</span><div><h3>Run several Claude Code sessions without losing track</h3><p>Give each Claude Code session its own worktree and name, run some in the background, and see which one needs you. With commands you can copy.</p></div><span class="time">3 min</span></a></li>
+        <li><a href="/guides/know-when-claude-code-is-waiting/"><span class="key">Alerts</span><div><h3>How to know when Claude Code is waiting for you</h3><p>Find out when Claude Code needs an answer without watching the terminal: a macOS notification hook, a phone push, or an iPhone open on your desk.</p></div><span class="time">4 min</span></a></li>
+      </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-shell">
+      <div>
+        <a class="wordmark" href="/" aria-label="ClaudeWatch"><span class="wordmark-icon" aria-hidden="true">[cw]</span> ClaudeWatch</a>
+        <p>ClaudeWatch is an independent app and is not affiliated with Anthropic.</p>
+      </div>
+      <nav aria-label="Resources">
+        <a href="/guides/">Guides</a>
+        <a href="/news/">News</a>
+        <a href="/support">Support</a>
+        <a href="/privacy">Privacy policy</a>
+        <a href="/terms">Terms</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

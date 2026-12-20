@@ -65,9 +65,8 @@ else
     if command -v curl &>/dev/null; then
         DOWNLOAD_OK=""
         for WATCH_SERVER_URL in \
-            "https://claudewatch-web.vercel.app/watch-server.sh" \
-            "https://claudewatch.app/watch-server.sh" \
-            "https://raw.githubusercontent.com/mitre88/ClaudeWatch/main/watch-server.sh"
+            "https://claudemonitor.app/watch-server.sh" \
+            "https://claudewatch-web.vercel.app/watch-server.sh"
         do
             if curl -fsSL "$WATCH_SERVER_URL" -o "$INSTALL_DIR/watch-server.sh" 2>/dev/null; then
                 DOWNLOAD_OK=1
@@ -120,6 +119,9 @@ CLI_EOF
 
 chmod +x "$CLI_PATH"
 ln -sf "$CLI_PATH" "$USER_BIN_PATH"
+
+# Stop a ClaudeWatch server from an earlier install, so the new version takes its place
+"$INSTALL_DIR/watch-server.sh" stop >/dev/null 2>&1 || true
 
 # --- Step 4: Install LaunchAgent ---
 echo -e "  ${BOLD}[4/6]${NC} Installing LaunchAgent (auto-start on login)..."

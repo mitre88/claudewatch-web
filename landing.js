@@ -1,5 +1,8 @@
 const translations = globalThis.CW_LANDING_COPY ?? {};
 const languagePicker = document.querySelector('#language');
+// /es/ and /fr/ are prebuilt pages. They keep their own language and link to the others.
+const pageLanguage = document.documentElement.dataset.locale;
+const languageHome = { en: '/', es: '/es/', fr: '/fr/' };
 const translatable = [
   ['data-copy', null],
   ['data-alt', 'alt'],
@@ -31,6 +34,11 @@ function showLanguage(language) {
   document.documentElement.lang = language;
   languagePicker.value = language;
 
+  for (const link of document.querySelectorAll('[data-href-es]')) {
+    link.dataset.hrefEn ??= link.getAttribute('href');
+    link.setAttribute('href', language === 'es' ? link.dataset.hrefEs : link.dataset.hrefEn);
+  }
+
   for (const { element, attribute, key, english } of translatable) {
     const copy = translations[language]?.[key] ?? english;
     if (attribute) {
@@ -43,13 +51,21 @@ function showLanguage(language) {
 
 if (Object.keys(translations).length) {
   languagePicker.closest('label').hidden = false;
-  showLanguage(initialLanguage());
+  if (pageLanguage) {
+    languagePicker.value = pageLanguage;
+  } else {
+    showLanguage(initialLanguage());
+  }
   languagePicker.addEventListener('change', () => {
-    showLanguage(languagePicker.value);
     try {
       localStorage.setItem('cw_lang', languagePicker.value);
     } catch {
       // The current page still uses the chosen language when storage is disabled.
+    }
+    if (pageLanguage) {
+      location.href = languageHome[languagePicker.value];
+    } else {
+      showLanguage(languagePicker.value);
     }
   });
 }

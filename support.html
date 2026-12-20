@@ -5,10 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Soporte — ClaudeWatch</title>
   <meta name="description" content="Soporte y preguntas frecuentes para ClaudeWatch. Soluciona problemas de conexión, QR, notificaciones y más.">
+  <link rel="canonical" href="https://claudemonitor.app/support">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <meta property="og:image" content="https://claudemonitor.app/img/og/es-home.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261220">
   <script defer src="/_vercel/insights/script.js"></script>
   <script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
@@ -23,6 +27,7 @@
     <ul class="nav-links">
       <li><a href="/#features">Features</a></li>
       <li><a href="/#howto">How it works</a></li>
+      <li><a href="/guides/">Guides</a></li>
       <li><a href="privacy.html">Privacy</a></li>
       <li><a href="support.html">Support</a></li>
     </ul>
@@ -71,7 +76,7 @@
               <span class="faq-chevron" aria-hidden="true">⌄</span>
             </button>
             <div class="faq-answer">
-              No. ClaudeWatch es una herramienta local que no requiere cuenta, registro ni suscripción. Descarga la app, instala el servidor en tu Mac con un comando y empareja. Eso es todo.
+              No necesitas cuenta ni registro. La app se descarga gratis e incluye una prueba de 5 días. Para seguir usándola después, elige un plan Pro de pago: mensual, anual o de por vida.
             </div>
           </div>
 
@@ -81,7 +86,7 @@
               <span class="faq-chevron" aria-hidden="true">⌄</span>
             </button>
             <div class="faq-answer">
-              No. ClaudeWatch establece una conexión directa entre tu iPhone y tu Mac dentro de tu red WiFi. No existe ningún servidor en la nube. Todo el tráfico de datos permanece en tu red local.
+              ClaudeWatch conecta tu iPhone directamente con tu Mac dentro de tu red WiFi, sin ningún servidor nuestro en la nube. Claude Code, en tu Mac, sigue comunicándose con Anthropic como siempre.
             </div>
           </div>
 
@@ -91,7 +96,7 @@
               <span class="faq-chevron" aria-hidden="true">⌄</span>
             </button>
             <div class="faq-answer">
-              ClaudeWatch requiere iOS 16 o posterior. El Dynamic Island está disponible en iPhone 14 Pro, 14 Pro Max y todos los modelos posteriores con Dynamic Island.
+              ClaudeWatch requiere iOS 17 o posterior. El Dynamic Island está disponible en iPhone 14 Pro, 14 Pro Max y todos los modelos posteriores con Dynamic Island.
             </div>
           </div>
 
@@ -101,7 +106,7 @@
               <span class="faq-chevron" aria-hidden="true">⌄</span>
             </button>
             <div class="faq-answer">
-              El servidor de ClaudeWatch es un script de shell compatible con macOS 12 Monterey y posterior. Requiere que tengas Claude Code instalado en tu Mac. El servidor se instala en ~/Library/Application Support/ClaudeWatch/ y puede configurarse para iniciarse automáticamente con tu Mac.
+              El servidor de ClaudeWatch es un script de shell compatible con macOS 12 Monterey y posterior. Requiere que tengas Claude Code instalado en tu Mac. El servidor se instala en ~/Library/ClaudeWatch/ y se inicia solo cuando entras a tu sesión de Mac.
             </div>
           </div>
 
@@ -111,7 +116,7 @@
               <span class="faq-chevron" aria-hidden="true">⌄</span>
             </button>
             <div class="faq-answer">
-              Actualmente ClaudeWatch admite un dispositivo iPhone emparejado por Mac a la vez. El soporte para múltiples dispositivos está planificado para una versión futura.
+              Sí. Escanea el mismo código QR con cada iPhone. Para desconectarlos a todos y crear un código nuevo, ejecuta <code style="font-family:var(--font-mono);font-size:0.82em;">~/Library/ClaudeWatch/claudewatch reset</code>.
             </div>
           </div>
 
@@ -146,13 +151,22 @@
         <div class="troubleshoot-grid">
 
           <div class="troubleshoot-card">
-            <h4>🔍 El servidor no aparece en la app</h4>
+            <h4>🔑 Actualiza el servidor a la versión 2.1</h4>
+            <ul class="steps-list">
+              <li data-step="1">Revisa cuál tienes con <code style="font-family:var(--font-mono);font-size:0.82em;">~/Library/ClaudeWatch/claudewatch <span style="white-space:nowrap;">--version</span></code>. Si es anterior a la 2.1, vuelve a correr el instalador: <code style="font-family:var(--font-mono);font-size:0.82em;">curl -fsSL https://claudewatch-web.vercel.app/install.sh | bash</code>.</li>
+              <li data-step="2">Escanea el código QR una vez más. La 2.1 crea un código nuevo y el anterior deja de funcionar.</li>
+              <li data-step="3">Desde la 2.1 tu iPhone sigue vinculado aunque reinicies la Mac, así que no tendrás que repetirlo.</li>
+            </ul>
+          </div>
+
+          <div class="troubleshoot-card">
+            <h4>🔍 La app no encuentra tu Mac</h4>
             <ul class="steps-list">
               <li data-step="1">Verifica que tu iPhone y tu Mac estén en la misma red WiFi.</li>
-              <li data-step="2">En tu Mac ejecuta <code style="font-family:var(--font-mono);font-size:0.82em;">~/Library/ClaudeWatch/claudewatch link</code>. Ese comando levanta el servidor si hace falta y reabre la página de pairing.</li>
+              <li data-step="2">En tu Mac ejecuta <code style="font-family:var(--font-mono);font-size:0.82em;">~/Library/ClaudeWatch/claudewatch link</code>. Ese comando inicia el servidor si hace falta y abre la página con el código QR. Escanéalo con la app.</li>
               <li data-step="3">Si ese comando no existe, vuelve a correr la instalación con <code style="font-family:var(--font-mono);font-size:0.82em;">curl -fsSL https://claudewatch-web.vercel.app/install.sh | bash</code>. Pégalo completo y no uses <code style="font-family:var(--font-mono);font-size:0.82em;">sudo</code>.</li>
               <li data-step="4">Revisa que el firewall de tu Mac no esté bloqueando el puerto 7432 (Preferencias del Sistema &gt; Seguridad y Privacidad &gt; Firewall).</li>
-              <li data-step="5">Reinicia la búsqueda en la app arrastrando hacia abajo en la lista de dispositivos.</li>
+              <li data-step="5">Si ya habías vinculado este iPhone, abre Conectar y toca tu Mac cuando aparezca. La primera vez siempre se necesita el código QR.</li>
             </ul>
           </div>
 
@@ -172,8 +186,8 @@
               <li data-step="1">Verifica que hayas concedido permisos de cámara a ClaudeWatch en Ajustes > ClaudeWatch > Cámara.</li>
               <li data-step="2">Asegúrate de que haya buena iluminación y que el QR esté completamente visible en el visor.</li>
               <li data-step="3">Intenta limpiar la pantalla de tu Mac y alejar ligeramente el iPhone.</li>
-              <li data-step="4">Como alternativa, usa la opción "Ingresar IP manualmente" en la pantalla de emparejamiento.</li>
-              <li data-step="5">Si necesitas un QR nuevo, vuelve a abrir pairing con <code style="font-family:var(--font-mono);font-size:0.82em;">~/Library/ClaudeWatch/claudewatch link</code>.</li>
+              <li data-step="4">También puedes abrir Configuración Manual en la pantalla Conectar y escribir la IP, el puerto y el token que muestra la página de tu Mac.</li>
+              <li data-step="5">Para volver a ver el código QR, ejecuta <code style="font-family:var(--font-mono);font-size:0.82em;">~/Library/ClaudeWatch/claudewatch link</code>.</li>
             </ul>
           </div>
 
@@ -183,16 +197,16 @@
               <li data-step="1">Ve a Ajustes > Notificaciones > ClaudeWatch y asegúrate de que las notificaciones estén habilitadas.</li>
               <li data-step="2">Verifica que No Molestar o Enfoque no estén silenciando las notificaciones de ClaudeWatch.</li>
               <li data-step="3">En la app, revisa Ajustes > Notificaciones y asegúrate de que los tipos de alerta deseados estén activados.</li>
-              <li data-step="4">Fuerza el cierre de la app y vuelve a abrirla para restablecer la conexión WebSocket.</li>
+              <li data-step="4">Deja ClaudeWatch abierta en pantalla. iOS pausa la conexión con tu Mac cuando sales de la app. Para que detecte si una sesión terminó o espera tu respuesta, instala en tu Mac la app gratuita <a href="https://github.com/usedhonda/cc-status-bar" target="_blank" rel="noopener">CC Status Bar</a>.</li>
             </ul>
           </div>
 
           <div class="troubleshoot-card">
             <h4>⚡ El servidor no inicia al encender el Mac</h4>
             <ul class="steps-list">
-              <li data-step="1">Ejecuta <code style="font-family:var(--font-mono);font-size:0.82em;">claudewatch install-launchagent</code> para instalar el inicio automático.</li>
+              <li data-step="1">Vuelve a correr el instalador, que configura el inicio automático: <code style="font-family:var(--font-mono);font-size:0.82em;">curl -fsSL https://claudewatch-web.vercel.app/install.sh | bash</code>.</li>
               <li data-step="2">Verifica que el agente esté registrado: <code style="font-family:var(--font-mono);font-size:0.82em;">launchctl list | grep claudewatch</code>.</li>
-              <li data-step="3">Si ves un código de error diferente a 0, revisa los logs en <code style="font-family:var(--font-mono);font-size:0.82em;">~/Library/Logs/ClaudeWatch/</code>.</li>
+              <li data-step="3">Si ves un código de error diferente a 0, revisa los logs en <code style="font-family:var(--font-mono);font-size:0.82em;">/tmp/claudewatch-server.err</code>.</li>
             </ul>
           </div>
 
@@ -217,18 +231,10 @@
           <div>
             <h3 style="margin-bottom:8px;">Soporte por correo</h3>
             <p style="font-size:0.92rem; margin-bottom:12px;">Para bugs, preguntas técnicas o sugerencias:</p>
-            <a href="mailto:support@claudewatch.app" class="btn-primary" style="display:inline-flex;">support@claudewatch.app</a>
+            <a href="mailto:bedr10_capacitacion@hotmail.com" class="btn-primary" style="display:inline-flex;">bedr10_capacitacion@hotmail.com</a>
           </div>
         </div>
 
-        <div class="contact-card" style="margin-top:16px;">
-          <span class="contact-icon" aria-hidden="true">🐙</span>
-          <div>
-            <h3 style="margin-bottom:8px;">GitHub Issues</h3>
-            <p style="font-size:0.92rem; margin-bottom:12px;">Para reportar bugs o solicitar funciones, abre un issue en GitHub:</p>
-            <a href="https://github.com/mitre88/claudewatch/issues" target="_blank" rel="noopener" class="btn-secondary" style="display:inline-flex;">Abrir un Issue</a>
-          </div>
-        </div>
 
       </div>
 
@@ -246,7 +252,7 @@
               <span class="faq-chevron" aria-hidden="true">⌄</span>
             </button>
             <div class="faq-answer">
-              No. ClaudeWatch is a local tool that requires no account, registration, or subscription. Download the app, install the server on your Mac with one command, and pair. That's it.
+              You don't need an account. The app is free to download and includes a 5-day trial. To keep using it afterwards, choose a paid Pro plan: monthly, annual or lifetime.
             </div>
           </div>
 
@@ -256,7 +262,7 @@
               <span class="faq-chevron" aria-hidden="true">⌄</span>
             </button>
             <div class="faq-answer">
-              No. ClaudeWatch establishes a direct connection between your iPhone and your Mac within your WiFi network. There is no cloud server. All data traffic remains on your local network.
+              ClaudeWatch connects your iPhone straight to your Mac within your WiFi network, with no cloud server of ours. Claude Code, on your Mac, keeps talking to Anthropic as it always does.
             </div>
           </div>
 
@@ -266,7 +272,7 @@
               <span class="faq-chevron" aria-hidden="true">⌄</span>
             </button>
             <div class="faq-answer">
-              ClaudeWatch requires iOS 16 or later. The Dynamic Island feature is available on iPhone 14 Pro, 14 Pro Max, and all subsequent models with a Dynamic Island.
+              ClaudeWatch requires iOS 17 or later. The Dynamic Island feature is available on iPhone 14 Pro, 14 Pro Max, and all subsequent models with a Dynamic Island.
             </div>
           </div>
 
@@ -276,7 +282,7 @@
               <span class="faq-chevron" aria-hidden="true">⌄</span>
             </button>
             <div class="faq-answer">
-              The ClaudeWatch server is a shell script compatible with macOS 12 Monterey and later. It requires Claude Code to be installed on your Mac. The server installs into ~/Library/Application Support/ClaudeWatch/ and can be configured to start automatically with your Mac.
+              The ClaudeWatch server is a shell script compatible with macOS 12 Monterey and later. It requires Claude Code to be installed on your Mac. The server installs into ~/Library/ClaudeWatch/ and starts on its own when you log in to your Mac.
             </div>
           </div>
 
@@ -286,7 +292,7 @@
               <span class="faq-chevron" aria-hidden="true">⌄</span>
             </button>
             <div class="faq-answer">
-              Currently ClaudeWatch supports one paired iPhone per Mac at a time. Support for multiple devices is planned for a future release.
+              Yes. Scan the same QR code with each iPhone. To disconnect them all and create a new code, run <code style="font-family:var(--font-mono);font-size:0.82em;">~/Library/ClaudeWatch/claudewatch reset</code>.
             </div>
           </div>
 
@@ -320,13 +326,22 @@
         <div class="troubleshoot-grid">
 
           <div class="troubleshoot-card">
-            <h4>🔍 Server not appearing in app</h4>
+            <h4>🔑 Update the server to version 2.1</h4>
+            <ul class="steps-list">
+              <li data-step="1">Check yours with <code style="font-family:var(--font-mono);font-size:0.82em;">~/Library/ClaudeWatch/claudewatch <span style="white-space:nowrap;">--version</span></code>. If it is older than 2.1, run the installer again: <code style="font-family:var(--font-mono);font-size:0.82em;">curl -fsSL https://claudewatch-web.vercel.app/install.sh | bash</code>.</li>
+              <li data-step="2">Scan the QR code once more. Version 2.1 creates a new code and the old one stops working.</li>
+              <li data-step="3">From version 2.1 your iPhone stays paired when the Mac restarts, so you won't need to do this again.</li>
+            </ul>
+          </div>
+
+          <div class="troubleshoot-card">
+            <h4>🔍 The app can't find your Mac</h4>
             <ul class="steps-list">
               <li data-step="1">Verify your iPhone and Mac are on the same WiFi network.</li>
-              <li data-step="2">On your Mac run <code style="font-family:var(--font-mono);font-size:0.82em;">~/Library/ClaudeWatch/claudewatch link</code>. That command starts the server if needed and reopens the pairing page.</li>
+              <li data-step="2">On your Mac run <code style="font-family:var(--font-mono);font-size:0.82em;">~/Library/ClaudeWatch/claudewatch link</code>. That command starts the server if needed and opens the page with the QR code. Scan it with the app.</li>
               <li data-step="3">If that command is missing, rerun the installer with <code style="font-family:var(--font-mono);font-size:0.82em;">curl -fsSL https://claudewatch-web.vercel.app/install.sh | bash</code>. Paste it exactly and do not use <code style="font-family:var(--font-mono);font-size:0.82em;">sudo</code>.</li>
               <li data-step="4">Check that your Mac's firewall isn't blocking port 7432 (System Preferences &gt; Security &amp; Privacy &gt; Firewall).</li>
-              <li data-step="5">Restart the search in the app by pulling down on the device list.</li>
+              <li data-step="5">If you already paired this iPhone, open Connect and tap your Mac when it appears. The first time always needs the QR code.</li>
             </ul>
           </div>
 
@@ -346,8 +361,8 @@
               <li data-step="1">Check that you've granted camera permission to ClaudeWatch in Settings > ClaudeWatch > Camera.</li>
               <li data-step="2">Make sure there is good lighting and the QR is fully visible in the viewfinder.</li>
               <li data-step="3">Try cleaning your Mac screen and holding the iPhone slightly further away.</li>
-              <li data-step="4">As an alternative, use the "Enter IP manually" option on the pairing screen.</li>
-              <li data-step="5">If you need a fresh QR, reopen pairing with <code style="font-family:var(--font-mono);font-size:0.82em;">~/Library/ClaudeWatch/claudewatch link</code>.</li>
+              <li data-step="4">You can also open Manual Setup on the Connect screen and type the IP address, port and token shown on your Mac's page.</li>
+              <li data-step="5">To see the QR code again, run <code style="font-family:var(--font-mono);font-size:0.82em;">~/Library/ClaudeWatch/claudewatch link</code>.</li>
             </ul>
           </div>
 
@@ -357,16 +372,16 @@
               <li data-step="1">Go to Settings > Notifications > ClaudeWatch and make sure notifications are enabled.</li>
               <li data-step="2">Check that Focus or Do Not Disturb modes aren't silencing ClaudeWatch notifications.</li>
               <li data-step="3">In the app, check Settings > Notifications and make sure desired alert types are toggled on.</li>
-              <li data-step="4">Force-quit the app and reopen it to reestablish the WebSocket connection.</li>
+              <li data-step="4">Keep ClaudeWatch open on screen. iOS pauses the connection to your Mac when you leave the app. To let it detect that a session finished or is waiting for you, install the free <a href="https://github.com/usedhonda/cc-status-bar" target="_blank" rel="noopener">CC Status Bar</a> app on your Mac.</li>
             </ul>
           </div>
 
           <div class="troubleshoot-card">
             <h4>⚡ Server doesn't start on Mac boot</h4>
             <ul class="steps-list">
-              <li data-step="1">Run <code style="font-family:var(--font-mono);font-size:0.82em;">claudewatch install-launchagent</code> to install auto-start.</li>
+              <li data-step="1">Run the installer again. It sets up auto-start: <code style="font-family:var(--font-mono);font-size:0.82em;">curl -fsSL https://claudewatch-web.vercel.app/install.sh | bash</code>.</li>
               <li data-step="2">Verify the agent is registered: <code style="font-family:var(--font-mono);font-size:0.82em;">launchctl list | grep claudewatch</code>.</li>
-              <li data-step="3">If you see an error code other than 0, check logs at <code style="font-family:var(--font-mono);font-size:0.82em;">~/Library/Logs/ClaudeWatch/</code>.</li>
+              <li data-step="3">If you see an error code other than 0, check logs at <code style="font-family:var(--font-mono);font-size:0.82em;">/tmp/claudewatch-server.err</code>.</li>
             </ul>
           </div>
 
@@ -390,18 +405,10 @@
           <div>
             <h3 style="margin-bottom:8px;">Email Support</h3>
             <p style="font-size:0.92rem; margin-bottom:12px;">For bugs, technical questions, or suggestions:</p>
-            <a href="mailto:support@claudewatch.app" class="btn-primary" style="display:inline-flex;">support@claudewatch.app</a>
+            <a href="mailto:bedr10_capacitacion@hotmail.com" class="btn-primary" style="display:inline-flex;">bedr10_capacitacion@hotmail.com</a>
           </div>
         </div>
 
-        <div class="contact-card" style="margin-top:16px;">
-          <span class="contact-icon" aria-hidden="true">🐙</span>
-          <div>
-            <h3 style="margin-bottom:8px;">GitHub Issues</h3>
-            <p style="font-size:0.92rem; margin-bottom:12px;">To report bugs or request features, open an issue on GitHub:</p>
-            <a href="https://github.com/mitre88/claudewatch/issues" target="_blank" rel="noopener" class="btn-secondary" style="display:inline-flex;">Open an Issue</a>
-          </div>
-        </div>
 
       </div>
 
@@ -419,7 +426,7 @@
               <span class="faq-chevron" aria-hidden="true">⌄</span>
             </button>
             <div class="faq-answer">
-              Non. ClaudeWatch est un outil local qui ne nécessite ni compte, ni inscription, ni abonnement. Téléchargez l'application, installez le serveur sur votre Mac avec une commande et associez. C'est tout.
+              Aucun compte n'est nécessaire. L'app se télécharge gratuitement et comprend un essai de 5 jours. Pour continuer ensuite, choisissez un forfait Pro payant : mensuel, annuel ou à vie.
             </div>
           </div>
 
@@ -429,7 +436,7 @@
               <span class="faq-chevron" aria-hidden="true">⌄</span>
             </button>
             <div class="faq-answer">
-              Non. ClaudeWatch établit une connexion directe entre votre iPhone et votre Mac au sein de votre réseau WiFi. Il n'existe pas de serveur cloud. Tout le trafic de données reste sur votre réseau local.
+              ClaudeWatch relie directement votre iPhone à votre Mac au sein de votre réseau WiFi, sans aucun serveur cloud de notre part. Claude Code, sur votre Mac, continue de communiquer avec Anthropic comme d'habitude.
             </div>
           </div>
 
@@ -439,7 +446,7 @@
               <span class="faq-chevron" aria-hidden="true">⌄</span>
             </button>
             <div class="faq-answer">
-              ClaudeWatch nécessite iOS 16 ou ultérieur. La fonctionnalité Dynamic Island est disponible sur l'iPhone 14 Pro, 14 Pro Max et tous les modèles ultérieurs dotés d'un Dynamic Island.
+              ClaudeWatch nécessite iOS 17 ou ultérieur. La fonctionnalité Dynamic Island est disponible sur l'iPhone 14 Pro, 14 Pro Max et tous les modèles ultérieurs dotés d'un Dynamic Island.
             </div>
           </div>
 
@@ -449,7 +456,7 @@
               <span class="faq-chevron" aria-hidden="true">⌄</span>
             </button>
             <div class="faq-answer">
-              Le serveur ClaudeWatch est un script shell compatible avec macOS 12 Monterey et ultérieur. Il nécessite que Claude Code soit installé sur votre Mac. Le serveur s'installe dans ~/Library/Application Support/ClaudeWatch/ et peut être configuré pour démarrer automatiquement avec votre Mac.
+              Le serveur ClaudeWatch est un script shell compatible avec macOS 12 Monterey et ultérieur. Il nécessite que Claude Code soit installé sur votre Mac. Le serveur s'installe dans ~/Library/ClaudeWatch/ et démarre tout seul à l'ouverture de votre session Mac.
             </div>
           </div>
 
@@ -459,7 +466,7 @@
               <span class="faq-chevron" aria-hidden="true">⌄</span>
             </button>
             <div class="faq-answer">
-              Actuellement, ClaudeWatch prend en charge un iPhone jumelé par Mac à la fois. Le support pour plusieurs appareils est prévu pour une version future.
+              Oui. Scannez le même code QR avec chaque iPhone. Pour les déconnecter tous et créer un nouveau code, exécutez <code style="font-family:var(--font-mono);font-size:0.82em;">~/Library/ClaudeWatch/claudewatch reset</code>.
             </div>
           </div>
 
@@ -493,13 +500,22 @@
         <div class="troubleshoot-grid">
 
           <div class="troubleshoot-card">
-            <h4>🔍 Le serveur n'apparaît pas</h4>
+            <h4>🔑 Mettez le serveur à jour vers la version 2.1</h4>
+            <ul class="steps-list">
+              <li data-step="1">Vérifiez la vôtre avec <code style="font-family:var(--font-mono);font-size:0.82em;">~/Library/ClaudeWatch/claudewatch <span style="white-space:nowrap;">--version</span></code>. Si elle est antérieure à la 2.1, relancez l'installation : <code style="font-family:var(--font-mono);font-size:0.82em;">curl -fsSL https://claudewatch-web.vercel.app/install.sh | bash</code>.</li>
+              <li data-step="2">Scannez le code QR une nouvelle fois. La 2.1 crée un nouveau code et l'ancien cesse de fonctionner.</li>
+              <li data-step="3">À partir de la 2.1, votre iPhone reste associé après un redémarrage du Mac : vous n'aurez plus à le refaire.</li>
+            </ul>
+          </div>
+
+          <div class="troubleshoot-card">
+            <h4>🔍 L'application ne trouve pas votre Mac</h4>
             <ul class="steps-list">
               <li data-step="1">Vérifiez que votre iPhone et votre Mac sont sur le même réseau WiFi.</li>
-              <li data-step="2">Sur votre Mac, exécutez <code style="font-family:var(--font-mono);font-size:0.82em;">~/Library/ClaudeWatch/claudewatch link</code>. Cette commande démarre le serveur si nécessaire et rouvre la page de jumelage.</li>
+              <li data-step="2">Sur votre Mac, exécutez <code style="font-family:var(--font-mono);font-size:0.82em;">~/Library/ClaudeWatch/claudewatch link</code>. Cette commande démarre le serveur si nécessaire et ouvre la page du code QR. Scannez-le avec l'application.</li>
               <li data-step="3">Si cette commande n'existe pas, relancez l'installation avec <code style="font-family:var(--font-mono);font-size:0.82em;">curl -fsSL https://claudewatch-web.vercel.app/install.sh | bash</code>. Collez-la entière et n'utilisez pas <code style="font-family:var(--font-mono);font-size:0.82em;">sudo</code>.</li>
               <li data-step="4">Vérifiez que le pare-feu de votre Mac ne bloque pas le port 7432.</li>
-              <li data-step="5">Relancez la recherche dans l'application en tirant vers le bas.</li>
+              <li data-step="5">Si cet iPhone est déjà associé, ouvrez Connect et touchez votre Mac lorsqu'il apparaît. La première fois, le code QR est toujours nécessaire.</li>
             </ul>
           </div>
 
@@ -519,8 +535,8 @@
               <li data-step="1">Vérifiez que vous avez accordé la permission d'accès à la caméra dans Réglages > ClaudeWatch > Caméra.</li>
               <li data-step="2">Assurez-vous d'une bonne luminosité et que le QR est entièrement visible.</li>
               <li data-step="3">Nettoyez l'écran de votre Mac et éloignez légèrement l'iPhone.</li>
-              <li data-step="4">Utilisez l'option "Saisir l'IP manuellement" sur l'écran de jumelage.</li>
-              <li data-step="5">Si vous avez besoin d'un nouveau QR, rouvrez le jumelage avec <code style="font-family:var(--font-mono);font-size:0.82em;">~/Library/ClaudeWatch/claudewatch link</code>.</li>
+              <li data-step="4">Vous pouvez aussi ouvrir Manual Setup sur l'écran Connect et saisir l'adresse IP, le port et le token affichés sur la page de votre Mac.</li>
+              <li data-step="5">Pour revoir le code QR, exécutez <code style="font-family:var(--font-mono);font-size:0.82em;">~/Library/ClaudeWatch/claudewatch link</code>.</li>
             </ul>
           </div>
 
@@ -530,7 +546,7 @@
               <li data-step="1">Allez dans Réglages > Notifications > ClaudeWatch et activez les notifications.</li>
               <li data-step="2">Vérifiez que Concentration ou Ne pas déranger ne silencient pas ClaudeWatch.</li>
               <li data-step="3">Dans l'application, vérifiez Réglages > Notifications et activez les types d'alertes souhaités.</li>
-              <li data-step="4">Forcez la fermeture de l'app et rouvrez-la.</li>
+              <li data-step="4">Gardez ClaudeWatch ouverte à l'écran. iOS suspend la connexion au Mac quand vous quittez l'app. Pour qu'elle détecte qu'une session est terminée ou vous attend, installez sur votre Mac l'app gratuite <a href="https://github.com/usedhonda/cc-status-bar" target="_blank" rel="noopener">CC Status Bar</a>.</li>
             </ul>
           </div>
 
@@ -544,18 +560,10 @@
           <div>
             <h3 style="margin-bottom:8px;">Support par e-mail</h3>
             <p style="font-size:0.92rem; margin-bottom:12px;">Pour les bugs, questions techniques ou suggestions :</p>
-            <a href="mailto:support@claudewatch.app" class="btn-primary" style="display:inline-flex;">support@claudewatch.app</a>
+            <a href="mailto:bedr10_capacitacion@hotmail.com" class="btn-primary" style="display:inline-flex;">bedr10_capacitacion@hotmail.com</a>
           </div>
         </div>
 
-        <div class="contact-card" style="margin-top:16px;">
-          <span class="contact-icon" aria-hidden="true">🐙</span>
-          <div>
-            <h3 style="margin-bottom:8px;">GitHub Issues</h3>
-            <p style="font-size:0.92rem; margin-bottom:12px;">Pour signaler des bugs ou demander des fonctionnalités :</p>
-            <a href="https://github.com/mitre88/claudewatch/issues" target="_blank" rel="noopener" class="btn-secondary" style="display:inline-flex;">Ouvrir un Issue</a>
-          </div>
-        </div>
 
       </div>
 
@@ -586,7 +594,7 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=20261220"></script>
   <script>
     function applySupportLang(lang) {
       const blocks = ['es', 'en', 'fr'];
@@ -595,12 +603,13 @@
           el.classList.toggle('hidden', l !== lang);
         });
       });
+      document.title = document.querySelector(`h1 .support-${lang}`).textContent + ' — ClaudeWatch';
       // Re-init FAQ for newly visible items
       initFAQ && initFAQ();
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      const savedLang = localStorage.getItem('cw_lang') || 'es';
+      const savedLang = currentLang;
       applySupportLang(savedLang);
 
       document.querySelectorAll('.lang-btn').forEach(btn => {

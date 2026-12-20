@@ -1,5 +1,5 @@
 #!/bin/bash
-# ClaudeWatch Server v2.0 — Production CLI
+# ClaudeWatch Server v2.1 — Production CLI
 # Monitors real Claude Code sessions from ~/.claude/ and serves status + remote control.
 # Generates a secure QR code for pairing.
 #
@@ -8,7 +8,7 @@
 #   - Remote command execution via claude CLI (stream-json mode)
 #   - Session history with message counts, tool calls, git branches
 #   - Hook-based real-time event tracking
-#   - Secure token authentication
+#   - Pairing with a QR code shown on this Mac
 #
 # INSTALL:
 #   brew install qrencode  (optional, for QR display)
@@ -19,6 +19,8 @@
 #   claudewatch                     # Start server
 #   claudewatch link                # Re-open the pairing flow
 #   claudewatch pair                # Alias for "link"
+#   claudewatch reset               # Disconnect every iPhone and create a new code
+#   claudewatch stop                # Stop the server
 #   claudewatch --port 8080         # Start server on custom port
 #   claudewatch --install-hooks     # Install Claude Code hooks
 #   claudewatch --help              # Show help
@@ -30,7 +32,7 @@ set -e
 # ============================================================
 
 PORT="${CLAUDEWATCH_PORT:-7432}"
-VERSION="2.0.0"
+VERSION="2.1.0"
 CLAUDE_DIR="${HOME}/.claude"
 HOOKS_DIR="${CLAUDE_DIR}/hooks"
 CONN_FILE="${HOME}/.claudewatch_connection"
@@ -54,6 +56,8 @@ print_help() {
     echo "  claudewatch qr [--no-open] [--port PORT]"
     echo "  claudewatch status [--port PORT]"
     echo "  claudewatch restart [--no-open] [--port PORT]"
+    echo "  claudewatch reset [--no-open] [--port PORT]"
+    echo "  claudewatch stop [--port PORT]"
     echo ""
     echo "Commands:"
     echo "  serve, start         Start the local ClaudeWatch server (default)"
@@ -61,6 +65,8 @@ print_help() {
     echo "  qr                   Alias for 'link'"
     echo "  status               Show whether the local server is reachable"
     echo "  restart              Restart the local server, then reopen pairing"
+    echo "  reset                Disconnect every iPhone and create a new pairing code"
+    echo "  stop                 Stop the server until you link again or log in"
     echo ""
     echo "Options:"
     echo "  --port, -p PORT      Set server port (default: 7432)"
@@ -96,6 +102,14 @@ if [[ $# -gt 0 ]]; then
             ;;
         restart)
             COMMAND="restart"
+            shift
+            ;;
+        reset|unpair)
+            COMMAND="reset"
+            shift
+            ;;
+        stop)
+            COMMAND="stop"
             shift
             ;;
         help)
@@ -217,9 +231,33 @@ load_connection_details() {
     fi
 }
 
-generate_session_token() {
-    TOKEN=$(openssl rand -hex 16 2>/dev/null || head -c 32 /dev/urandom | xxd -p | head -c 32)
-    echo "{\"token\":\"${TOKEN}\",\"port\":${PORT}}" > "$CONN_FILE"
+# The pairing code survives restarts, so a paired iPhone reconnects by itself.
+# Codes in an older format are replaced once.
+ensure_pairing_code() {
+    TOKEN=$(python3 - "$CONN_FILE" "$PORT" <<'PYCODE'
+import json, os, secrets, sys
+
+path, port = sys.argv[1], int(sys.argv[2])
+try:
+    with open(path) as file:
+        saved = json.load(file)
+except (OSError, ValueError):
+    saved = {}
+if not isinstance(saved, dict) or not saved.get("private") or len(str(saved.get("token", ""))) < 32:
+    saved = {"token": secrets.token_hex(16), "private": True}
+saved["port"] = port
+
+temporary = path + ".new"
+with open(os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w") as file:
+    json.dump(saved, file)
+os.chmod(temporary, 0o600)
+os.replace(temporary, path)
+print(saved["token"])
+PYCODE
+) || {
+        echo "ClaudeWatch could not save the pairing code in $CONN_FILE" >&2
+        exit 1
+    }
 }
 
 server_is_running_local() {
@@ -238,7 +276,7 @@ ensure_server_for_link() {
     else
         local launcher="$INSTALL_CLI_PATH"
         [ -x "$launcher" ] || launcher="$0"
-        CLAUDEWATCH_NO_OPEN=1 nohup "$launcher" serve --no-open >/tmp/claudewatch-server.log 2>/tmp/claudewatch-server.err &
+        CLAUDEWATCH_NO_OPEN=1 CLAUDEWATCH_PORT="$PORT" nohup "$launcher" serve --no-open >/tmp/claudewatch-server.log 2>/tmp/claudewatch-server.err &
     fi
 
     local attempts=20
@@ -254,24 +292,43 @@ ensure_server_for_link() {
     return 1
 }
 
-restart_local_server() {
+# Stops our own server and nothing else that may be using the port.
+stop_local_server() {
     load_connection_details
-
     if [ -f "$LAUNCH_AGENT_PLIST" ]; then
         launchctl bootout "gui/$(id -u)/${LAUNCH_AGENT_NAME}" >/dev/null 2>&1 || true
-        launchctl bootstrap "gui/$(id -u)" "$LAUNCH_AGENT_PLIST" >/dev/null 2>&1 || true
-        launchctl kickstart -k "gui/$(id -u)/${LAUNCH_AGENT_NAME}" >/dev/null 2>&1 || true
-    else
-        local pids
-        pids=$(lsof -ti tcp:"${PORT}" 2>/dev/null || true)
-        if [ -n "$pids" ]; then
-            kill $pids >/dev/null 2>&1 || true
-            sleep 1
-        fi
+    fi
 
+    local attempts=10 pid running
+    while [ "$attempts" -gt 0 ]; do
+        running=""
+        for pid in $(lsof -ti "tcp:${PORT}" -sTCP:LISTEN 2>/dev/null); do
+            if ps -o command= -p "$pid" | grep -qF -- "-u - ${PORT} "; then
+                running=1
+                kill "$pid" >/dev/null 2>&1 || true
+            fi
+        done
+        [ -z "$running" ] && return 0
+        sleep 0.5
+        attempts=$((attempts - 1))
+    done
+
+    echo "ClaudeWatch could not stop the server that is already running on port ${PORT}." >&2
+    return 1
+}
+
+restart_local_server() {
+    stop_local_server || return 1
+
+    if [ -f "$LAUNCH_AGENT_PLIST" ]; then
+        # launchd can still be closing the old one, so give it a second chance
+        launchctl bootstrap "gui/$(id -u)" "$LAUNCH_AGENT_PLIST" >/dev/null 2>&1 ||
+            { sleep 1; launchctl bootstrap "gui/$(id -u)" "$LAUNCH_AGENT_PLIST" >/dev/null 2>&1; } || true
+        launchctl kickstart "gui/$(id -u)/${LAUNCH_AGENT_NAME}" >/dev/null 2>&1 || true
+    else
         local launcher="$INSTALL_CLI_PATH"
         [ -x "$launcher" ] || launcher="$0"
-        CLAUDEWATCH_NO_OPEN=1 nohup "$launcher" serve --no-open >/tmp/claudewatch-server.log 2>/tmp/claudewatch-server.err &
+        CLAUDEWATCH_NO_OPEN=1 CLAUDEWATCH_PORT="$PORT" nohup "$launcher" serve --no-open >/tmp/claudewatch-server.log 2>/tmp/claudewatch-server.err &
     fi
 
     local attempts=20
@@ -297,8 +354,7 @@ show_status_banner() {
 
     if server_is_running_local; then
         printf "  ${DIM}State       :${RESET} ${GREEN}${BOLD}RUNNING${RESET}\n"
-        printf "  ${DIM}Browser URL :${RESET} ${CYAN}${BOLD}http://localhost:${PORT}/pair${RESET}\n"
-        printf "  ${DIM}Manual URL  :${RESET} ${CYAN}${BOLD}http://${ip}:${PORT}/pair${RESET}\n"
+        printf "  ${DIM}Pairing page:${RESET} ${CYAN}${BOLD}http://localhost:${PORT}/pair${RESET} ${DIM}(this Mac only)${RESET}\n"
         printf "  ${DIM}Host        :${RESET} ${CYAN}${BOLD}${ip}${RESET}\n"
         printf "  ${DIM}Port        :${RESET} ${CYAN}${BOLD}${PORT}${RESET}\n"
         if [ -n "$TOKEN" ]; then
@@ -322,7 +378,7 @@ show_status_banner() {
 
 show_banner() {
     local ip="$1"
-    local pair_url="http://${ip}:${PORT}/pair"
+    local pair_url="http://localhost:${PORT}/pair"
     local deep_url="claudewatch://pair?host=${ip}&port=${PORT}&token=${TOKEN}"
 
     if [ -t 1 ] && [ -n "${TERM:-}" ]; then
@@ -346,8 +402,8 @@ show_banner() {
     printf "  ${DIM}────────────────────────────────────────────${RESET}\n"
     printf "  ${WHITE}${BOLD}Pair your iPhone:${RESET}\n\n"
     printf "  ${CYAN}${BOLD}  ${pair_url}${RESET}\n\n"
-    printf "  ${DIM}  Open this URL on your Mac or scan the QR${RESET}\n"
-    printf "  ${DIM}  from the pairing page with your iPhone.${RESET}\n"
+    printf "  ${DIM}  Open this page on this Mac and scan the QR${RESET}\n"
+    printf "  ${DIM}  with your iPhone. No other device can open it.${RESET}\n"
 
     # Terminal QR Code (bonus, if qrencode available)
     if command -v qrencode &>/dev/null; then
@@ -359,7 +415,7 @@ show_banner() {
 
     printf "\n"
     printf "  ${YELLOW}${BOLD}ENDPOINTS${RESET}\n\n"
-    printf "  ${WHITE}GET${RESET}  ${CYAN}/pair${RESET}             Pairing page (QR + deep link)\n"
+    printf "  ${WHITE}GET${RESET}  ${CYAN}/pair${RESET}             Pairing page (this Mac only)\n"
     printf "  ${WHITE}GET${RESET}  ${CYAN}/status${RESET}           Process monitor\n"
     printf "  ${WHITE}GET${RESET}  ${CYAN}/sessions${RESET}         Real Claude sessions\n"
     printf "  ${WHITE}GET${RESET}  ${CYAN}/session/{id}${RESET}     Session details\n"
@@ -373,15 +429,13 @@ show_banner() {
 
 show_link_banner() {
     local ip="$1"
-    local pair_url="http://${ip}:${PORT}/pair"
     local local_url="http://localhost:${PORT}/pair"
     local deep_url="claudewatch://pair?host=${ip}&port=${PORT}&token=${TOKEN}"
 
     printf "\n"
     printf "${ORANGE}${BOLD}  ClaudeWatch Link${RESET}\n\n"
     printf "  ${WHITE}${BOLD}Pair your iPhone:${RESET}\n"
-    printf "  ${DIM}Browser page:${RESET} ${CYAN}${BOLD}${local_url}${RESET}\n"
-    printf "  ${DIM}Manual URL  :${RESET} ${CYAN}${BOLD}${pair_url}${RESET}\n"
+    printf "  ${DIM}Pairing page:${RESET} ${CYAN}${BOLD}${local_url}${RESET} ${DIM}(this Mac only)${RESET}\n"
     printf "  ${DIM}Host        :${RESET} ${CYAN}${BOLD}${ip}${RESET}\n"
     printf "  ${DIM}Port        :${RESET} ${CYAN}${BOLD}${PORT}${RESET}\n"
     printf "  ${DIM}Token       :${RESET} ${ORANGE}${TOKEN}${RESET}\n"
@@ -412,6 +466,19 @@ if [ "$COMMAND" = "status" ]; then
     exit 1
 fi
 
+if [ "$COMMAND" = "stop" ]; then
+    stop_local_server
+    exit $?
+fi
+
+# The server goes first: while it runs it can still write the old code back.
+if [ "$COMMAND" = "reset" ]; then
+    stop_local_server || exit 1
+    rm -f "$CONN_FILE"
+    COMMAND="restart"
+    echo "Every iPhone was disconnected. Scan the new code to pair again."
+fi
+
 if [ "$COMMAND" = "restart" ]; then
     if ! restart_local_server; then
         echo "ClaudeWatch could not restart the local server."
@@ -436,7 +503,7 @@ if [ "$COMMAND" = "link" ]; then
     exit 0
 fi
 
-generate_session_token
+ensure_pairing_code
 LOCAL_IP=$(get_local_ip)
 show_banner "$LOCAL_IP"
 
@@ -451,25 +518,18 @@ if [ -n "$DAEMON" ]; then
 fi
 
 # ============================================================
-# BONJOUR/mDNS — Advertise service for auto-discovery
-# ============================================================
-
-dns-sd -R "ClaudeWatch" _claudewatch._tcp local "${PORT}" "token=${TOKEN}" &>/dev/null &
-DNSSD_PID=$!
-
-# Kill dns-sd on exit
-trap "kill $DNSSD_PID 2>/dev/null; exit 0" INT TERM
-
-# ============================================================
 # MAIN SERVER — Python HTTP (production-ready)
 # ============================================================
 
-exec python3 -u - "$PORT" "$TOKEN" "$CLAUDE_DIR" <<'PYSERVER'
+export CLAUDEWATCH_TOKEN="$TOKEN"
+exec python3 -u - "$PORT" "$CONN_FILE" "$CLAUDE_DIR" <<'PYSERVER'
+import hmac
 import http.server
 import json
 import subprocess
 import sys
 import signal
+import socket
 import os
 import glob
 import time
@@ -480,14 +540,53 @@ from urllib.parse import urlparse, parse_qs
 from pathlib import Path
 
 PORT = int(sys.argv[1])
-TOKEN = sys.argv[2]
+CONN_FILE = sys.argv[2]
 CLAUDE_DIR = sys.argv[3]
+TOKEN = os.environ.pop("CLAUDEWATCH_TOKEN")  # kept out of the process list and of the commands started here
 
 # Store running commands
 running_commands = {}
 # Store hook events
 hook_events = []
 MAX_EVENTS = 500
+
+# ============================================================
+# Discovery: lets an iPhone that already has the code find this Mac
+# again when its address changes. The record must not carry the code,
+# and it starts after a first iPhone has paired.
+# ============================================================
+
+_announcer = None
+
+
+def _connection(**changes):
+    """Reads the saved connection and, if something changes, saves it for this user only."""
+    try:
+        with open(CONN_FILE) as file:
+            saved = json.load(file)
+    except (OSError, ValueError):
+        saved = {"token": TOKEN, "port": PORT, "private": True}
+    if any(saved.get(key) != value for key, value in changes.items()):
+        saved.update(changes)
+        temporary = CONN_FILE + ".new"
+        with open(os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w") as file:
+            json.dump(saved, file)
+        os.replace(temporary, CONN_FILE)
+    return saved
+
+
+def announce():
+    global _announcer
+    if _announcer is not None:
+        return
+    try:
+        _announcer = subprocess.Popen(
+            ["dns-sd", "-R", "ClaudeWatch", "_claudewatch._tcp", "local", str(PORT), "v=2"],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        _connection(paired=True)
+    except OSError:
+        pass
+
 
 # ============================================================
 # QR Code Generator (pure Python, no dependencies)
@@ -843,6 +942,20 @@ def _qr_make_svg(data_str):
     return ''.join(svg_parts)
 
 
+def _lan_address():
+    """The address an iPhone can reach, or this Mac's own one when there is no network."""
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as probe:
+            probe.connect(("8.8.8.8", 80))  # only picks a route, nothing is sent
+            return probe.getsockname()[0]
+    except OSError:
+        pass
+    try:
+        return socket.gethostbyname(socket.gethostname())
+    except OSError:
+        return "127.0.0.1"
+
+
 def _generate_pair_page(host, port, token):
     """Generate a beautiful HTML pairing page with QR code."""
     deep_link = f"claudewatch://pair?host={host}&port={port}&token={token}"
@@ -911,33 +1024,15 @@ def _generate_pair_page(host, port, token):
     display: flex; align-items: center; justify-content: center;
     font-size: 12px; font-weight: 700;
   }}
-  .btn {{
-    display: inline-block;
-    background: #ff991f;
-    color: #000;
-    font-size: 15px;
-    font-weight: 700;
-    padding: 14px 28px;
-    border-radius: 12px;
-    text-decoration: none;
-    transition: all 0.2s;
-    margin-bottom: 12px;
-  }}
-  .btn:hover {{ background: #ffaa40; transform: scale(1.02); }}
-  .btn:active {{ transform: scale(0.98); }}
-  .hint {{ font-size: 12px; color: #555; font-family: "SF Mono", monospace; }}
-  .divider {{ width: 60px; height: 1px; background: rgba(255,153,31,0.2); margin: 20px auto; }}
-  .token-row {{
-    display: flex; align-items: center; justify-content: center; gap: 8px;
-    background: rgba(255,255,255,0.04);
-    border-radius: 8px;
-    padding: 10px 14px;
-    margin-top: 16px;
-    cursor: pointer;
-  }}
-  .token-row:hover {{ background: rgba(255,255,255,0.08); }}
-  .token-label {{ font-size: 11px; color: #666; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }}
-  .token-val {{ font-size: 13px; color: #ff991f; font-family: "SF Mono", monospace; }}
+  .hint {{ font-size: 13px; line-height: 1.5; color: #a3a3a3; border-top: 1px solid rgba(255,153,31,0.2); padding-top: 20px; }}
+  .hint code {{ color: #ffb866; font-family: "SF Mono", Menlo, monospace; }}
+  .manual {{ margin: 14px 0 16px; text-align: left; font-size: 13px; }}
+  .manual div {{ display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 6px 0; }}
+  .manual dt {{ color: #a3a3a3; }}
+  .manual dd {{ color: #e5e5e5; font-family: "SF Mono", Menlo, monospace; overflow-wrap: anywhere; user-select: all; }}
+  .copy {{ margin-bottom: 24px; padding: 10px 18px; border: 1px solid rgba(255,153,31,0.5); border-radius: 10px; background: none; color: #ffb866; font: 600 14px/1.2 -apple-system, BlinkMacSystemFont, sans-serif; cursor: pointer; }}
+  .copy:hover {{ background: rgba(255,153,31,0.12); }}
+  .copy:focus-visible {{ outline: 2px solid #ffb866; outline-offset: 3px; }}
   .copied {{ position: fixed; top: 20px; right: 20px; background: #ff991f; color: #000; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; opacity: 0; transition: opacity 0.3s; pointer-events: none; }}
   .copied.show {{ opacity: 1; }}
   @media (max-width: 500px) {{
@@ -971,20 +1066,17 @@ def _generate_pair_page(host, port, token):
       </div>
     </div>
 
-    <a class="btn" href="{deep_link}">Open in ClaudeWatch</a>
-    <br>
-    <span class="hint">Works if you're viewing this on your iPhone</span>
-
-    <div class="divider"></div>
-
-    <div class="token-row" onclick="copyToken()" title="Click to copy full token">
-      <span class="token-label">Token</span>
-      <span class="token-val">{token[:12]}...</span>
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
-    </div>
+    <p class="hint">No camera? In ClaudeWatch, open Connect, then Manual Setup, and type:</p>
+    <dl class="manual">
+      <div><dt>Mac IP Address</dt><dd>{host}</dd></div>
+      <div><dt>Port</dt><dd>{port}</dd></div>
+      <div><dt>Token</dt><dd>{token}</dd></div>
+    </dl>
+    <button class="copy" type="button" onclick="copyToken()">Copy token</button>
+    <p class="hint">Anyone with this token can send prompts to this Mac. To cancel it, run <code>~/Library/ClaudeWatch/claudewatch reset</code>.</p>
   </div>
 
-  <div class="copied" id="copiedToast">Token copied!</div>
+  <div class="copied" id="copiedToast">Token copied</div>
 
   <script>
     function copyToken() {{
@@ -995,6 +1087,31 @@ def _generate_pair_page(host, port, token):
       }});
     }}
   </script>
+</body>
+</html>'''
+
+
+PAIR_ON_THE_MAC = '''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open this page on your Mac</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-content: center; padding: 24px; background: #0a0a0f; color: #e5e5e5;
+         font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; }
+  main { max-width: 420px; }
+  h1 { margin: 0 0 12px; font-size: 26px; line-height: 1.2; }
+  p { margin: 0 0 14px; color: #b8b8b8; }
+  code { display: block; padding: 12px 14px; border-radius: 10px; background: #1c1c22; color: #ffb866; font: 14px/1.5 "SF Mono", Menlo, monospace; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Open this page on your Mac</h1>
+  <p>The Mac shows the pairing code only on its own screen. Run this in Terminal on your Mac, then scan the QR with your iPhone:</p>
+  <code>~/Library/ClaudeWatch/claudewatch link</code>
+</main>
 </body>
 </html>'''
 
@@ -1452,8 +1569,18 @@ class Handler(http.server.BaseHTTPRequestHandler):
         params = parse_qs(parsed.query)
         return parsed.path, params
 
+    def _on_this_mac(self):
+        """True for a browser on this Mac. The Host check stops a web page that points its own domain here."""
+        host = (self.headers.get("Host") or "").rsplit(":", 1)[0].lower()
+        return self.client_address[0] == "127.0.0.1" and host in ("localhost", "127.0.0.1")
+
     def _auth(self, params):
-        return params.get("token", [""])[0] == TOKEN
+        given = params.get("token", [""])[0].encode()
+        if not hmac.compare_digest(given, TOKEN.encode()):
+            return False
+        if self.client_address[0] != "127.0.0.1":
+            announce()
+        return True
 
     def _json_response(self, code, data):
         body = json.dumps(data, default=str).encode()
@@ -1477,20 +1604,12 @@ class Handler(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
         path, params = self._parse()
 
-        # Pairing page — no auth required (it IS the auth mechanism)
+        # Pairing page: it shows the code, so only a browser on this Mac gets it
         if path == "/pair":
-            import socket
-            host = socket.gethostbyname(socket.gethostname())
-            # Try to get the LAN IP
-            try:
-                s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-                s.connect(("8.8.8.8", 80))
-                host = s.getsockname()[0]
-                s.close()
-            except Exception:
-                pass
-            html = _generate_pair_page(host, PORT, TOKEN)
-            self._html_response(200, html)
+            if not self._on_this_mac():
+                self._html_response(403, PAIR_ON_THE_MAC)
+                return
+            self._html_response(200, _generate_pair_page(_lan_address(), PORT, TOKEN))
             return
 
         if not self._auth(params):
@@ -1770,16 +1889,13 @@ class Handler(http.server.BaseHTTPRequestHandler):
         status = args[1] if len(args) > 1 else "?"
         ts = self.log_date_time_string()
         method = args[0].split(" ")[0] if args else "?"
-        path = args[0].split(" ")[1] if args and len(args[0].split(" ")) > 1 else "?"
+        path = args[0].split(" ")[1].split("?")[0] if args and len(args[0].split(" ")) > 1 else "?"  # the query has the code
         sys.stderr.write(f"  [{ts}] {method} {path} -> {status}\n")
 
 def signal_handler(sig, frame):
-    sys.stderr.write("\n  Server stopped. (Bonjour will be killed by shell trap)\n")
-    conn_file = os.path.expanduser("~/.claudewatch_connection")
-    try:
-        os.remove(conn_file)
-    except:
-        pass
+    sys.stderr.write("\n  Server stopped.\n")
+    if _announcer is not None:
+        _announcer.terminate()
     # Cleanup running commands
     for cmd in running_commands.values():
         proc = cmd.get("proc")
@@ -1793,7 +1909,14 @@ def signal_handler(sig, frame):
 signal.signal(signal.SIGINT, signal_handler)
 signal.signal(signal.SIGTERM, signal_handler)
 
+# Taking the port comes first: a second copy that cannot listen must not touch the running one.
 server = http.server.HTTPServer(("0.0.0.0", PORT), Handler)
 sys.stderr.write(f"  Server listening on 0.0.0.0:{PORT}\n")
+
+# Clear records left over from earlier runs.
+subprocess.run(["pkill", "-f", "dns-sd -R ClaudeWatch _claudewatch._tcp"], capture_output=True)
+if _connection().get("paired"):
+    announce()
+
 server.serve_forever()
 PYSERVER

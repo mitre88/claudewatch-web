@@ -2,3 +2,4 @@
 .env*.local
 videos_promo/
 node_modules/
+__pycache__/

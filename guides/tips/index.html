@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>20 Claude Code Tips and Shortcuts Worth Keeping</title>
+  <meta name="description" content="Short Claude Code tips checked against the official docs: better prompts, shortcuts, lower usage, parallel sessions and prompts from your iPhone.">
+  <meta name="theme-color" content="#131416">
+  <meta name="apple-itunes-app" content="app-id=6760924403">
+  <link rel="canonical" href="https://claudemonitor.app/guides/tips/">
+  <link rel="alternate" hreflang="en" href="https://claudemonitor.app/guides/tips/">
+  <link rel="alternate" hreflang="es" href="https://claudemonitor.app/es/guias/trucos/">
+  <link rel="alternate" hreflang="x-default" href="https://claudemonitor.app/guides/tips/">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="ClaudeWatch" href="/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ClaudeWatch">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="20 Claude Code Tips and Shortcuts Worth Keeping">
+  <meta property="og:description" content="Short Claude Code tips checked against the official docs: better prompts, shortcuts, lower usage, parallel sessions and prompts from your iPhone.">
+  <meta property="og:url" content="https://claudemonitor.app/guides/tips/">
+  <meta property="og:image" content="https://claudemonitor.app/img/og/en-tips.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="article:published_time" content="2026-12-19">
+  <meta property="article:modified_time" content="2026-12-19">
+  <link rel="stylesheet" href="/landing.css">
+  <link rel="stylesheet" href="/guides.css">
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+  <script defer src="/guides.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://claudemonitor.app/guides/tips/#article","headline":"20 Claude Code tips you can use today","description":"Short Claude Code tips checked against the official docs: better prompts, shortcuts, lower usage, parallel sessions and prompts from your iPhone.","datePublished":"2026-12-19","dateModified":"2026-12-19","inLanguage":"en","mainEntityOfPage":"https://claudemonitor.app/guides/tips/","image":"https://claudemonitor.app/img/og/en-tips.jpg","author":{"@id":"https://claudemonitor.app/#organization"},"publisher":{"@id":"https://claudemonitor.app/#organization"},"citation":["https://code.claude.com/docs/en/interactive-mode","https://code.claude.com/docs/en/commands","https://code.claude.com/docs/en/costs","https://code.claude.com/docs/en/sessions"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://claudemonitor.app/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://claudemonitor.app/guides/"},{"@type":"ListItem","position":3,"name":"20 Claude Code tips you can use today","item":"https://claudemonitor.app/guides/tips/"}]},{"@type":"Organization","@id":"https://claudemonitor.app/#organization","name":"ClaudeWatch","url":"https://claudemonitor.app/","logo":{"@type":"ImageObject","url":"https://claudemonitor.app/img/icon-512.png","width":512,"height":512}}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav-shell">
+      <a class="wordmark" href="/" aria-label="ClaudeWatch"><span class="wordmark-icon" aria-hidden="true">[cw]</span> ClaudeWatch</a>
+      <nav class="nav-links" aria-label="Main menu">
+        <a href="/guides/">Guides</a>
+        <a href="/guides/tips/" aria-current="page">Tips</a>
+        <a href="/news/">News</a>
+        <a href="/#howto">Set up on Mac</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="lang-link" href="/es/guias/trucos/" hreflang="es" lang="es">Español</a>
+        <a class="nav-store store-link" href="https://apps.apple.com/app/id6760924403"><span>App Store</span><span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <nav class="wrap crumbs" aria-label="Breadcrumb"><ol><li><a href="/guides/">Guides</a></li><li>Tips</li></ol></nav>
+    <article class="wrap">
+      <header class="article-head">
+        <h1>20 Claude Code tips you can use today</h1>
+        <p class="deck">Each one takes less than a minute to try. Copy the command, use it once, and keep the ones that stick.</p>
+        <p class="meta"><span>Updated <time datetime="2026-12-19">December 19, 2026</time></span><span>3 min read</span><span>Based on the docs for Claude Code 2.1.353</span></p>
+      </header>
+      <div class="article-body">
+        <div class="prose tips">
+<h2 id="ask-better">Ask better</h2>
+<h3 id="1-give-it-a-way-to-check-itself">1. Give it a way to check itself</h3>
+<p>Say how you'll know it's done: a test that must pass, an expected output, a screenshot to match. Claude catches its own mistakes when it has something to compare with.</p>
+<div class="code" data-wrap><div class="code-bar"><span>Example</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre><code>Add a 10% discount for orders over $100. Done means npm test passes and an order of exactly $100 gets no discount.</code></pre></div>
+<h3 id="2-name-the-file">2. Name the file</h3>
+<p>"Add validation to the login function in auth.ts" gets there faster than "improve the login". Type <code>@</code> to autocomplete the path.</p>
+<h3 id="3-plan-first-when-you-re-unsure">3. Plan first when you're unsure</h3>
+<p>Press <code>Shift+Tab</code> until you see plan mode. You get a proposal to correct before any file changes.</p>
+<h3 id="4-write-long-prompts-in-your-editor">4. Write long prompts in your editor</h3>
+<p>Press <code>Ctrl+G</code> to open the prompt in your default text editor. It beats fighting with line breaks in the terminal.</p>
+<h3 id="5-ask-on-the-side">5. Ask on the side</h3>
+<p><code>/btw</code> answers a quick question about the session without adding it to the conversation.</p>
+<div class="code" data-wrap><div class="code-bar"><span>Claude Code</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre><code>/btw which file did you change first?</code></pre></div>
+<h2 id="stay-in-control">Stay in control</h2>
+<h3 id="6-stop-early">6. Stop early</h3>
+<p><code>Esc</code> interrupts Claude and keeps the work done so far. Correct the course in one sentence and go on.</p>
+<h3 id="7-go-back-in-time">7. Go back in time</h3>
+<p>With the prompt empty, press <code>Esc</code> twice to open the rewind menu. You can restore the conversation, the code or both.</p>
+<h3 id="8-run-a-command-without-leaving">8. Run a command without leaving</h3>
+<p>Start with <code>!</code> to run something in the shell. The output joins the session, so Claude can use it.</p>
+<div class="code" data-wrap><div class="code-bar"><span>Claude Code</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre><code>! git status</code></pre></div>
+<h3 id="9-read-what-it-changed">9. Read what it changed</h3>
+<p><code>/diff</code> shows the changes in your working tree, including the edits Claude has made so far.</p>
+<h3 id="10-park-a-half-written-prompt">10. Park a half-written prompt</h3>
+<p><code>Ctrl+S</code> puts your draft aside. Press it again on an empty prompt to bring it back.</p>
+<h2 id="spend-less">Spend less</h2>
+<h3 id="11-clear-between-tasks">11. Clear between tasks</h3>
+<p>A conversation about the old task makes every new message heavier. Give it a name on the way out and you can come back to it.</p>
+<div class="code" data-wrap><div class="code-bar"><span>Claude Code</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre><code>/clear invoice-export</code></pre></div>
+<h3 id="12-compact-with-instructions">12. Compact with instructions</h3>
+<p>Say what has to survive the summary.</p>
+<div class="code" data-wrap><div class="code-bar"><span>Claude Code</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre><code>/compact keep the failing test names and the decisions we made</code></pre></div>
+<h3 id="13-see-what-fills-the-context">13. See what fills the context</h3>
+<p><code>/context</code> draws a map of what's taking up space and suggests what to cut.</p>
+<h3 id="14-keep-your-limits-in-view">14. Keep your limits in view</h3>
+<p>Ask for a status line in plain words and Claude Code writes the script.</p>
+<div class="code" data-wrap><div class="code-bar"><span>Claude Code</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre><code>/statusline show my five-hour and weekly usage percentages</code></pre></div>
+<h2 id="run-more-than-one">Run more than one</h2>
+<h3 id="15-give-each-task-its-own-folder">15. Give each task its own folder</h3>
+<p><code>claude --worktree &lt;name&gt;</code> creates a separate checkout and branch. <a href="/guides/parallel-claude-code-sessions/">Here's the full method</a>.</p>
+<h3 id="16-send-work-to-the-background">16. Send work to the background</h3>
+<p><code>Ctrl+B</code> moves a running command to the background. <code>/background</code> does the same with the whole session and gives you the terminal back.</p>
+<h3 id="17-find-the-session-that-s-waiting">17. Find the session that's waiting</h3>
+<p><code>claude agents</code> groups background sessions by what they need from you.</p>
+<h2 id="from-your-iphone">From your iPhone</h2>
+<h3 id="18-ask-for-text-that-fits-the-screen">18. Ask for text that fits the screen</h3>
+<p>Phones are good for decisions and bad for diffs. Set the length in the prompt.</p>
+<div class="code" data-wrap><div class="code-bar"><span>Short on purpose</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre><code>Summarize today's changes in five lines. End with the one decision you need from me.</code></pre></div>
+<h3 id="19-allow-the-safe-commands-ahead-of-time">19. Allow the safe commands ahead of time</h3>
+<p>A prompt sent from ClaudeWatch can't stop to ask for approval. Add your test command to the allow list and it will run. <a href="/guides/claude-code-permission-modes/">See the starting set</a>.</p>
+<h3 id="20-ask-siri-while-you-pour-the-coffee">20. Ask Siri while you pour the coffee</h3>
+<p>With the iPhone unlocked: "How are my agents in ClaudeWatch". It tells you what's active without opening the app.</p>
+          <section class="cta" aria-label="ClaudeWatch">
+            <div>
+              <h2>Keep an eye on it from your iPhone</h2>
+              <p>Pair ClaudeWatch with your Mac and follow your sessions without switching windows.</p>
+              <a class="button button-dark store-link" href="https://apps.apple.com/app/id6760924403"><span>Download on the App Store</span><span class="arrow" aria-hidden="true">↗</span></a>
+              <small>Free download. 5-day trial, then a paid Pro plan.</small>
+            </div>
+            <img src="/img/preview-home.webp" width="720" height="1565" loading="lazy" decoding="async" alt="">
+          </section>
+          <section class="sources" aria-labelledby="sources">
+            <h2 id="sources">Sources</h2>
+            <ul><li><a href="https://code.claude.com/docs/en/interactive-mode" rel="noopener">Claude Code docs: Interactive mode</a></li><li><a href="https://code.claude.com/docs/en/commands" rel="noopener">Claude Code docs: Commands</a></li><li><a href="https://code.claude.com/docs/en/costs" rel="noopener">Claude Code docs: Manage costs effectively</a></li><li><a href="https://code.claude.com/docs/en/sessions" rel="noopener">Claude Code docs: Manage sessions</a></li></ul>
+          </section>
+        </div>
+        <aside class="toc">
+          <nav aria-label="On this page">
+            <details open>
+              <summary>On this page</summary>
+              <ol>
+            <li><a href="#ask-better">Ask better</a></li>
+            <li><a href="#stay-in-control">Stay in control</a></li>
+            <li><a href="#spend-less">Spend less</a></li>
+            <li><a href="#run-more-than-one">Run more than one</a></li>
+            <li><a href="#from-your-iphone">From your iPhone</a></li>
+              </ol>
+            </details>
+          </nav>
+        </aside>
+      </div>
+    </article>
+    <section class="related" aria-labelledby="related">
+      <div class="wrap">
+        <h2 id="related">Keep reading</h2>
+        <ul class="rows">
+        <li><a href="/guides/claude-code-usage-limits/"><span class="key">Usage</span><div><h3>Claude Code usage limits: the two clocks behind them</h3><p>When the five-hour window starts, when the weekly limit resets, how to see what you have left, and the habits that make your Claude Code usage last.</p></div><span class="time">3 min</span></a></li>
+        <li><a href="/guides/claude-code-permission-modes/"><span class="key">Permissions</span><div><h3>Claude Code permission modes, and what your phone can't approve</h3><p>What each Claude Code permission mode allows, why a prompt sent from your phone is denied, and a small set of allow rules that fixes it safely.</p></div><span class="time">3 min</span></a></li>
+        <li><a href="/guides/ways-to-use/"><span class="key">Ways to use it</span><div><h3>Six ways to use ClaudeWatch during your day</h3><p>Real situations where ClaudeWatch helps: long refactors, test runs, the sofa, several projects, iPhone Duo and the last check before a big task.</p></div><span class="time">2 min</span></a></li>
+      </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-shell">
+      <div>
+        <a class="wordmark" href="/" aria-label="ClaudeWatch"><span class="wordmark-icon" aria-hidden="true">[cw]</span> ClaudeWatch</a>
+        <p>ClaudeWatch is an independent app and is not affiliated with Anthropic.</p>
+      </div>
+      <nav aria-label="Resources">
+        <a href="/guides/">Guides</a>
+        <a href="/news/">News</a>
+        <a href="/support">Support</a>
+        <a href="/privacy">Privacy policy</a>
+        <a href="/terms">Terms</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

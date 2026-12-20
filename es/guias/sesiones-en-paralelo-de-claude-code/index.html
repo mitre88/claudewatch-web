@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sesiones de Claude Code en paralelo con git worktrees</title>
+  <meta name="description" content="Dale a cada sesión de Claude Code su propia carpeta y nombre, manda algunas al segundo plano y mira cuál te necesita. Con comandos para copiar.">
+  <meta name="theme-color" content="#131416">
+  <meta name="apple-itunes-app" content="app-id=6760924403">
+  <link rel="canonical" href="https://claudemonitor.app/es/guias/sesiones-en-paralelo-de-claude-code/">
+  <link rel="alternate" hreflang="en" href="https://claudemonitor.app/guides/parallel-claude-code-sessions/">
+  <link rel="alternate" hreflang="es" href="https://claudemonitor.app/es/guias/sesiones-en-paralelo-de-claude-code/">
+  <link rel="alternate" hreflang="x-default" href="https://claudemonitor.app/guides/parallel-claude-code-sessions/">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="ClaudeWatch" href="/es/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ClaudeWatch">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Sesiones de Claude Code en paralelo con git worktrees">
+  <meta property="og:description" content="Dale a cada sesión de Claude Code su propia carpeta y nombre, manda algunas al segundo plano y mira cuál te necesita. Con comandos para copiar.">
+  <meta property="og:url" content="https://claudemonitor.app/es/guias/sesiones-en-paralelo-de-claude-code/">
+  <meta property="og:image" content="https://claudemonitor.app/img/og/es-parallel.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="article:published_time" content="2026-12-19">
+  <meta property="article:modified_time" content="2026-12-19">
+  <link rel="stylesheet" href="/landing.css">
+  <link rel="stylesheet" href="/guides.css">
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+  <script defer src="/guides.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://claudemonitor.app/es/guias/sesiones-en-paralelo-de-claude-code/#article","headline":"Varias sesiones de Claude Code sin perder el hilo","description":"Dale a cada sesión de Claude Code su propia carpeta y nombre, manda algunas al segundo plano y mira cuál te necesita. Con comandos para copiar.","datePublished":"2026-12-19","dateModified":"2026-12-19","inLanguage":"es","mainEntityOfPage":"https://claudemonitor.app/es/guias/sesiones-en-paralelo-de-claude-code/","image":"https://claudemonitor.app/img/og/es-parallel.jpg","author":{"@id":"https://claudemonitor.app/#organization"},"publisher":{"@id":"https://claudemonitor.app/#organization"},"citation":["https://code.claude.com/docs/en/worktrees","https://code.claude.com/docs/en/sessions","https://code.claude.com/docs/en/agent-view"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://claudemonitor.app/es/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://claudemonitor.app/es/guias/"},{"@type":"ListItem","position":3,"name":"Varias sesiones de Claude Code sin perder el hilo","item":"https://claudemonitor.app/es/guias/sesiones-en-paralelo-de-claude-code/"}]},{"@type":"Organization","@id":"https://claudemonitor.app/#organization","name":"ClaudeWatch","url":"https://claudemonitor.app/","logo":{"@type":"ImageObject","url":"https://claudemonitor.app/img/icon-512.png","width":512,"height":512}}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="wrap nav-shell">
+      <a class="wordmark" href="/es/" aria-label="ClaudeWatch"><span class="wordmark-icon" aria-hidden="true">[cw]</span> ClaudeWatch</a>
+      <nav class="nav-links" aria-label="Menú principal">
+        <a href="/es/guias/" aria-current="page">Guías</a>
+        <a href="/es/guias/trucos/">Trucos</a>
+        <a href="/es/noticias/">Noticias</a>
+        <a href="/es/#howto">Configurar en Mac</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="lang-link" href="/guides/parallel-claude-code-sessions/" hreflang="en" lang="en">English</a>
+        <a class="nav-store store-link" href="https://apps.apple.com/app/id6760924403"><span>App Store</span><span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <nav class="wrap crumbs" aria-label="Ruta de navegación"><ol><li><a href="/es/guias/">Guías</a></li><li>Trabajo en paralelo</li></ol></nav>
+    <article class="wrap">
+      <header class="article-head">
+        <h1>Varias sesiones de Claude Code sin perder el hilo</h1>
+        <p class="deck">Dos sesiones en la misma carpeta tarde o temprano se pisan los cambios. Para evitarlo bastan un worktree por tarea, un nombre claro y un solo lugar donde mirar.</p>
+        <p class="meta"><span>Actualizado el <time datetime="2026-12-19">19 de diciembre de 2026</time></span><span>3 min de lectura</span><span>Basado en la documentación de Claude Code 2.1.353</span></p>
+      </header>
+      <div class="article-body">
+        <div class="prose">
+<div class="box box-answer"><p class="box-title">Respuesta corta</p><p>Empieza cada tarea con <code>claude --worktree &lt;nombre&gt;</code>. Cada sesión tiene su propia carpeta y su propia rama, así que los cambios no chocan. Manda al segundo plano las que no te necesitan y revísalas con <code>claude agents</code>.</p></div>
+<h2 id="un-worktree-por-tarea">Un worktree por tarea</h2>
+<p>Un worktree es otra copia de trabajo del mismo repositorio, con sus archivos y su rama. Abre dos terminales en tu proyecto y ejecuta un comando en cada una:</p>
+<div class="code"><div class="code-bar"><span>Terminal 1</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copiado">Copiar</button></div><pre tabindex="0"><code>claude --worktree arreglo-login</code></pre></div>
+<div class="code"><div class="code-bar"><span>Terminal 2</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copiado">Copiar</button></div><pre tabindex="0"><code>claude --worktree indice-busqueda</code></pre></div>
+<p>Claude Code crea las dos carpetas dentro de tu repositorio:</p>
+<div class="code"><div class="code-bar"><span>Tu proyecto</span></div><pre tabindex="0"><code>.claude/worktrees/
+├── arreglo-login/      rama worktree-arreglo-login
+└── indice-busqueda/    rama worktree-indice-busqueda</code></pre></div>
+<p>Agrega <code>.claude/worktrees/</code> a <code>.gitignore</code> para que no aparezcan como archivos nuevos. Si nunca has usado Claude Code en ese repositorio, ejecuta <code>claude</code> ahí una vez y acepta el aviso de confianza.</p>
+<h3 id="lleva-tus-archivos-locales">Lleva tus archivos locales</h3>
+<p>Un worktree nuevo solo trae lo que está en Git, así que tu <code>.env</code> no viene. Escribe los archivos ignorados que quieres copiar en <code>.worktreeinclude</code>, en la raíz del proyecto:</p>
+<div class="code" data-wrap><div class="code-bar"><span>.worktreeinclude</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copiado">Copiar</button></div><pre><code>.env
+.env.local</code></pre></div>
+<h2 id="usa-nombres-que-reconozcas-manana">Usa nombres que reconozcas mañana</h2>
+<p>"Arreglar cosas" no dice nada en una lista de doce sesiones. Nómbralas por el resultado que buscas:</p>
+<div class="code"><div class="code-bar"><span>Terminal</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copiado">Copiar</button></div><pre tabindex="0"><code>claude -n redondeo-iva-checkout</code></pre></div>
+<p>Dentro de una sesión abierta, <code>/rename redondeo-iva-checkout</code> hace lo mismo. Después, <code>claude --resume redondeo-iva-checkout</code> te lleva directo de vuelta.</p>
+<h2 id="deja-que-algunas-trabajen-de-fondo">Deja que algunas trabajen de fondo</h2>
+<p>No toda tarea necesita su ventana. Empieza una en segundo plano y recupera tu terminal:</p>
+<div class="code"><div class="code-bar"><span>Terminal</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copiado">Copiar</button></div><pre tabindex="0"><code>claude --bg "Averigua por qué fallan las pruebas de fechas los domingos. No cambies código, solo explica la causa."</code></pre></div>
+<p>Luego abre la lista:</p>
+<div class="code"><div class="code-bar"><span>Terminal</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copiado">Copiar</button></div><pre tabindex="0"><code>claude agents</code></pre></div>
+<p>Las sesiones se agrupan según lo que necesitan: tu respuesta, en proceso o terminadas. Presiona <code>Espacio</code> para leer lo último y contestar, o <code>Enter</code> para entrar en la conversación. Anthropic la presenta como una vista preliminar, así que los atajos pueden cambiar.</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Para</th><th scope="col">Ejecuta</th></tr></thead><tbody><tr><th scope="row">Leer lo último</th><td data-label="Ejecuta"><code>claude logs &lt;id&gt;</code></td></tr><tr><th scope="row">Entrar en la sesión</th><td data-label="Ejecuta"><code>claude attach &lt;id&gt;</code></td></tr><tr><th scope="row">Detenerla</th><td data-label="Ejecuta"><code>claude stop &lt;id&gt;</code></td></tr></tbody></table></div>
+<h2 id="siguelas-desde-tu-iphone">Síguelas desde tu iPhone</h2>
+<p>ClaudeWatch reúne tus sesiones recientes en una lista, sin importar el proyecto. Cada fila muestra el proyecto, la rama de Git, los mensajes y las herramientas usadas. Como la rama lleva el nombre del worktree, un buen nombre en la terminal es una buena etiqueta en el teléfono.</p>
+<p>En iPhone Duo, la lista se queda a la izquierda mientras lees una sesión a la derecha.</p>
+<h2 id="cuantas-son-demasiadas">¿Cuántas son demasiadas?</h2>
+<p>Cada sesión gasta de tu plan por su cuenta. Diez a la vez lo consumen unas diez veces más rápido, y además tienes que revisar diez resultados. Empieza con dos: una que necesite tu criterio y otra que pueda avanzar sola. Agrega la tercera cuando notes que estás esperando.</p>
+<h2 id="cierra-bien">Cierra bien</h2>
+<p>Al salir de una sesión con worktree, Claude Code busca trabajo sin guardar. Si hay cambios o commits, te pregunta si quieres conservar la carpeta. Al quitarla también se borra la rama, así que antes confirma lo que te interese. Los archivos ignorados, como <code>.env</code>, no cuentan como trabajo y se van con la carpeta.</p>
+          <section class="cta" aria-label="ClaudeWatch">
+            <div>
+              <h2>Una lista para todas tus sesiones</h2>
+              <p>ClaudeWatch muestra tus sesiones recientes con su proyecto, su rama y los últimos mensajes.</p>
+              <a class="button button-dark store-link" href="https://apps.apple.com/app/id6760924403"><span>Descargar en App Store</span><span class="arrow" aria-hidden="true">↗</span></a>
+              <small>Descarga gratuita. Prueba de 5 días y después un plan Pro de pago.</small>
+            </div>
+            <img src="/img/preview-home.webp" width="720" height="1565" loading="lazy" decoding="async" alt="">
+          </section>
+          <section class="sources" aria-labelledby="sources">
+            <h2 id="sources">Fuentes</h2>
+            <ul><li><a href="https://code.claude.com/docs/en/worktrees" rel="noopener">Documentación de Claude Code: worktrees (en inglés)</a></li><li><a href="https://code.claude.com/docs/en/sessions" rel="noopener">Documentación de Claude Code: sesiones (en inglés)</a></li><li><a href="https://code.claude.com/docs/en/agent-view" rel="noopener">Documentación de Claude Code: agent view (en inglés)</a></li></ul>
+          </section>
+        </div>
+        <aside class="toc">
+          <nav aria-label="En esta página">
+            <details open>
+              <summary>En esta página</summary>
+              <ol>
+            <li><a href="#un-worktree-por-tarea">Un worktree por tarea</a></li>
+            <li><a href="#usa-nombres-que-reconozcas-manana">Usa nombres que reconozcas mañana</a></li>
+            <li><a href="#deja-que-algunas-trabajen-de-fondo">Deja que algunas trabajen de fondo</a></li>
+            <li><a href="#siguelas-desde-tu-iphone">Síguelas desde tu iPhone</a></li>
+            <li><a href="#cuantas-son-demasiadas">¿Cuántas son demasiadas?</a></li>
+            <li><a href="#cierra-bien">Cierra bien</a></li>
+              </ol>
+            </details>
+          </nav>
+        </aside>
+      </div>
+    </article>
+    <section class="related" aria-labelledby="related">
+      <div class="wrap">
+        <h2 id="related">Sigue leyendo</h2>
+        <ul class="rows">
+        <li><a href="/es/guias/saber-cuando-claude-code-te-espera/"><span class="key">Alertas</span><div><h3>Cómo saber cuándo Claude Code te está esperando</h3><p>Entérate de que Claude Code necesita una respuesta sin vigilar la terminal: un aviso de macOS, un push en el teléfono o el iPhone abierto en tu escritorio.</p></div><span class="time">4 min</span></a></li>
+        <li><a href="/es/guias/limites-de-uso-de-claude-code/"><span class="key">Uso</span><div><h3>Límites de uso de Claude Code: los dos relojes que los controlan</h3><p>Cuándo empieza la ventana de cinco horas, cuándo se reinicia el límite semanal, cómo ver lo que te queda y qué hábitos hacen que rinda más.</p></div><span class="time">4 min</span></a></li>
+        <li><a href="/es/guias/iphone-segunda-pantalla-para-claude-code/"><span class="key">Configurar ClaudeWatch</span><div><h3>Convierte tu iPhone en una segunda pantalla para Claude Code</h3><p>Vincula ClaudeWatch con tu Mac, deja el iPhone encendido en una base y usa Siri, widgets y comandos rápidos. Incluye soluciones si no conecta.</p></div><span class="time">3 min</span></a></li>
+      </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-shell">
+      <div>
+        <a class="wordmark" href="/es/" aria-label="ClaudeWatch"><span class="wordmark-icon" aria-hidden="true">[cw]</span> ClaudeWatch</a>
+        <p>ClaudeWatch es una app independiente y no está afiliada a Anthropic.</p>
+      </div>
+      <nav aria-label="Recursos">
+        <a href="/es/guias/">Guías</a>
+        <a href="/es/noticias/">Noticias</a>
+        <a href="/support">Soporte</a>
+        <a href="/privacy">Política de privacidad</a>
+        <a href="/terms">Términos</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

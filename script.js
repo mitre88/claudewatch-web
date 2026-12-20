@@ -426,14 +426,22 @@ function initTypingAnimation(text) {
 
 // ─── Language Switch ──────────────────────────────────────────────────────────
 
-let currentLang = localStorage.getItem('cw_lang') || 'es';
+// The saved choice first, then the browser's languages, like the landing page.
+function preferredLanguage() {
+  let saved = null;
+  try { saved = localStorage.getItem('cw_lang'); } catch { /* storage can be turned off */ }
+  return [saved, ...navigator.languages].map(value => value?.split('-')[0]).find(value => value in translations) ?? 'en';
+}
+
+let currentLang = preferredLanguage();
 
 function setLanguage(lang) {
   currentLang = lang;
-  localStorage.setItem('cw_lang', lang);
+  try { localStorage.setItem('cw_lang', lang); } catch { /* storage can be turned off */ }
 
   document.querySelectorAll('.lang-btn').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.lang === lang);
+    btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
   });
 
   const t = translations[lang];
@@ -489,13 +497,14 @@ function copyInstallCommand() {
 
 // ─── FAQ Accordion ────────────────────────────────────────────────────────────
 
+// Answers stay visible until this runs. A question gets its listener only once.
 function initFAQ() {
-  document.querySelectorAll('.faq-question').forEach(btn => {
+  document.querySelectorAll('.faq-question:not([aria-expanded])').forEach(btn => {
+    btn.setAttribute('aria-expanded', 'false');
     btn.addEventListener('click', () => {
-      const item = btn.closest('.faq-item');
-      const wasOpen = item.classList.contains('open');
-      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
-      if (!wasOpen) item.classList.add('open');
+      const wasOpen = btn.getAttribute('aria-expanded') === 'true';
+      document.querySelectorAll('.faq-question[aria-expanded="true"]').forEach(other => other.setAttribute('aria-expanded', 'false'));
+      btn.setAttribute('aria-expanded', String(!wasOpen));
     });
   });
 }
