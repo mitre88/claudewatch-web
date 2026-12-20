@@ -209,6 +209,9 @@
   .news-item .prose { grid-column: 1; }
   .news-when { display: flex; flex-wrap: wrap; gap: 0 .8rem; }
 }
+@media (max-width: 359px) {
+  .nav-links a:last-child { display: none; }
+}
 @media (max-width: 600px) {
   .prose thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .prose table, .prose tbody, .prose tbody th, .prose td { display: block; width: 100%; }

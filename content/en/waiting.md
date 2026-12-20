@@ -3,7 +3,7 @@ key: waiting
 kind: guide
 path: /guides/know-when-claude-code-is-waiting/
 topic: Alerts
-order: 1
+order: 2
 title: How to know when Claude Code is waiting for you
 seo_title: How to Know When Claude Code Is Waiting for You
 description: Find out when Claude Code needs an answer without watching the terminal: a macOS notification hook, a phone push, or an iPhone open on your desk.

@@ -3,7 +3,7 @@ key: limits
 kind: guide
 path: /guides/claude-code-usage-limits/
 topic: Usage
-order: 3
+order: 5
 title: Claude Code usage limits: the two clocks behind them
 seo_title: Claude Code Usage Limits: 5-Hour Window and Weekly Cap
 description: When the five-hour window starts, when the weekly limit resets, how to see what you have left, and the habits that make your Claude Code usage last.

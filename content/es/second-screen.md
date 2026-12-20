@@ -3,7 +3,7 @@ key: second-screen
 kind: guide
 path: /es/guias/iphone-segunda-pantalla-para-claude-code/
 topic: Configurar ClaudeWatch
-order: 6
+order: 10
 title: Convierte tu iPhone en una segunda pantalla para Claude Code
 seo_title: Usa tu iPhone como segunda pantalla para Claude Code
 description: Vincula ClaudeWatch con tu Mac, deja el iPhone encendido en una base y usa Siri, widgets y comandos rápidos. Incluye soluciones si no conecta.

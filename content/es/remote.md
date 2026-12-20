@@ -3,7 +3,7 @@ key: remote
 kind: guide
 path: /es/guias/claudewatch-o-remote-control/
 topic: Comparación
-order: 2
+order: 9
 title: ClaudeWatch o Remote Control: cuál te conviene
 seo_title: ClaudeWatch o Remote Control para usar Claude Code en iPhone
 description: Comparación clara entre ClaudeWatch y Remote Control de Anthropic: dónde funciona cada uno, qué necesita, por dónde viajan tus datos y cuál elegir.

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CLAUDE.md: qué escribir, qué quitar y una plantilla corta</title>
+  <meta name="description" content="Qué poner en CLAUDE.md para que Claude Code no repita errores, qué líneas borrar, dónde va cada regla y una plantilla corta para copiar.">
+  <meta name="theme-color" content="#131416">
+  <meta name="apple-itunes-app" content="app-id=6760924403">
+  <link rel="canonical" href="https://claudemonitor.app/es/guias/claude-md-que-escribir/">
+  <link rel="alternate" hreflang="en" href="https://claudemonitor.app/guides/what-to-put-in-claude-md/">
+  <link rel="alternate" hreflang="es" href="https://claudemonitor.app/es/guias/claude-md-que-escribir/">
+  <link rel="alternate" hreflang="x-default" href="https://claudemonitor.app/guides/what-to-put-in-claude-md/">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="ClaudeWatch" href="/es/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ClaudeWatch">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="CLAUDE.md: qué escribir, qué quitar y una plantilla corta">
+  <meta property="og:description" content="Qué poner en CLAUDE.md para que Claude Code no repita errores, qué líneas borrar, dónde va cada regla y una plantilla corta para copiar.">
+  <meta property="og:url" content="https://claudemonitor.app/es/guias/claude-md-que-escribir/">
+  <meta property="og:image" content="https://claudemonitor.app/img/og/es-claude-md.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="article:published_time" content="2026-12-20">
+  <meta property="article:modified_time" content="2026-12-20">
+  <link rel="stylesheet" href="/landing.css">
+  <link rel="stylesheet" href="/guides.css">
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+  <script defer src="/guides.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://claudemonitor.app/es/guias/claude-md-que-escribir/#article","headline":"CLAUDE.md: qué escribir y qué quitar","description":"Qué poner en CLAUDE.md para que Claude Code no repita errores, qué líneas borrar, dónde va cada regla y una plantilla corta para copiar.","datePublished":"2026-12-20","dateModified":"2026-12-20","inLanguage":"es","mainEntityOfPage":"https://claudemonitor.app/es/guias/claude-md-que-escribir/","image":"https://claudemonitor.app/img/og/es-claude-md.jpg","author":{"@id":"https://claudemonitor.app/#organization"},"publisher":{"@id":"https://claudemonitor.app/#organization"},"citation":["https://code.claude.com/docs/en/memory","https://code.claude.com/docs/en/best-practices","https://code.claude.com/docs/en/hooks-guide"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://claudemonitor.app/es/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://claudemonitor.app/es/guias/"},{"@type":"ListItem","position":3,"name":"CLAUDE.md: qué escribir y qué quitar","item":"https://claudemonitor.app/es/guias/claude-md-que-escribir/"}]},{"@type":"Organization","@id":"https://claudemonitor.app/#organization","name":"ClaudeWatch","url":"https://claudemonitor.app/","logo":{"@type":"ImageObject","url":"https://claudemonitor.app/img/icon-512.png","width":512,"height":512}}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="wrap nav-shell">
+      <a class="wordmark" href="/es/" aria-label="ClaudeWatch"><span class="wordmark-icon" aria-hidden="true">[cw]</span> ClaudeWatch</a>
+      <nav class="nav-links" aria-label="Menú principal">
+        <a href="/es/guias/" aria-current="page">Guías</a>
+        <a href="/es/guias/trucos/">Trucos</a>
+        <a href="/es/noticias/">Noticias</a>
+        <a href="/es/#howto">Configurar en Mac</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="lang-link" href="/guides/what-to-put-in-claude-md/" hreflang="en" lang="en">English</a>
+        <a class="nav-store store-link" href="https://apps.apple.com/app/id6760924403"><span>App Store</span><span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <nav class="wrap crumbs" aria-label="Ruta de navegación"><ol><li><a href="/es/guias/">Guías</a></li><li>Memoria del proyecto</li></ol></nav>
+    <article class="wrap">
+      <header class="article-head">
+        <h1>CLAUDE.md: qué escribir y qué quitar</h1>
+        <p class="deck">Claude Code lee este archivo al empezar cada sesión. Cada línea compite por su atención, así que el mejor suele ser el más corto.</p>
+        <p class="meta"><span>Actualizado el <time datetime="2026-12-20">20 de diciembre de 2026</time></span><span>4 min de lectura</span><span>Basado en la documentación de Claude Code 2.1.353</span></p>
+      </header>
+      <div class="article-body">
+        <div class="prose">
+<div class="box box-answer"><p class="box-title">Respuesta corta</p><p>Escribe solo lo que Claude no puede averiguar leyendo el código: el comando de pruebas, las decisiones que nadie anotó y lo que ya tuviste que corregir dos veces. Quédate por debajo de 200 líneas. Si una regla no admite excepciones, no va aquí: va en un hook.</p></div>
+<h2 id="la-prueba-de-dos-preguntas">La prueba de dos preguntas</h2>
+<p>Antes de agregar una línea, pregúntate:</p>
+<ol><li>¿Claude podría encontrar esto leyendo el código?</li><li>¿De verdad iría a buscarlo?</li></ol>
+<p>Si las dos respuestas son sí, déjala fuera.</p>
+<h2 id="que-se-queda-y-que-se-va">Qué se queda y qué se va</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">Escríbelo</th><th scope="col">Quítalo</th></tr></thead><tbody><tr><th scope="row">El comando exacto para correr una sola prueba</th><td data-label="Quítalo">La lista de carpetas del proyecto</td></tr><tr><th scope="row">"Los errores se crean con <code class="nowrap">src/lib/errors.ts</code>"</th><td data-label="Quítalo">"Escribe código limpio"</td></tr><tr><th scope="row">"<code class="nowrap">src/legacy/</code> sigue en uso, pero no copies su estilo"</th><td data-label="Quítalo">Archivos y comandos que ya no existen</td></tr><tr><th scope="row">"Las pruebas de integración necesitan <code class="nowrap">DATABASE_URL</code>"</th><td data-label="Quítalo">Dos reglas que se contradicen</td></tr><tr><th scope="row">Cómo se publica y quién lo aprueba</th><td data-label="Quítalo">Las dependencias, que ya están en <code class="nowrap">package.json</code></td></tr></tbody></table></div>
+<p>La columna derecha no solo sobra. Si dos instrucciones se contradicen, Claude puede seguir cualquiera de las dos.</p>
+<h2 id="una-plantilla-para-empezar">Una plantilla para empezar</h2>
+<p>Cambia los comandos por los tuyos y borra lo que no aplique.</p>
+<div class="code" data-wrap><div class="code-bar"><span>CLAUDE.md</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copiado">Copiar</button></div><pre><code># Comandos
+- Instalar: pnpm install
+- Correr una prueba: pnpm vitest run ruta/al/archivo.test.ts
+- Revisar tipos: pnpm tsc --noEmit
+
+# Convenciones
+- Los errores se crean con src/lib/errors.ts, nunca como texto suelto
+- src/legacy/ sigue en uso, pero no copies su estilo en código nuevo
+
+# Cuidado con
+- Las pruebas de integración necesitan DATABASE_URL (ver .env.example)
+- Los cambios a la base de datos los aprueba otra persona antes de publicar</code></pre></div>
+<h3 id="escribelo-para-que-se-pueda-comprobar">Escríbelo para que se pueda comprobar</h3>
+<div class="table-scroll"><table><thead><tr><th scope="col">En lugar de</th><th scope="col">Escribe</th></tr></thead><tbody><tr><th scope="row">"Formatea bien el código"</th><td data-label="Escribe">"Sangría de 2 espacios"</td></tr><tr><th scope="row">"Prueba tus cambios"</th><td data-label="Escribe">"Ejecuta <code class="nowrap">npm test</code> antes de cada commit"</td></tr><tr><th scope="row">"Mantén ordenados los archivos"</th><td data-label="Escribe">"Las rutas de la API van en <code class="nowrap">src/api/handlers/</code>"</td></tr></tbody></table></div>
+<h2 id="cuando-agregar-una-linea">Cuándo agregar una línea</h2>
+<ul><li>Claude cometió el mismo error por segunda vez.</li><li>Escribiste en el chat la misma aclaración que la sesión pasada.</li><li>Una revisión encontró algo que Claude debía saber de este proyecto.</li><li>Una persona nueva en el equipo necesitaría el mismo dato.</li></ul>
+<p>Puedes pedírselo ahí mismo:</p>
+<div class="code" data-wrap><div class="code-bar"><span>De corrección a regla</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copiado">Copiar</button></div><pre><code>Es la segunda vez que [usas exportaciones por defecto]. Agrega una línea a CLAUDE.md para que no vuelva a pasar y enséñamela antes de guardar.</code></pre></div>
+<h2 id="donde-va-cada-cosa">Dónde va cada cosa</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">Lugar</th><th scope="col">Para qué</th></tr></thead><tbody><tr><th scope="row"><code class="nowrap">CLAUDE.md</code> en el proyecto</th><td data-label="Para qué">Lo que todo el equipo necesita. Va en Git</td></tr><tr><th scope="row"><code class="nowrap">CLAUDE.local.md</code></th><td data-label="Para qué">Tus preferencias en ese proyecto. Agrégalo a <code class="nowrap">.gitignore</code></td></tr><tr><th scope="row"><code class="nowrap">~/.claude/CLAUDE.md</code></th><td data-label="Para qué">Tus preferencias en todos tus proyectos</td></tr><tr><th scope="row"><code class="nowrap">.claude/rules/</code> con <code class="nowrap">paths:</code></th><td data-label="Para qué">Reglas de una sola parte del código. Se cargan cuando Claude trabaja ahí</td></tr><tr><th scope="row">Una <em>skill</em></th><td data-label="Para qué">Un procedimiento con varios pasos, como publicar una versión</td></tr><tr><th scope="row">Un hook o una regla <code class="nowrap">deny</code></th><td data-label="Para qué">Lo que no admite excepciones, como no leer <code class="nowrap">.env</code></td></tr></tbody></table></div>
+<p>La última fila importa. Claude toma <code class="nowrap">CLAUDE.md</code> como contexto y casi siempre lo sigue. "Casi siempre" no alcanza para un archivo con contraseñas. <a href="/es/guias/modos-de-permiso-de-claude-code/">Aquí hay un ejemplo de reglas <code class="nowrap">deny</code></a>.</p>
+<h2 id="si-ya-tienes-un-agents-md">Si ya tienes un AGENTS.md</h2>
+<p>Claude Code lo lee mientras no exista un <code class="nowrap">CLAUDE.md</code> ni un <code class="nowrap">CLAUDE.local.md</code> en tu carpeta o en las de arriba. Si agregas uno, importa el otro para que lea los dos:</p>
+<div class="code" data-wrap><div class="code-bar"><span>CLAUDE.md</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copiado">Copiar</button></div><pre><code>@AGENTS.md
+
+# Solo para Claude Code
+- Antes de cambiar src/billing/, propón un plan</code></pre></div>
+<h2 id="dejalo-corto-en-diez-minutos">Déjalo corto en diez minutos</h2>
+<ol><li>Si empiezas de cero, ejecuta <code class="nowrap">/init</code>. Después, tu trabajo es borrar.</li><li>Ejecuta <code class="nowrap">/doctor</code>. Propone recortar lo que Claude puede deducir del código.</li><li>Ejecuta <code class="nowrap">/doctor prompt-audit</code>. Busca reglas viejas, contradicciones y archivos que ya no existen. Pide la versión 2.1.283 o posterior.</li><li>Abre una sesión nueva y escribe <code class="nowrap">/context all</code>. Tu archivo debe aparecer en <strong>Memory files</strong>.</li></ol>
+<h2 id="si-claude-no-hace-caso">Si Claude no hace caso</h2>
+<p>Escribir IMPORTANTE en mayúsculas rara vez lo arregla. Suele ser una de estas tres cosas:</p>
+<ul><li><strong>El archivo creció demasiado</strong> y la línea se pierde. Recorta.</li><li><strong>Otra regla dice lo contrario.</strong> Revisa también tu <code class="nowrap">~/.claude/CLAUDE.md</code>.</li><li><strong>No admite excepciones.</strong> Pásala a un hook, que se ejecuta siempre, lo recuerde Claude o no.</li></ul>
+          <section class="cta" aria-label="ClaudeWatch">
+            <div>
+              <h2>Revisa tus sesiones desde el iPhone</h2>
+              <p>ClaudeWatch muestra en qué proyecto y en qué rama trabaja cada sesión, con los últimos mensajes.</p>
+              <a class="button button-dark store-link" href="https://apps.apple.com/app/id6760924403"><span>Descargar en App Store</span><span class="arrow" aria-hidden="true">↗</span></a>
+              <small>Descarga gratuita. Prueba de 5 días y después un plan Pro de pago.</small>
+            </div>
+            <img src="/img/preview-home.webp" width="720" height="1565" loading="lazy" decoding="async" alt="">
+          </section>
+          <section class="sources" aria-labelledby="sources">
+            <h2 id="sources">Fuentes</h2>
+            <ul><li><a href="https://code.claude.com/docs/en/memory" rel="noopener">Documentación de Claude Code: memoria y CLAUDE.md (en inglés)</a></li><li><a href="https://code.claude.com/docs/en/best-practices" rel="noopener">Documentación de Claude Code: buenas prácticas (en inglés)</a></li><li><a href="https://code.claude.com/docs/en/hooks-guide" rel="noopener">Documentación de Claude Code: hooks (en inglés)</a></li></ul>
+          </section>
+        </div>
+        <aside class="toc">
+          <nav aria-label="En esta página">
+            <details open>
+              <summary>En esta página</summary>
+              <ol>
+            <li><a href="#la-prueba-de-dos-preguntas">La prueba de dos preguntas</a></li>
+            <li><a href="#que-se-queda-y-que-se-va">Qué se queda y qué se va</a></li>
+            <li><a href="#una-plantilla-para-empezar">Una plantilla para empezar</a></li>
+            <li><a href="#cuando-agregar-una-linea">Cuándo agregar una línea</a></li>
+            <li><a href="#donde-va-cada-cosa">Dónde va cada cosa</a></li>
+            <li><a href="#si-ya-tienes-un-agents-md">Si ya tienes un AGENTS.md</a></li>
+            <li><a href="#dejalo-corto-en-diez-minutos">Déjalo corto en diez minutos</a></li>
+            <li><a href="#si-claude-no-hace-caso">Si Claude no hace caso</a></li>
+              </ol>
+            </details>
+          </nav>
+        </aside>
+      </div>
+    </article>
+    <section class="related" aria-labelledby="related">
+      <div class="wrap">
+        <h2 id="related">Sigue leyendo</h2>
+        <ul class="rows">
+        <li><a href="/es/guias/mensajes-para-claude-code/"><span class="key">Plantillas</span><div><h3>15 mensajes para Claude Code, listos para copiar</h3><p>Plantillas para entender un proyecto, planear, corregir errores, revisar cambios y cerrar el día con Claude Code. Copia, cambia los corchetes y envía.</p></div><span class="time">4 min</span></a></li>
+        <li><a href="/es/guias/claude-code-se-atoro/"><span class="key">Solución de problemas</span><div><h3>¿Claude Code se atoró? Qué significa cada señal y cómo salir</h3><p>Cómo saber si Claude Code está trabajando, esperando o trabado, qué significa cada mensaje de la terminal y cómo retomar sin perder lo que llevas.</p></div><span class="time">4 min</span></a></li>
+        <li><a href="/es/guias/modos-de-permiso-de-claude-code/"><span class="key">Permisos</span><div><h3>Modos de permiso de Claude Code y lo que tu teléfono no puede aprobar</h3><p>Qué permite cada modo de Claude Code, por qué se rechaza un mensaje enviado desde el teléfono y qué reglas agregar para resolverlo sin riesgos.</p></div><span class="time">3 min</span></a></li>
+      </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-shell">
+      <div>
+        <a class="wordmark" href="/es/" aria-label="ClaudeWatch"><span class="wordmark-icon" aria-hidden="true">[cw]</span> ClaudeWatch</a>
+        <p>ClaudeWatch es una app independiente y no está afiliada a Anthropic.</p>
+      </div>
+      <nav aria-label="Recursos">
+        <a href="/es/guias/">Guías</a>
+        <a href="/es/noticias/">Noticias</a>
+        <a href="/support">Soporte</a>
+        <a href="/privacy">Política de privacidad</a>
+        <a href="/terms">Términos</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

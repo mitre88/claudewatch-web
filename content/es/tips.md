@@ -3,7 +3,7 @@ key: tips
 kind: tips
 path: /es/guias/trucos/
 topic: Trucos
-order: 7
+order: 11
 title: 20 trucos de Claude Code para usar hoy
 seo_title: 20 trucos y atajos de Claude Code que vale la pena guardar
 description: Trucos cortos de Claude Code, revisados con la documentación oficial: mejores mensajes, atajos, menos gasto, sesiones en paralelo y uso desde el iPhone.

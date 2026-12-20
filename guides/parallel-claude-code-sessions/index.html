@@ -61,7 +61,7 @@
       </header>
       <div class="article-body">
         <div class="prose">
-<div class="box box-answer"><p class="box-title">Short answer</p><p>Start each task with <code>claude --worktree &lt;name&gt;</code>. Every session gets its own folder and branch, so edits never collide. Send the ones that don't need you to the background, and check them with <code>claude agents</code>.</p></div>
+<div class="box box-answer"><p class="box-title">Short answer</p><p>Start each task with <code>claude --worktree &lt;name&gt;</code>. Every session gets its own folder and branch, so edits never collide. Send the ones that don't need you to the background, and check them with <code class="nowrap">claude agents</code>.</p></div>
 <h2 id="one-worktree-per-task">One worktree per task</h2>
 <p>A worktree is a second checkout of the same repository, with its own files and its own branch. Open two terminals in your project and run one command in each:</p>
 <div class="code"><div class="code-bar"><span>Terminal 1</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre tabindex="0"><code>claude --worktree login-fix</code></pre></div>
@@ -70,9 +70,9 @@
 <div class="code"><div class="code-bar"><span>Your project</span></div><pre tabindex="0"><code>.claude/worktrees/
 ├── login-fix/       branch worktree-login-fix
 └── search-index/    branch worktree-search-index</code></pre></div>
-<p>Add <code>.claude/worktrees/</code> to <code>.gitignore</code> so they don't show up as new files. If you've never used Claude Code in the repository, run <code>claude</code> there once and accept the trust dialog first.</p>
+<p>Add <code class="nowrap">.claude/worktrees/</code> to <code class="nowrap">.gitignore</code> so they don't show up as new files. If you've never used Claude Code in the repository, run <code class="nowrap">claude</code> there once and accept the trust dialog first.</p>
 <h3 id="bring-your-local-files-along">Bring your local files along</h3>
-<p>A new worktree contains only what's in Git, so your <code>.env</code> isn't there. List the ignored files you want copied in a <code>.worktreeinclude</code> file at the root of the project:</p>
+<p>A new worktree contains only what's in Git, so your <code class="nowrap">.env</code> isn't there. List the ignored files you want copied in a <code class="nowrap">.worktreeinclude</code> file at the root of the project:</p>
 <div class="code" data-wrap><div class="code-bar"><span>.worktreeinclude</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre><code>.env
 .env.local</code></pre></div>
 <h2 id="use-names-you-ll-recognize-tomorrow">Use names you'll recognize tomorrow</h2>
@@ -84,15 +84,15 @@
 <div class="code"><div class="code-bar"><span>Terminal</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre tabindex="0"><code>claude --bg "Find out why the date tests fail on Sundays. Don't change code, just explain the cause."</code></pre></div>
 <p>Then open the list:</p>
 <div class="code"><div class="code-bar"><span>Terminal</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre tabindex="0"><code>claude agents</code></pre></div>
-<p>Sessions are grouped by what they need: your input, still working, or completed. Press <code>Space</code> to read the latest output and reply, or <code>Enter</code> to go into the conversation. Anthropic labels this view a research preview, so shortcuts may change.</p>
-<div class="table-scroll"><table><thead><tr><th scope="col">To do this</th><th scope="col">Run</th></tr></thead><tbody><tr><th scope="row">Read the latest output</th><td data-label="Run"><code>claude logs &lt;id&gt;</code></td></tr><tr><th scope="row">Go into the session</th><td data-label="Run"><code>claude attach &lt;id&gt;</code></td></tr><tr><th scope="row">Stop it</th><td data-label="Run"><code>claude stop &lt;id&gt;</code></td></tr></tbody></table></div>
+<p>Sessions are grouped by what they need: your input, still working, or completed. Press <code class="nowrap">Space</code> to read the latest output and reply, or <code class="nowrap">Enter</code> to go into the conversation. Anthropic labels this view a research preview, so shortcuts may change.</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">To do this</th><th scope="col">Run</th></tr></thead><tbody><tr><th scope="row">Read the latest output</th><td data-label="Run"><code class="nowrap">claude logs &lt;id&gt;</code></td></tr><tr><th scope="row">Go into the session</th><td data-label="Run"><code class="nowrap">claude attach &lt;id&gt;</code></td></tr><tr><th scope="row">Stop it</th><td data-label="Run"><code class="nowrap">claude stop &lt;id&gt;</code></td></tr></tbody></table></div>
 <h2 id="follow-them-from-your-iphone">Follow them from your iPhone</h2>
 <p>ClaudeWatch puts your recent sessions in one list, whatever project they belong to. Each row shows the project, the Git branch, the messages and the tool calls. Since the branch carries the name of the worktree, a good name in the terminal is a good label on the phone.</p>
 <p>On iPhone Duo, the list stays on the left while you read a session on the right.</p>
 <h2 id="how-many-is-too-many">How many is too many?</h2>
 <p>Each session spends your plan on its own. Ten at once use it about ten times as fast, and you still have to review ten results. Start with two: one that needs your judgment and one that can run alone. Add a third when you notice you're waiting.</p>
 <h2 id="close-up-properly">Close up properly</h2>
-<p>When you leave a worktree session, Claude Code checks for unsaved work. If there are changes or commits, it asks whether to keep the folder. Removing it deletes the branch too, so commit what you want first. Ignored files such as <code>.env</code> don't count as work, and they go with the folder.</p>
+<p>When you leave a worktree session, Claude Code checks for unsaved work. If there are changes or commits, it asks whether to keep the folder. Removing it deletes the branch too, so commit what you want first. Ignored files such as <code class="nowrap">.env</code> don't count as work, and they go with the folder.</p>
           <section class="cta" aria-label="ClaudeWatch">
             <div>
               <h2>One list for every session</h2>

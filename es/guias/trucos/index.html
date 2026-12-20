@@ -66,26 +66,26 @@
 <p>Di cómo sabrás que terminó: una prueba que debe pasar, un resultado esperado, una captura que debe igualar. Claude detecta sus errores cuando tiene con qué comparar.</p>
 <div class="code" data-wrap><div class="code-bar"><span>Ejemplo</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copiado">Copiar</button></div><pre><code>Agrega 10% de descuento a pedidos de más de $1,000. Está listo cuando npm test pasa y un pedido de exactamente $1,000 no recibe descuento.</code></pre></div>
 <h3 id="2-nombra-el-archivo">2. Nombra el archivo</h3>
-<p>"Agrega validación a la función de login en auth.ts" llega más rápido que "mejora el login". Escribe <code>@</code> para autocompletar la ruta.</p>
+<p>"Agrega validación a la función de login en auth.ts" llega más rápido que "mejora el login". Escribe <code class="nowrap">@</code> para autocompletar la ruta.</p>
 <h3 id="3-si-tienes-dudas-primero-el-plan">3. Si tienes dudas, primero el plan</h3>
-<p>Presiona <code>Shift+Tab</code> hasta ver el modo plan. Recibes una propuesta para corregir antes de que cambie un archivo.</p>
+<p>Presiona <code class="nowrap">Shift+Tab</code> hasta ver el modo plan. Recibes una propuesta para corregir antes de que cambie un archivo.</p>
 <h3 id="4-escribe-los-mensajes-largos-en-tu-editor">4. Escribe los mensajes largos en tu editor</h3>
-<p><code>Ctrl+G</code> abre el mensaje en tu editor de texto. Es más cómodo que pelear con los saltos de línea en la terminal.</p>
+<p><code class="nowrap">Ctrl+G</code> abre el mensaje en tu editor de texto. Es más cómodo que pelear con los saltos de línea en la terminal.</p>
 <h3 id="5-pregunta-aparte">5. Pregunta aparte</h3>
-<p><code>/btw</code> contesta una duda rápida sobre la sesión sin agregarla a la conversación.</p>
+<p><code class="nowrap">/btw</code> contesta una duda rápida sobre la sesión sin agregarla a la conversación.</p>
 <div class="code" data-wrap><div class="code-bar"><span>Claude Code</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copiado">Copiar</button></div><pre><code>/btw ¿qué archivo cambiaste primero?</code></pre></div>
 <h2 id="no-pierdas-el-control">No pierdas el control</h2>
 <h3 id="6-deten-a-tiempo">6. Detén a tiempo</h3>
-<p><code>Esc</code> interrumpe a Claude y conserva lo que lleva hecho. Corrige el rumbo en una oración y sigue.</p>
+<p><code class="nowrap">Esc</code> interrumpe a Claude y conserva lo que lleva hecho. Corrige el rumbo en una oración y sigue.</p>
 <h3 id="7-regresa-en-el-tiempo">7. Regresa en el tiempo</h3>
-<p>Con el mensaje vacío, presiona <code>Esc</code> dos veces para abrir el menú de retroceso. Puedes recuperar la conversación, el código o los dos.</p>
+<p>Con el mensaje vacío, presiona <code class="nowrap">Esc</code> dos veces para abrir el menú de retroceso. Puedes recuperar la conversación, el código o los dos.</p>
 <h3 id="8-ejecuta-un-comando-sin-salir">8. Ejecuta un comando sin salir</h3>
-<p>Empieza con <code>!</code> para usar la terminal. El resultado entra en la sesión y Claude puede aprovecharlo.</p>
+<p>Empieza con <code class="nowrap">!</code> para usar la terminal. El resultado entra en la sesión y Claude puede aprovecharlo.</p>
 <div class="code" data-wrap><div class="code-bar"><span>Claude Code</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copiado">Copiar</button></div><pre><code>! git status</code></pre></div>
 <h3 id="9-lee-lo-que-cambio">9. Lee lo que cambió</h3>
-<p><code>/diff</code> muestra los cambios de tu carpeta de trabajo, incluidos los que ha hecho Claude.</p>
+<p><code class="nowrap">/diff</code> muestra los cambios de tu carpeta de trabajo, incluidos los que ha hecho Claude.</p>
 <h3 id="10-guarda-un-mensaje-a-medias">10. Guarda un mensaje a medias</h3>
-<p><code>Ctrl+S</code> aparta tu borrador. Presiónalo otra vez con el mensaje vacío para recuperarlo.</p>
+<p><code class="nowrap">Ctrl+S</code> aparta tu borrador. Presiónalo otra vez con el mensaje vacío para recuperarlo.</p>
 <h2 id="gasta-menos">Gasta menos</h2>
 <h3 id="11-limpia-entre-tareas">11. Limpia entre tareas</h3>
 <p>La conversación de la tarea anterior hace más pesado cada mensaje nuevo. Ponle nombre al salir y podrás volver.</p>
@@ -94,7 +94,7 @@
 <p>Di qué tiene que sobrevivir al resumen.</p>
 <div class="code" data-wrap><div class="code-bar"><span>Claude Code</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copiado">Copiar</button></div><pre><code>/compact conserva los nombres de las pruebas que fallan y las decisiones que tomamos</code></pre></div>
 <h3 id="13-mira-que-llena-el-contexto">13. Mira qué llena el contexto</h3>
-<p><code>/context</code> dibuja un mapa de lo que ocupa espacio y sugiere qué recortar.</p>
+<p><code class="nowrap">/context</code> dibuja un mapa de lo que ocupa espacio y sugiere qué recortar.</p>
 <h3 id="14-ten-tus-limites-a-la-vista">14. Ten tus límites a la vista</h3>
 <p>Pide una línea de estado con tus palabras y Claude Code escribe el script.</p>
 <div class="code" data-wrap><div class="code-bar"><span>Claude Code</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copiado">Copiar</button></div><pre><code>/statusline muestra el porcentaje de uso de cinco horas y el semanal</code></pre></div>
@@ -102,9 +102,9 @@
 <h3 id="15-una-carpeta-por-tarea">15. Una carpeta por tarea</h3>
 <p><code>claude --worktree &lt;nombre&gt;</code> crea una copia de trabajo y una rama aparte. <a href="/es/guias/sesiones-en-paralelo-de-claude-code/">Aquí está el método completo</a>.</p>
 <h3 id="16-manda-trabajo-al-segundo-plano">16. Manda trabajo al segundo plano</h3>
-<p><code>Ctrl+B</code> pasa un comando en ejecución al segundo plano. <code>/background</code> hace lo mismo con toda la sesión y te devuelve la terminal.</p>
+<p><code class="nowrap">Ctrl+B</code> pasa un comando en ejecución al segundo plano. <code class="nowrap">/background</code> hace lo mismo con toda la sesión y te devuelve la terminal.</p>
 <h3 id="17-encuentra-la-sesion-que-espera">17. Encuentra la sesión que espera</h3>
-<p><code>claude agents</code> agrupa las sesiones en segundo plano según lo que necesitan de ti.</p>
+<p><code class="nowrap">claude agents</code> agrupa las sesiones en segundo plano según lo que necesitan de ti.</p>
 <h2 id="desde-tu-iphone">Desde tu iPhone</h2>
 <h3 id="18-pide-texto-que-quepa-en-la-pantalla">18. Pide texto que quepa en la pantalla</h3>
 <p>El teléfono es bueno para decidir y malo para leer diffs. Pon la extensión en el mensaje.</p>

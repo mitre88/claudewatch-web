@@ -66,26 +66,26 @@
 <p>Say how you'll know it's done: a test that must pass, an expected output, a screenshot to match. Claude catches its own mistakes when it has something to compare with.</p>
 <div class="code" data-wrap><div class="code-bar"><span>Example</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre><code>Add a 10% discount for orders over $100. Done means npm test passes and an order of exactly $100 gets no discount.</code></pre></div>
 <h3 id="2-name-the-file">2. Name the file</h3>
-<p>"Add validation to the login function in auth.ts" gets there faster than "improve the login". Type <code>@</code> to autocomplete the path.</p>
+<p>"Add validation to the login function in auth.ts" gets there faster than "improve the login". Type <code class="nowrap">@</code> to autocomplete the path.</p>
 <h3 id="3-plan-first-when-you-re-unsure">3. Plan first when you're unsure</h3>
-<p>Press <code>Shift+Tab</code> until you see plan mode. You get a proposal to correct before any file changes.</p>
+<p>Press <code class="nowrap">Shift+Tab</code> until you see plan mode. You get a proposal to correct before any file changes.</p>
 <h3 id="4-write-long-prompts-in-your-editor">4. Write long prompts in your editor</h3>
-<p>Press <code>Ctrl+G</code> to open the prompt in your default text editor. It beats fighting with line breaks in the terminal.</p>
+<p>Press <code class="nowrap">Ctrl+G</code> to open the prompt in your default text editor. It beats fighting with line breaks in the terminal.</p>
 <h3 id="5-ask-on-the-side">5. Ask on the side</h3>
-<p><code>/btw</code> answers a quick question about the session without adding it to the conversation.</p>
+<p><code class="nowrap">/btw</code> answers a quick question about the session without adding it to the conversation.</p>
 <div class="code" data-wrap><div class="code-bar"><span>Claude Code</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre><code>/btw which file did you change first?</code></pre></div>
 <h2 id="stay-in-control">Stay in control</h2>
 <h3 id="6-stop-early">6. Stop early</h3>
-<p><code>Esc</code> interrupts Claude and keeps the work done so far. Correct the course in one sentence and go on.</p>
+<p><code class="nowrap">Esc</code> interrupts Claude and keeps the work done so far. Correct the course in one sentence and go on.</p>
 <h3 id="7-go-back-in-time">7. Go back in time</h3>
-<p>With the prompt empty, press <code>Esc</code> twice to open the rewind menu. You can restore the conversation, the code or both.</p>
+<p>With the prompt empty, press <code class="nowrap">Esc</code> twice to open the rewind menu. You can restore the conversation, the code or both.</p>
 <h3 id="8-run-a-command-without-leaving">8. Run a command without leaving</h3>
-<p>Start with <code>!</code> to run something in the shell. The output joins the session, so Claude can use it.</p>
+<p>Start with <code class="nowrap">!</code> to run something in the shell. The output joins the session, so Claude can use it.</p>
 <div class="code" data-wrap><div class="code-bar"><span>Claude Code</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre><code>! git status</code></pre></div>
 <h3 id="9-read-what-it-changed">9. Read what it changed</h3>
-<p><code>/diff</code> shows the changes in your working tree, including the edits Claude has made so far.</p>
+<p><code class="nowrap">/diff</code> shows the changes in your working tree, including the edits Claude has made so far.</p>
 <h3 id="10-park-a-half-written-prompt">10. Park a half-written prompt</h3>
-<p><code>Ctrl+S</code> puts your draft aside. Press it again on an empty prompt to bring it back.</p>
+<p><code class="nowrap">Ctrl+S</code> puts your draft aside. Press it again on an empty prompt to bring it back.</p>
 <h2 id="spend-less">Spend less</h2>
 <h3 id="11-clear-between-tasks">11. Clear between tasks</h3>
 <p>A conversation about the old task makes every new message heavier. Give it a name on the way out and you can come back to it.</p>
@@ -94,7 +94,7 @@
 <p>Say what has to survive the summary.</p>
 <div class="code" data-wrap><div class="code-bar"><span>Claude Code</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre><code>/compact keep the failing test names and the decisions we made</code></pre></div>
 <h3 id="13-see-what-fills-the-context">13. See what fills the context</h3>
-<p><code>/context</code> draws a map of what's taking up space and suggests what to cut.</p>
+<p><code class="nowrap">/context</code> draws a map of what's taking up space and suggests what to cut.</p>
 <h3 id="14-keep-your-limits-in-view">14. Keep your limits in view</h3>
 <p>Ask for a status line in plain words and Claude Code writes the script.</p>
 <div class="code" data-wrap><div class="code-bar"><span>Claude Code</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre><code>/statusline show my five-hour and weekly usage percentages</code></pre></div>
@@ -102,9 +102,9 @@
 <h3 id="15-give-each-task-its-own-folder">15. Give each task its own folder</h3>
 <p><code>claude --worktree &lt;name&gt;</code> creates a separate checkout and branch. <a href="/guides/parallel-claude-code-sessions/">Here's the full method</a>.</p>
 <h3 id="16-send-work-to-the-background">16. Send work to the background</h3>
-<p><code>Ctrl+B</code> moves a running command to the background. <code>/background</code> does the same with the whole session and gives you the terminal back.</p>
+<p><code class="nowrap">Ctrl+B</code> moves a running command to the background. <code class="nowrap">/background</code> does the same with the whole session and gives you the terminal back.</p>
 <h3 id="17-find-the-session-that-s-waiting">17. Find the session that's waiting</h3>
-<p><code>claude agents</code> groups background sessions by what they need from you.</p>
+<p><code class="nowrap">claude agents</code> groups background sessions by what they need from you.</p>
 <h2 id="from-your-iphone">From your iPhone</h2>
 <h3 id="18-ask-for-text-that-fits-the-screen">18. Ask for text that fits the screen</h3>
 <p>Phones are good for decisions and bad for diffs. Set the length in the prompt.</p>

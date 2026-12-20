@@ -3,7 +3,7 @@ key: uses
 kind: uses
 path: /es/guias/formas-de-uso/
 topic: Formas de uso
-order: 8
+order: 12
 title: Seis formas de usar ClaudeWatch en tu día
 seo_title: Formas de usar ClaudeWatch con Claude Code en iPhone
 description: Situaciones reales en las que ayuda ClaudeWatch: cambios largos, pruebas, el sillón, varios proyectos, iPhone Duo y la revisión antes de algo grande.

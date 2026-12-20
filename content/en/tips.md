@@ -3,7 +3,7 @@ key: tips
 kind: tips
 path: /guides/tips/
 topic: Tips
-order: 7
+order: 11
 title: 20 Claude Code tips you can use today
 seo_title: 20 Claude Code Tips and Shortcuts Worth Keeping
 description: Short Claude Code tips checked against the official docs: better prompts, shortcuts, lower usage, parallel sessions and prompts from your iPhone.

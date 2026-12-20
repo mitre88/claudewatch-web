@@ -123,7 +123,7 @@ def main():
         card(f"{lang}-hub", t["guides"], t["hub_h1"])
         card(f"{lang}-news", t["news"], t["news_h1"], "preview-sessions")
         for key, page in build.PAGES[lang].items():
-            shot = {"waiting": "preview-home", "remote": "preview-remote", "permissions": "preview-remote", "parallel": "preview-sessions",
+            shot = {"waiting": "preview-home", "remote": "preview-remote", "permissions": "preview-remote", "parallel": "preview-sessions", "prompts": "preview-remote", "stuck": "preview-sessions",
                     "tips": "preview-remote", "uses": "preview-sessions"}.get(key, "preview-home")
             card(f"{lang}-{key}", page["topic"], re.sub(r"[`*]", "", page["title"]), shot)
     if len(sys.argv) > 1:

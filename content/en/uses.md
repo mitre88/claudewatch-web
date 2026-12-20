@@ -3,7 +3,7 @@ key: uses
 kind: uses
 path: /guides/ways-to-use/
 topic: Ways to use it
-order: 8
+order: 12
 title: Six ways to use ClaudeWatch during your day
 seo_title: Ways to Use ClaudeWatch With Claude Code on iPhone
 description: Real situations where ClaudeWatch helps: long refactors, test runs, the sofa, several projects, iPhone Duo and the last check before a big task.

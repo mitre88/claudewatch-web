@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Long Should You Leave a Coding Agent Alone?</title>
+  <meta name="description" content="What Claude Code usage data and METR&#x27;s measurements say about agent autonomy, plus a simple rule for deciding when to stay close and when to walk away.">
+  <meta name="theme-color" content="#131416">
+  <meta name="apple-itunes-app" content="app-id=6760924403">
+  <link rel="canonical" href="https://claudemonitor.app/guides/how-long-to-leave-an-agent-alone/">
+  <link rel="alternate" hreflang="en" href="https://claudemonitor.app/guides/how-long-to-leave-an-agent-alone/">
+  <link rel="alternate" hreflang="es" href="https://claudemonitor.app/es/guias/cuanto-tiempo-dejar-solo-a-un-agente/">
+  <link rel="alternate" hreflang="x-default" href="https://claudemonitor.app/guides/how-long-to-leave-an-agent-alone/">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="ClaudeWatch" href="/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ClaudeWatch">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="How Long Should You Leave a Coding Agent Alone?">
+  <meta property="og:description" content="What Claude Code usage data and METR&#x27;s measurements say about agent autonomy, plus a simple rule for deciding when to stay close and when to walk away.">
+  <meta property="og:url" content="https://claudemonitor.app/guides/how-long-to-leave-an-agent-alone/">
+  <meta property="og:image" content="https://claudemonitor.app/img/og/en-autonomy.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="article:published_time" content="2026-12-20">
+  <meta property="article:modified_time" content="2026-12-20">
+  <link rel="stylesheet" href="/landing.css">
+  <link rel="stylesheet" href="/guides.css">
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+  <script defer src="/guides.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://claudemonitor.app/guides/how-long-to-leave-an-agent-alone/#article","headline":"How long should you leave an agent alone?","description":"What Claude Code usage data and METR's measurements say about agent autonomy, plus a simple rule for deciding when to stay close and when to walk away.","datePublished":"2026-12-20","dateModified":"2026-12-20","inLanguage":"en","mainEntityOfPage":"https://claudemonitor.app/guides/how-long-to-leave-an-agent-alone/","image":"https://claudemonitor.app/img/og/en-autonomy.jpg","author":{"@id":"https://claudemonitor.app/#organization"},"publisher":{"@id":"https://claudemonitor.app/#organization"},"citation":["https://www.anthropic.com/research/measuring-agent-autonomy","https://metr.org/time-horizons/","https://code.claude.com/docs/en/best-practices"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://claudemonitor.app/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://claudemonitor.app/guides/"},{"@type":"ListItem","position":3,"name":"How long should you leave an agent alone?","item":"https://claudemonitor.app/guides/how-long-to-leave-an-agent-alone/"}]},{"@type":"Organization","@id":"https://claudemonitor.app/#organization","name":"ClaudeWatch","url":"https://claudemonitor.app/","logo":{"@type":"ImageObject","url":"https://claudemonitor.app/img/icon-512.png","width":512,"height":512}}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav-shell">
+      <a class="wordmark" href="/" aria-label="ClaudeWatch"><span class="wordmark-icon" aria-hidden="true">[cw]</span> ClaudeWatch</a>
+      <nav class="nav-links" aria-label="Main menu">
+        <a href="/guides/" aria-current="page">Guides</a>
+        <a href="/guides/tips/">Tips</a>
+        <a href="/news/">News</a>
+        <a href="/#howto">Set up on Mac</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="lang-link" href="/es/guias/cuanto-tiempo-dejar-solo-a-un-agente/" hreflang="es" lang="es">Español</a>
+        <a class="nav-store store-link" href="https://apps.apple.com/app/id6760924403"><span>App Store</span><span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <nav class="wrap crumbs" aria-label="Breadcrumb"><ol><li><a href="/guides/">Guides</a></li><li>Article</li></ol></nav>
+    <article class="wrap">
+      <header class="article-head">
+        <h1>How long should you leave an agent alone?</h1>
+        <p class="deck">The numbers people quote are in hours. The useful answer has less to do with the clock than with whether the agent can check its work without you.</p>
+        <p class="meta"><span>Updated <time datetime="2026-12-20">December 20, 2026</time></span><span>3 min read</span><span>Based on the docs for Claude Code 2.1.353</span></p>
+      </header>
+      <div class="article-body">
+        <div class="prose">
+<div class="box box-answer"><p class="box-title">Short answer</p><p>Leave it alone for as long as it has a check that answers pass or fail and whatever it does can be undone. If there's no check, stay close, because the check is you. If it can't be undone, don't leave it alone.</p></div>
+<h2 id="what-people-actually-do">What people actually do</h2>
+<p>Anthropic looked at millions of interactions and published the results in February 2026. These are the ones for Claude Code:</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Measure</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">A typical turn</th><td data-label="Result">About 45 seconds</td></tr><tr><th scope="row">The longest turn in every thousand</th><td data-label="Result">From under 25 to over 45 minutes between October and January</td></tr><tr><th scope="row">Sessions that skip approving each action, for people with fewer than 50 sessions</th><td data-label="Result">About 20%</td></tr><tr><th scope="row">The same, for people with around 750 sessions</th><td data-label="Result">Over 40%</td></tr></tbody></table></div>
+<p>One number seems to point the other way. People with more experience <strong>interrupt more</strong>: in about 9% of turns, against 5% for newcomers.</p>
+<p>They don't supervise less, they supervise differently. They stop approving step by step and save their attention for the moment something drifts.</p>
+<p>Two cautions. This is a study by the company that makes the product. And it predates auto mode becoming the starting mode, so today's proportions may be different.</p>
+<h2 id="eight-hours-doesn-t-mean-eight-hours-alone">"Eight hours" doesn't mean eight hours alone</h2>
+<p>Another figure you'll see is the <em>time horizon</em> from METR, an organization that evaluates models. An eight-hour horizon doesn't mean the agent works on its own for eight hours. It means it completes <strong>half</strong> of the tasks that would take a human expert eight hours.</p>
+<p>That changes how you read it:</p>
+<ul><li>It measures how hard the task is, not how long the agent runs.</li><li>At 50% success, the other half goes wrong.</li><li>The test tasks are well described and graded automatically. Yours rarely are.</li></ul>
+<p>The third point is the one you can change.</p>
+<h2 id="the-rule-can-it-be-checked-can-it-be-undone">The rule: can it be checked? Can it be undone?</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">Your task</th><th scope="col">How long to leave it</th><th scope="col">Example</th></tr></thead><tbody><tr><th scope="row">It has a check and can be undone</th><td data-label="How long to leave it">Until it's done</td><td data-label="Example">Moving a module to a new API, with tests</td></tr><tr><th scope="row">It can be undone, but nothing checks it</th><td data-label="How long to leave it">One step at a time</td><td data-label="Example">Redesigning a screen</td></tr><tr><th scope="row">It has a check, but can't be undone</th><td data-label="How long to leave it">Let it prepare everything, and you make the last click</td><td data-label="Example">Shipping a release</td></tr><tr><th scope="row">Neither</th><td data-label="How long to leave it">Don't leave it alone</td><td data-label="Example">Deleting customer data</td></tr></tbody></table></div>
+<p>A check can be a test suite, a command that exits with no errors or a screenshot to compare. If you don't have one, the best first task is asking for it.</p>
+<h2 id="five-questions-before-you-get-up">Five questions before you get up</h2>
+<p>They come from the official docs, and they work for ten minutes or for a whole night:</p>
+<ol><li><strong>Does it know what done looks like?</strong> A condition, a spec or a test that fails today.</li><li><strong>Can it check its own work?</strong> The command, and permission to run it.</li><li><strong>What can it touch?</strong> A branch or a worktree, not main.</li><li><strong>What stops it?</strong> A number of turns or a spending cap.</li><li><strong>Who signs off?</strong> A person approves before anything is merged or published.</li></ol>
+<p>In an open session, most of that fits on one line:</p>
+<div class="code" data-wrap><div class="code-bar"><span>Goal with a limit</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre><code>/goal npm test exits with no errors and only files in src/billing change, or stop after 20 turns</code></pre></div>
+<h2 id="watch-the-first-minute">Watch the first minute</h2>
+<p>Big detours tend to start early: it opens the wrong file or understands something else. Stay for the start. If it's going well, get up.</p>
+<p>To build trust, we suggest stretching the time in stages. Start with ten-minute tasks and check everything. After several in a row without surprises, give it a half-hour one. If something goes wrong, don't blame the clock: find out which check was missing.</p>
+<h2 id="in-the-meantime">In the meantime</h2>
+<p>The costly part isn't the agent getting it wrong. It's the agent waiting for you without you knowing. Set up <a href="/guides/know-when-claude-code-is-waiting/">an alert for when it needs you</a> and leave your iPhone in view with ClaudeWatch. One glance tells you if it's still working.</p>
+          <section class="cta" aria-label="ClaudeWatch">
+            <div>
+              <h2>Step away without losing track</h2>
+              <p>Put ClaudeWatch on your iPhone and see at a glance whether the session is working or waiting.</p>
+              <a class="button button-dark store-link" href="https://apps.apple.com/app/id6760924403"><span>Download on the App Store</span><span class="arrow" aria-hidden="true">↗</span></a>
+              <small>Free download. 5-day trial, then a paid Pro plan.</small>
+            </div>
+            <img src="/img/preview-home.webp" width="720" height="1565" loading="lazy" decoding="async" alt="">
+          </section>
+          <section class="sources" aria-labelledby="sources">
+            <h2 id="sources">Sources</h2>
+            <ul><li><a href="https://www.anthropic.com/research/measuring-agent-autonomy" rel="noopener">Anthropic: Measuring AI agent autonomy in practice, February 2026</a></li><li><a href="https://metr.org/time-horizons/" rel="noopener">METR: Time horizons of frontier AI models, updated September 2026</a></li><li><a href="https://code.claude.com/docs/en/best-practices" rel="noopener">Claude Code docs: Let Claude run without you</a></li></ul>
+          </section>
+        </div>
+        <aside class="toc">
+          <nav aria-label="On this page">
+            <details open>
+              <summary>On this page</summary>
+              <ol>
+            <li><a href="#what-people-actually-do">What people actually do</a></li>
+            <li><a href="#eight-hours-doesn-t-mean-eight-hours-alone">"Eight hours" doesn't mean eight hours alone</a></li>
+            <li><a href="#the-rule-can-it-be-checked-can-it-be-undone">The rule: can it be checked? Can it be undone?</a></li>
+            <li><a href="#five-questions-before-you-get-up">Five questions before you get up</a></li>
+            <li><a href="#watch-the-first-minute">Watch the first minute</a></li>
+            <li><a href="#in-the-meantime">In the meantime</a></li>
+              </ol>
+            </details>
+          </nav>
+        </aside>
+      </div>
+    </article>
+    <section class="related" aria-labelledby="related">
+      <div class="wrap">
+        <h2 id="related">Keep reading</h2>
+        <ul class="rows">
+        <li><a href="/guides/know-when-claude-code-is-waiting/"><span class="key">Alerts</span><div><h3>How to know when Claude Code is waiting for you</h3><p>Find out when Claude Code needs an answer without watching the terminal: a macOS notification hook, a phone push, or an iPhone open on your desk.</p></div><span class="time">4 min</span></a></li>
+        <li><a href="/guides/claude-code-permission-modes/"><span class="key">Permissions</span><div><h3>Claude Code permission modes, and what your phone can't approve</h3><p>What each Claude Code permission mode allows, why a prompt sent from your phone is denied, and a small set of allow rules that fixes it safely.</p></div><span class="time">3 min</span></a></li>
+        <li><a href="/guides/claude-code-stuck/"><span class="key">Troubleshooting</span><div><h3>Is Claude Code stuck? What each sign means and how to get out</h3><p>How to tell whether Claude Code is working, waiting or frozen, what each terminal message means, and how to pick up again without losing your progress.</p></div><span class="time">4 min</span></a></li>
+      </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-shell">
+      <div>
+        <a class="wordmark" href="/" aria-label="ClaudeWatch"><span class="wordmark-icon" aria-hidden="true">[cw]</span> ClaudeWatch</a>
+        <p>ClaudeWatch is an independent app and is not affiliated with Anthropic.</p>
+      </div>
+      <nav aria-label="Resources">
+        <a href="/guides/">Guides</a>
+        <a href="/news/">News</a>
+        <a href="/support">Support</a>
+        <a href="/privacy">Privacy policy</a>
+        <a href="/terms">Terms</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

@@ -3,7 +3,7 @@ key: waiting
 kind: guide
 path: /es/guias/saber-cuando-claude-code-te-espera/
 topic: Alertas
-order: 1
+order: 2
 title: Cómo saber cuándo Claude Code te está esperando
 seo_title: Cómo saber cuándo Claude Code espera tu respuesta
 description: Entérate de que Claude Code necesita una respuesta sin vigilar la terminal: un aviso de macOS, un push en el teléfono o el iPhone abierto en tu escritorio.

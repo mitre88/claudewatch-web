@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claude Code Stuck? What Each Sign Means and What to Do</title>
+  <meta name="description" content="How to tell whether Claude Code is working, waiting or frozen, what each terminal message means, and how to pick up again without losing your progress.">
+  <meta name="theme-color" content="#131416">
+  <meta name="apple-itunes-app" content="app-id=6760924403">
+  <link rel="canonical" href="https://claudemonitor.app/guides/claude-code-stuck/">
+  <link rel="alternate" hreflang="en" href="https://claudemonitor.app/guides/claude-code-stuck/">
+  <link rel="alternate" hreflang="es" href="https://claudemonitor.app/es/guias/claude-code-se-atoro/">
+  <link rel="alternate" hreflang="x-default" href="https://claudemonitor.app/guides/claude-code-stuck/">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="ClaudeWatch" href="/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ClaudeWatch">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Claude Code Stuck? What Each Sign Means and What to Do">
+  <meta property="og:description" content="How to tell whether Claude Code is working, waiting or frozen, what each terminal message means, and how to pick up again without losing your progress.">
+  <meta property="og:url" content="https://claudemonitor.app/guides/claude-code-stuck/">
+  <meta property="og:image" content="https://claudemonitor.app/img/og/en-stuck.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="article:published_time" content="2026-12-20">
+  <meta property="article:modified_time" content="2026-12-20">
+  <link rel="stylesheet" href="/landing.css">
+  <link rel="stylesheet" href="/guides.css">
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+  <script defer src="/guides.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://claudemonitor.app/guides/claude-code-stuck/#article","headline":"Is Claude Code stuck? What each sign means and how to get out","description":"How to tell whether Claude Code is working, waiting or frozen, what each terminal message means, and how to pick up again without losing your progress.","datePublished":"2026-12-20","dateModified":"2026-12-20","inLanguage":"en","mainEntityOfPage":"https://claudemonitor.app/guides/claude-code-stuck/","image":"https://claudemonitor.app/img/og/en-stuck.jpg","author":{"@id":"https://claudemonitor.app/#organization"},"publisher":{"@id":"https://claudemonitor.app/#organization"},"citation":["https://code.claude.com/docs/en/troubleshooting","https://code.claude.com/docs/en/errors","https://code.claude.com/docs/en/checkpointing","https://code.claude.com/docs/en/best-practices"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://claudemonitor.app/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://claudemonitor.app/guides/"},{"@type":"ListItem","position":3,"name":"Is Claude Code stuck? What each sign means and how to get out","item":"https://claudemonitor.app/guides/claude-code-stuck/"}]},{"@type":"Organization","@id":"https://claudemonitor.app/#organization","name":"ClaudeWatch","url":"https://claudemonitor.app/","logo":{"@type":"ImageObject","url":"https://claudemonitor.app/img/icon-512.png","width":512,"height":512}}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav-shell">
+      <a class="wordmark" href="/" aria-label="ClaudeWatch"><span class="wordmark-icon" aria-hidden="true">[cw]</span> ClaudeWatch</a>
+      <nav class="nav-links" aria-label="Main menu">
+        <a href="/guides/" aria-current="page">Guides</a>
+        <a href="/guides/tips/">Tips</a>
+        <a href="/news/">News</a>
+        <a href="/#howto">Set up on Mac</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="lang-link" href="/es/guias/claude-code-se-atoro/" hreflang="es" lang="es">Español</a>
+        <a class="nav-store store-link" href="https://apps.apple.com/app/id6760924403"><span>App Store</span><span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <nav class="wrap crumbs" aria-label="Breadcrumb"><ol><li><a href="/guides/">Guides</a></li><li>Troubleshooting</li></ol></nav>
+    <article class="wrap">
+      <header class="article-head">
+        <h1>Is Claude Code stuck? What each sign means and how to get out</h1>
+        <p class="deck">You almost never need to close the terminal. The last line usually tells you whether to wait, interrupt or start over.</p>
+        <p class="meta"><span>Updated <time datetime="2026-12-20">December 20, 2026</time></span><span>4 min read</span><span>Based on the docs for Claude Code 2.1.353</span></p>
+      </header>
+      <div class="article-body">
+        <div class="prose">
+<div class="box box-answer"><p class="box-title">Short answer</p><p>If you see a countdown, wait: Claude Code retries on its own. If it's working on the wrong thing, press <code class="nowrap">Esc</code> and redirect it. If you've already corrected it twice, use <code class="nowrap">/clear</code> and write a better prompt. If the window doesn't respond, press <code class="nowrap">Ctrl+C</code>, close it and come back with <code class="nowrap">claude --resume</code>.</p></div>
+<h2 id="read-the-last-line">Read the last line</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">What you see</th><th scope="col">What's happening</th><th scope="col">What to do</th></tr></thead><tbody><tr><th scope="row"><code>Waiting for API response</code></th><td data-label="What&#x27;s happening">At least 20 seconds without any data. It hasn't failed yet</td><td data-label="What to do">Wait. If it keeps coming back, check your network</td></tr><tr><th scope="row"><code>retrying in 8s · attempt 2/10</code></th><td data-label="What&#x27;s happening">It's retrying on its own, up to 10 times</td><td data-label="What to do">Wait</td></tr><tr><th scope="row"><code>Repeated 529 Overloaded errors</code></th><td data-label="What&#x27;s happening">The service is at capacity for everyone. It doesn't use up your limit</td><td data-label="What to do">Try again in a few minutes or switch models with <code class="nowrap">/model</code></td></tr><tr><th scope="row"><code>You've hit your session limit</code></th><td data-label="What&#x27;s happening">Your usage window ran out</td><td data-label="What to do">Check <code class="nowrap">/usage</code>. <a href="/guides/claude-code-usage-limits/">Here's how the limits work</a></td></tr><tr><th scope="row"><code class="nowrap">Context limit reached</code></th><td data-label="What&#x27;s happening">The conversation no longer fits</td><td data-label="What to do"><code class="nowrap">/compact</code> to summarize or <code class="nowrap">/clear</code> to start over</td></tr><tr><th scope="row"><code>Autocompact is thrashing</code></th><td data-label="What&#x27;s happening">Something huge keeps refilling the context</td><td data-label="What to do">Ask it to read that file in parts</td></tr><tr><th scope="row">A question or a permission prompt</th><td data-label="What&#x27;s happening">It's waiting for you</td><td data-label="What to do">Answer it. <a href="/guides/know-when-claude-code-is-waiting/">To hear about it sooner, set up an alert</a></td></tr></tbody></table></div>
+<p>If the service is down for everyone, <code class="nowrap">status.claude.com</code> will say so.</p>
+<h2 id="it-s-working-but-on-the-wrong-thing">It's working, but on the wrong thing</h2>
+<p>Don't wait for it to finish. <code class="nowrap">Esc</code> stops it and keeps what it has done so far. Redirect it in one sentence:</p>
+<div class="code" data-wrap><div class="code-bar"><span>After Esc</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre><code>Stop there. The problem is in [src/auth/], not on the login screen. Undo what you changed outside that folder and continue from there.</code></pre></div>
+<p>If you only want to add a detail, don't interrupt. Type it and press <code class="nowrap">Enter</code>: it joins the queue and Claude reads it as soon as it can.</p>
+<h2 id="it-s-going-in-circles-on-the-same-error">It's going in circles on the same error</h2>
+<p>Every failed attempt stays in the conversation, and Claude rereads it with every message. That's why a third correction rarely works. The official docs recommend starting over after two.</p>
+<ol><li>Ask for a summary of what was tried.</li><li>Run <code class="nowrap">/clear</code>.</li><li>Start with what you learned:</li></ol>
+<div class="code" data-wrap><div class="code-bar"><span>Fresh prompt</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre><code>Goal: [each payment is confirmed only once]. We already tried [disabling the button] and [checking the status before charging], and it failed because [the bank sends two notices]. Don't repeat those paths. Explain the cause and propose a plan before you edit.</code></pre></div>
+<h2 id="it-broke-something-that-worked">It broke something that worked</h2>
+<p>With the prompt empty, press <code class="nowrap">Esc</code> twice or type <code class="nowrap">/rewind</code>. Pick an earlier point and choose whether to restore the code, the conversation or both.</p>
+<p>It has two limits:</p>
+<ul><li>It doesn't restore files that only a terminal command changed.</li><li>It usually doesn't restore what a subagent edited either.</li></ul>
+<p>That's what Git is for. Commit before you ask for a big change and you'll always have somewhere to go back to.</p>
+<h2 id="it-says-it-s-done-and-it-isn-t">It says it's done, and it isn't</h2>
+<p>Claude stops when the work <em>looks</em> done. Give it something that answers pass or fail:</p>
+<div class="code" data-wrap><div class="code-bar"><span>A goal it can check</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre><code>/goal npm test exits with no errors and no file outside src/payments changes, or stop after 20 turns</code></pre></div>
+<p>With <code class="nowrap">/goal</code>, a separate model checks the condition after every turn, and Claude keeps going until it's met.</p>
+<h2 id="the-terminal-doesn-t-respond">The terminal doesn't respond</h2>
+<ol><li>Press <code class="nowrap">Ctrl+C</code> to cancel whatever is running.</li><li>If nothing happens, close the window.</li><li>Open another one in the same folder and pick up the conversation:</li></ol>
+<div class="code"><div class="code-bar"><span>Terminal</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre tabindex="0"><code>claude --resume</code></pre></div>
+<p>To go straight back to the most recent one, use <code class="nowrap">claude --continue</code>.</p>
+<h2 id="it-s-slow-or-using-a-lot-of-memory">It's slow or using a lot of memory</h2>
+<ul><li><code class="nowrap">/compact</code> shrinks the conversation. Close and reopen between big tasks.</li><li>Add large generated folders to <code class="nowrap">.gitignore</code>.</li><li>Run <code class="nowrap">claude --safe-mode</code>. If that helps, the cause is a plugin, an MCP server or a hook.</li><li><code class="nowrap">/doctor</code> checks your installation and suggests fixes.</li></ul>
+<h2 id="before-you-give-up-on-it">Before you give up on it</h2>
+<p>A long task can go several minutes without writing any text. Press <code class="nowrap">Ctrl+T</code> to see its to-do list, or <code class="nowrap">Ctrl+O</code> to see every tool it uses. From your phone, open the session in ClaudeWatch: if new messages appear or the tool count goes up, it's still moving.</p>
+          <section class="cta" aria-label="ClaudeWatch">
+            <div>
+              <h2>See if it's moving from anywhere</h2>
+              <p>Open the session in ClaudeWatch and read the latest messages on your iPhone.</p>
+              <a class="button button-dark store-link" href="https://apps.apple.com/app/id6760924403"><span>Download on the App Store</span><span class="arrow" aria-hidden="true">↗</span></a>
+              <small>Free download. 5-day trial, then a paid Pro plan.</small>
+            </div>
+            <img src="/img/preview-home.webp" width="720" height="1565" loading="lazy" decoding="async" alt="">
+          </section>
+          <section class="sources" aria-labelledby="sources">
+            <h2 id="sources">Sources</h2>
+            <ul><li><a href="https://code.claude.com/docs/en/troubleshooting" rel="noopener">Claude Code docs: Troubleshooting</a></li><li><a href="https://code.claude.com/docs/en/errors" rel="noopener">Claude Code docs: Error reference</a></li><li><a href="https://code.claude.com/docs/en/checkpointing" rel="noopener">Claude Code docs: Checkpointing</a></li><li><a href="https://code.claude.com/docs/en/best-practices" rel="noopener">Claude Code docs: Best practices</a></li></ul>
+          </section>
+        </div>
+        <aside class="toc">
+          <nav aria-label="On this page">
+            <details open>
+              <summary>On this page</summary>
+              <ol>
+            <li><a href="#read-the-last-line">Read the last line</a></li>
+            <li><a href="#it-s-working-but-on-the-wrong-thing">It's working, but on the wrong thing</a></li>
+            <li><a href="#it-s-going-in-circles-on-the-same-error">It's going in circles on the same error</a></li>
+            <li><a href="#it-broke-something-that-worked">It broke something that worked</a></li>
+            <li><a href="#it-says-it-s-done-and-it-isn-t">It says it's done, and it isn't</a></li>
+            <li><a href="#the-terminal-doesn-t-respond">The terminal doesn't respond</a></li>
+            <li><a href="#it-s-slow-or-using-a-lot-of-memory">It's slow or using a lot of memory</a></li>
+            <li><a href="#before-you-give-up-on-it">Before you give up on it</a></li>
+              </ol>
+            </details>
+          </nav>
+        </aside>
+      </div>
+    </article>
+    <section class="related" aria-labelledby="related">
+      <div class="wrap">
+        <h2 id="related">Keep reading</h2>
+        <ul class="rows">
+        <li><a href="/guides/know-when-claude-code-is-waiting/"><span class="key">Alerts</span><div><h3>How to know when Claude Code is waiting for you</h3><p>Find out when Claude Code needs an answer without watching the terminal: a macOS notification hook, a phone push, or an iPhone open on your desk.</p></div><span class="time">4 min</span></a></li>
+        <li><a href="/guides/claude-code-usage-limits/"><span class="key">Usage</span><div><h3>Claude Code usage limits: the two clocks behind them</h3><p>When the five-hour window starts, when the weekly limit resets, how to see what you have left, and the habits that make your Claude Code usage last.</p></div><span class="time">3 min</span></a></li>
+        <li><a href="/guides/claude-code-prompt-templates/"><span class="key">Templates</span><div><h3>15 Claude Code prompts, ready to copy</h3><p>Templates to understand a project, plan, fix bugs, review changes and wrap up the day with Claude Code. Copy one, change the brackets and send it.</p></div><span class="time">4 min</span></a></li>
+      </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-shell">
+      <div>
+        <a class="wordmark" href="/" aria-label="ClaudeWatch"><span class="wordmark-icon" aria-hidden="true">[cw]</span> ClaudeWatch</a>
+        <p>ClaudeWatch is an independent app and is not affiliated with Anthropic.</p>
+      </div>
+      <nav aria-label="Resources">
+        <a href="/guides/">Guides</a>
+        <a href="/news/">News</a>
+        <a href="/support">Support</a>
+        <a href="/privacy">Privacy policy</a>
+        <a href="/terms">Terms</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

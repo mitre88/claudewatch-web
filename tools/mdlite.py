@@ -31,6 +31,9 @@ def front_matter(source):
     return meta, body.strip("\n")
 
 
+NOWRAP = ' class="nowrap"'  # short commands stay on one line
+
+
 def inline(text):
     stash = []
 
@@ -38,7 +41,7 @@ def inline(text):
         stash.append(markup)
         return f"\x00{len(stash) - 1}\x00"
 
-    text = re.sub(r"`([^`]+)`", lambda m: keep(f"<code>{html.escape(m[1], quote=False)}</code>"), text)
+    text = re.sub(r"`([^`]+)`", lambda m: keep(f"<code{NOWRAP if len(m[1]) <= 22 else ''}>{html.escape(m[1], quote=False)}</code>"), text)
     text = html.escape(text, quote=False)
 
     def link(match):

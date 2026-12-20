@@ -3,7 +3,7 @@ key: parallel
 kind: guide
 path: /es/guias/sesiones-en-paralelo-de-claude-code/
 topic: Trabajo en paralelo
-order: 5
+order: 7
 title: Varias sesiones de Claude Code sin perder el hilo
 seo_title: Sesiones de Claude Code en paralelo con git worktrees
 description: Dale a cada sesión de Claude Code su propia carpeta y nombre, manda algunas al segundo plano y mira cuál te necesita. Con comandos para copiar.

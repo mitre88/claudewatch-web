@@ -61,7 +61,7 @@
       </header>
       <div class="article-body">
         <div class="prose">
-<div class="box box-answer"><p class="box-title">Respuesta corta</p><p>Empieza cada tarea con <code>claude --worktree &lt;nombre&gt;</code>. Cada sesión tiene su propia carpeta y su propia rama, así que los cambios no chocan. Manda al segundo plano las que no te necesitan y revísalas con <code>claude agents</code>.</p></div>
+<div class="box box-answer"><p class="box-title">Respuesta corta</p><p>Empieza cada tarea con <code>claude --worktree &lt;nombre&gt;</code>. Cada sesión tiene su propia carpeta y su propia rama, así que los cambios no chocan. Manda al segundo plano las que no te necesitan y revísalas con <code class="nowrap">claude agents</code>.</p></div>
 <h2 id="un-worktree-por-tarea">Un worktree por tarea</h2>
 <p>Un worktree es otra copia de trabajo del mismo repositorio, con sus archivos y su rama. Abre dos terminales en tu proyecto y ejecuta un comando en cada una:</p>
 <div class="code"><div class="code-bar"><span>Terminal 1</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copiado">Copiar</button></div><pre tabindex="0"><code>claude --worktree arreglo-login</code></pre></div>
@@ -70,9 +70,9 @@
 <div class="code"><div class="code-bar"><span>Tu proyecto</span></div><pre tabindex="0"><code>.claude/worktrees/
 ├── arreglo-login/      rama worktree-arreglo-login
 └── indice-busqueda/    rama worktree-indice-busqueda</code></pre></div>
-<p>Agrega <code>.claude/worktrees/</code> a <code>.gitignore</code> para que no aparezcan como archivos nuevos. Si nunca has usado Claude Code en ese repositorio, ejecuta <code>claude</code> ahí una vez y acepta el aviso de confianza.</p>
+<p>Agrega <code class="nowrap">.claude/worktrees/</code> a <code class="nowrap">.gitignore</code> para que no aparezcan como archivos nuevos. Si nunca has usado Claude Code en ese repositorio, ejecuta <code class="nowrap">claude</code> ahí una vez y acepta el aviso de confianza.</p>
 <h3 id="lleva-tus-archivos-locales">Lleva tus archivos locales</h3>
-<p>Un worktree nuevo solo trae lo que está en Git, así que tu <code>.env</code> no viene. Escribe los archivos ignorados que quieres copiar en <code>.worktreeinclude</code>, en la raíz del proyecto:</p>
+<p>Un worktree nuevo solo trae lo que está en Git, así que tu <code class="nowrap">.env</code> no viene. Escribe los archivos ignorados que quieres copiar en <code class="nowrap">.worktreeinclude</code>, en la raíz del proyecto:</p>
 <div class="code" data-wrap><div class="code-bar"><span>.worktreeinclude</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copiado">Copiar</button></div><pre><code>.env
 .env.local</code></pre></div>
 <h2 id="usa-nombres-que-reconozcas-manana">Usa nombres que reconozcas mañana</h2>
@@ -84,15 +84,15 @@
 <div class="code"><div class="code-bar"><span>Terminal</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copiado">Copiar</button></div><pre tabindex="0"><code>claude --bg "Averigua por qué fallan las pruebas de fechas los domingos. No cambies código, solo explica la causa."</code></pre></div>
 <p>Luego abre la lista:</p>
 <div class="code"><div class="code-bar"><span>Terminal</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copiado">Copiar</button></div><pre tabindex="0"><code>claude agents</code></pre></div>
-<p>Las sesiones se agrupan según lo que necesitan: tu respuesta, en proceso o terminadas. Presiona <code>Espacio</code> para leer lo último y contestar, o <code>Enter</code> para entrar en la conversación. Anthropic la presenta como una vista preliminar, así que los atajos pueden cambiar.</p>
-<div class="table-scroll"><table><thead><tr><th scope="col">Para</th><th scope="col">Ejecuta</th></tr></thead><tbody><tr><th scope="row">Leer lo último</th><td data-label="Ejecuta"><code>claude logs &lt;id&gt;</code></td></tr><tr><th scope="row">Entrar en la sesión</th><td data-label="Ejecuta"><code>claude attach &lt;id&gt;</code></td></tr><tr><th scope="row">Detenerla</th><td data-label="Ejecuta"><code>claude stop &lt;id&gt;</code></td></tr></tbody></table></div>
+<p>Las sesiones se agrupan según lo que necesitan: tu respuesta, en proceso o terminadas. Presiona <code class="nowrap">Espacio</code> para leer lo último y contestar, o <code class="nowrap">Enter</code> para entrar en la conversación. Anthropic la presenta como una vista preliminar, así que los atajos pueden cambiar.</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Para</th><th scope="col">Ejecuta</th></tr></thead><tbody><tr><th scope="row">Leer lo último</th><td data-label="Ejecuta"><code class="nowrap">claude logs &lt;id&gt;</code></td></tr><tr><th scope="row">Entrar en la sesión</th><td data-label="Ejecuta"><code class="nowrap">claude attach &lt;id&gt;</code></td></tr><tr><th scope="row">Detenerla</th><td data-label="Ejecuta"><code class="nowrap">claude stop &lt;id&gt;</code></td></tr></tbody></table></div>
 <h2 id="siguelas-desde-tu-iphone">Síguelas desde tu iPhone</h2>
 <p>ClaudeWatch reúne tus sesiones recientes en una lista, sin importar el proyecto. Cada fila muestra el proyecto, la rama de Git, los mensajes y las herramientas usadas. Como la rama lleva el nombre del worktree, un buen nombre en la terminal es una buena etiqueta en el teléfono.</p>
 <p>En iPhone Duo, la lista se queda a la izquierda mientras lees una sesión a la derecha.</p>
 <h2 id="cuantas-son-demasiadas">¿Cuántas son demasiadas?</h2>
 <p>Cada sesión gasta de tu plan por su cuenta. Diez a la vez lo consumen unas diez veces más rápido, y además tienes que revisar diez resultados. Empieza con dos: una que necesite tu criterio y otra que pueda avanzar sola. Agrega la tercera cuando notes que estás esperando.</p>
 <h2 id="cierra-bien">Cierra bien</h2>
-<p>Al salir de una sesión con worktree, Claude Code busca trabajo sin guardar. Si hay cambios o commits, te pregunta si quieres conservar la carpeta. Al quitarla también se borra la rama, así que antes confirma lo que te interese. Los archivos ignorados, como <code>.env</code>, no cuentan como trabajo y se van con la carpeta.</p>
+<p>Al salir de una sesión con worktree, Claude Code busca trabajo sin guardar. Si hay cambios o commits, te pregunta si quieres conservar la carpeta. Al quitarla también se borra la rama, así que antes confirma lo que te interese. Los archivos ignorados, como <code class="nowrap">.env</code>, no cuentan como trabajo y se van con la carpeta.</p>
           <section class="cta" aria-label="ClaudeWatch">
             <div>
               <h2>Una lista para todas tus sesiones</h2>

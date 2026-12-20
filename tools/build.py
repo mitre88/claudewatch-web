@@ -36,9 +36,9 @@ T = {
         "trial": "Free download. 5-day trial, then a paid Pro plan.",
         "last_title": "Take Claude Code with you.", "last_body": "Download ClaudeWatch, then pair it with your Mac.",
         "hub_title": "Claude Code Guides, Tips and News | ClaudeWatch",
-        "hub_description": "Practical guides for people who run Claude Code on a Mac: alerts, usage limits, permissions, parallel sessions and following it all from an iPhone.",
+        "hub_description": "Guides, 20 tips and 15 ready-to-copy prompts for Claude Code on a Mac: alerts, usage limits, CLAUDE.md, permissions and what to do when it gets stuck.",
         "hub_h1": "Guides for the hours you spend with Claude Code.",
-        "hub_body": "Alerts, limits, permissions and parallel sessions, explained in plain words. Every guide cites its sources and says when it was last checked.",
+        "hub_body": "Prompts to copy, alerts, limits, permissions and what to do when it gets stuck, in plain words. Every guide cites its sources and says when it was last checked.",
         "ask": "Where are you when Claude needs an answer?",
         "options": [
             ("At the Mac, in another window", "waiting", 0), ("Out of the house", "remote", None),
@@ -59,9 +59,9 @@ T = {
         "trial": "Descarga gratuita. Prueba de 5 días y después un plan Pro de pago.",
         "last_title": "Lleva Claude Code contigo.", "last_body": "Descarga ClaudeWatch y luego vincúlalo con tu Mac.",
         "hub_title": "Guías, trucos y noticias de Claude Code | ClaudeWatch",
-        "hub_description": "Guías prácticas para quienes usan Claude Code en una Mac: alertas, límites de uso, permisos, sesiones en paralelo y cómo seguirlo desde un iPhone.",
+        "hub_description": "Guías, 20 trucos y 15 mensajes listos para Claude Code en la Mac: alertas, límites de uso, CLAUDE.md, permisos y qué hacer cuando se atora.",
         "hub_h1": "Guías para las horas que pasas con Claude Code.",
-        "hub_body": "Alertas, límites, permisos y sesiones en paralelo, explicados con palabras sencillas. Cada guía cita sus fuentes y dice cuándo se revisó.",
+        "hub_body": "Mensajes para copiar, alertas, límites, permisos y qué hacer cuando se atora, con palabras sencillas. Cada guía cita sus fuentes y dice cuándo se revisó.",
         "ask": "¿Dónde estás cuando Claude necesita una respuesta?",
         "options": [
             ("En la Mac, en otra ventana", "waiting", 0), ("Fuera de casa", "remote", None),
@@ -86,11 +86,13 @@ HOME = {
            "pages": {
                "waiting": ("Savoir quand Claude Code vous attend", "Une alerte macOS, une notification push ou un iPhone sur le bureau : lequel choisir, et quand."),
                "limits": ("Les limites d’utilisation de Claude Code : deux horloges", ""),
-               "permissions": ("Les modes d’autorisation, et ce que votre téléphone ne peut pas approuver", ""),
-               "parallel": ("Plusieurs sessions Claude Code sans perdre le fil", ""),
-               "remote": ("ClaudeWatch ou Remote Control : lequel vous convient", "")}},
+               "prompts": ("15 prompts pour Claude Code, prêts à copier", ""),
+               "claude-md": ("CLAUDE.md : quoi écrire et quoi enlever", ""),
+               "stuck": ("Claude Code est bloqué ? Ce que veut dire chaque signe", ""),
+               "autonomy": ("Combien de temps laisser un agent travailler seul ?", "")},
+           "topics": {"prompts": "Modèles", "claude-md": "Mémoire du projet", "stuck": "Dépannage", "autonomy": "Article", "limits": "Utilisation"}},
 }
-HOME_LEAD, HOME_LIST = "waiting", ("limits", "permissions", "parallel", "remote")
+HOME_LEAD, HOME_LIST = "waiting", ("prompts", "claude-md", "stuck", "autonomy", "limits")
 DAILY_TIPS = (1, 5, 8, 11, 12, 14, 18)  # one for each day of the week, all with something to copy
 
 
@@ -443,7 +445,7 @@ def content_block(lang):
     english = "" if read == lang else ' hreflang="en"'
     paths = (HUBS[read], pages["tips"]["path"], pages["uses"]["path"], NEWS[read])
     links = "".join(f'<a href="{path}"{english}>{label}</a>' for label, path in zip(h["links"], paths))
-    listed = "".join(f'<li><a href="{pages[k]["path"]}"{english}><h3>{mdlite.inline(name(k))}</h3><span>{minutes(k)}</span></a></li>' for k in HOME_LIST)
+    listed = "".join(f'<li><a href="{pages[k]["path"]}"{english}><h3>{mdlite.inline(name(k))}</h3><span>{minutes(k)}</span><p>{h.get("topics", {}).get(k, pages[k]["topic"])}</p></a></li>' for k in HOME_LIST)
     tips = "".join(f'<li{"" if i == 0 else " hidden"}>{tip}</li>' for i, tip in enumerate(daily_tips(lang)))
     news = "".join(
         f'<li><a href="{NEWS[read]}#{n["id"]}"{english}><time datetime="{n["date"]}">{nice_date(n["date"], read)}</time>'

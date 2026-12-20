@@ -3,7 +3,7 @@ key: limits
 kind: guide
 path: /es/guias/limites-de-uso-de-claude-code/
 topic: Uso
-order: 3
+order: 5
 title: Límites de uso de Claude Code: los dos relojes que los controlan
 seo_title: Límites de uso de Claude Code: 5 horas y semanal
 description: Cuándo empieza la ventana de cinco horas, cuándo se reinicia el límite semanal, cómo ver lo que te queda y qué hábitos hacen que rinda más.

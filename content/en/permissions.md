@@ -3,7 +3,7 @@ key: permissions
 kind: guide
 path: /guides/claude-code-permission-modes/
 topic: Permissions
-order: 4
+order: 6
 title: Claude Code permission modes, and what your phone can't approve
 seo_title: Claude Code Permission Modes: Auto, Plan, Manual and More
 description: What each Claude Code permission mode allows, why a prompt sent from your phone is denied, and a small set of allow rules that fixes it safely.

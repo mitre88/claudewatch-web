@@ -3,7 +3,7 @@ key: parallel
 kind: guide
 path: /guides/parallel-claude-code-sessions/
 topic: Parallel work
-order: 5
+order: 7
 title: Run several Claude Code sessions without losing track
 seo_title: Run Parallel Claude Code Sessions With Git Worktrees
 description: Give each Claude Code session its own worktree and name, run some in the background, and see which one needs you. With commands you can copy.

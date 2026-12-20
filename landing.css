@@ -502,7 +502,7 @@ h1 em { display: block; font-style: normal; color: var(--accent); margin-top: .1
 .home-head nav a:hover { color: #874417; }
 .home-note { margin-block-start: .5rem; color: var(--paper-muted); }
 .home-grid { display: grid; grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 4.25rem) clamp(2rem, 5vw, 4.5rem); margin-block-start: clamp(1.5rem, 3vw, 2.5rem); }
-.home-stage { position: relative; display: block; height: clamp(14rem, 25vw, 19.5rem); overflow: hidden; border-radius: 1rem; background: #433448; }
+.home-stage { position: relative; display: block; height: clamp(14rem, 31vw, 24.5rem); overflow: hidden; border-radius: 1rem; background: #433448; }
 .home-stage img { position: absolute; inset: 1.75rem auto auto 50%; width: min(58%, 17rem); height: auto; border: 5px solid #221b26; border-block-end: 0; border-radius: 2.1rem 2.1rem 0 0; transform: translateX(-50%); transition: transform 320ms var(--ease); }
 .home-lead a { display: block; }
 .home-lead a:hover img { transform: translate(-50%, -.4rem); }
@@ -513,6 +513,7 @@ h1 em { display: block; font-style: normal; color: var(--accent); margin-top: .1
 .home-list ul, .home-news ul { border-block-end: 1px solid #c9c3ba; }
 .home-list li a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: .25rem 1.25rem; padding-block: clamp(1.15rem, 1.9vw, 1.55rem); }
 .home-list h3 { font-size: clamp(1.125rem, 1.7vw, 1.3125rem); line-height: 1.28; letter-spacing: -.016em; }
+.home-list p { grid-column: 1; color: var(--paper-muted); font-size: .9375rem; }
 .home-lead a:hover h3, .home-list a:hover h3, .home-news a:hover h4 { color: #874417; }
 .home-tip > h3, .home-news > h3 { font-size: 1.0625rem; letter-spacing: -.01em; }
 .home-tip { align-self: start; padding: clamp(1.2rem, 2.4vw, 1.75rem); border-radius: 1rem; background: #e9e2d6; }
@@ -529,6 +530,9 @@ h1 em { display: block; font-style: normal; color: var(--accent); margin-top: .1
 @media (max-width: 820px) {
   .home-grid { grid-template-columns: minmax(0, 1fr); }
 }
+@media (min-width: 721px) and (max-width: 860px) {
+  .nav-links .nav-setup { display: none; }
+}
 @media (max-width: 460px) {
   .nav-links { gap: 1.15rem; font-size: .9375rem; }
   .nav-setup { display: none !important; }
@@ -540,6 +544,7 @@ h1 em { display: block; font-style: normal; color: var(--accent); margin-top: .1
 /* Code samples, shared with the guides */
 .code { border: 1px solid var(--rule); border-radius: .7rem; background: #1d1e21; overflow: hidden; }
 .code-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 44px; padding: .25rem .4rem .25rem 1rem; border-block-end: 1px solid var(--rule); color: var(--muted); font: .875rem/1.4 ui-monospace, "SF Mono", Menlo, monospace; }
+.code-bar span { min-width: 0; overflow-wrap: anywhere; }
 .code-bar .copy-button { min-height: 36px; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
 .code pre { margin: 0; padding: .95rem 1rem 1.05rem; overflow-x: auto; color: #f1e4d8; font-size: .875rem; line-height: 1.65; tab-size: 2; }
 .code pre code { font-size: 1em; }

@@ -3,7 +3,7 @@ key: permissions
 kind: guide
 path: /es/guias/modos-de-permiso-de-claude-code/
 topic: Permisos
-order: 4
+order: 6
 title: Modos de permiso de Claude Code y lo que tu teléfono no puede aprobar
 seo_title: Modos de permiso de Claude Code: auto, plan, manual y más
 description: Qué permite cada modo de Claude Code, por qué se rechaza un mensaje enviado desde el teléfono y qué reglas agregar para resolverlo sin riesgos.

@@ -61,8 +61,8 @@
       </header>
       <div class="article-body">
         <div class="prose">
-<div class="box box-answer"><p class="box-title">Respuesta corta</p><p>En la Mac, agrega un hook <code>Notification</code> que muestre un aviso de macOS. Si sales, activa Remote Control para que la app de Claude te mande un push. Si tienes el iPhone junto al teclado, deja ClaudeWatch abierto y échale un ojo.</p></div>
-<div class="table-scroll"><table><thead><tr><th scope="col">Dónde estás</th><th scope="col">Qué usar</th><th scope="col">Qué necesita</th></tr></thead><tbody><tr><th scope="row">En la Mac, en otra ventana</th><td data-label="Qué usar">Hook de notificación</td><td data-label="Qué necesita">Unas líneas en <code>settings.json</code></td></tr><tr><th scope="row">Lejos del escritorio</th><td data-label="Qué usar">Push de Remote Control</td><td data-label="Qué necesita">Un plan de claude.ai y la app de Claude</td></tr><tr><th scope="row">En el escritorio, con el iPhone a la vista</th><td data-label="Qué usar">ClaudeWatch abierto en pantalla</td><td data-label="Qué necesita">Mac y iPhone en la misma red <span class="nowrap">Wi-Fi</span></td></tr><tr><th scope="row">Con muchas sesiones en segundo plano</th><td data-label="Qué usar"><code>claude agents</code></td><td data-label="Qué necesita">Una versión actual de Claude Code</td></tr></tbody></table></div>
+<div class="box box-answer"><p class="box-title">Respuesta corta</p><p>En la Mac, agrega un hook <code class="nowrap">Notification</code> que muestre un aviso de macOS. Si sales, activa Remote Control para que la app de Claude te mande un push. Si tienes el iPhone junto al teclado, deja ClaudeWatch abierto y échale un ojo.</p></div>
+<div class="table-scroll"><table><thead><tr><th scope="col">Dónde estás</th><th scope="col">Qué usar</th><th scope="col">Qué necesita</th></tr></thead><tbody><tr><th scope="row">En la Mac, en otra ventana</th><td data-label="Qué usar">Hook de notificación</td><td data-label="Qué necesita">Unas líneas en <code class="nowrap">settings.json</code></td></tr><tr><th scope="row">Lejos del escritorio</th><td data-label="Qué usar">Push de Remote Control</td><td data-label="Qué necesita">Un plan de claude.ai y la app de Claude</td></tr><tr><th scope="row">En el escritorio, con el iPhone a la vista</th><td data-label="Qué usar">ClaudeWatch abierto en pantalla</td><td data-label="Qué necesita">Mac y iPhone en la misma red <span class="nowrap">Wi-Fi</span></td></tr><tr><th scope="row">Con muchas sesiones en segundo plano</th><td data-label="Qué usar"><code class="nowrap">claude agents</code></td><td data-label="Qué necesita">Una versión actual de Claude Code</td></tr></tbody></table></div>
 <h2 id="en-la-mac-un-hook-de-notificacion">En la Mac: un hook de notificación</h2>
 <p>Claude Code puede ejecutar un comando tuyo cuando necesita tu atención. En macOS, ese comando puede ser un aviso del sistema. Abre <code>~/.claude/settings.json</code> y agrega esto. Si el archivo no existe, créalo.</p>
 <div class="code"><div class="code-bar"><span>~/.claude/settings.json</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copiado">Copiar</button></div><pre tabindex="0"><code>{
@@ -80,18 +80,18 @@
     ]
   }
 }</code></pre></div>
-<p>Si el archivo ya tiene la clave <code>hooks</code>, agrega <code>Notification</code> junto a los eventos que ya están. Si reemplazas todo el bloque, apagas tus otros hooks.</p>
+<p>Si el archivo ya tiene la clave <code class="nowrap">hooks</code>, agrega <code class="nowrap">Notification</code> junto a los eventos que ya están. Si reemplazas todo el bloque, apagas tus otros hooks.</p>
 <h3 id="si-no-aparece-ningun-aviso">Si no aparece ningún aviso</h3>
 <p>macOS entrega estos avisos a través de Editor de Scripts, que muchas veces no tiene permiso para notificar. Ejecuta esto una vez en Terminal:</p>
 <div class="code"><div class="code-bar"><span>Terminal</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copiado">Copiar</button></div><pre tabindex="0"><code>osascript -e 'display notification "prueba"'</code></pre></div>
 <p>Después abre Ajustes del Sistema, entra en Notificaciones, busca Editor de Scripts y permite las notificaciones. Repite el comando para confirmar que ya se ve.</p>
 <h3 id="escucha-solo-lo-que-te-bloquea">Escucha solo lo que te bloquea</h3>
-<p>Con <code>matcher</code> vacío, el hook responde a todas las notificaciones. Las dos que más importan son:</p>
-<ul><li><code>permission_prompt</code>: una aprobación lleva unos seis segundos esperando.</li><li><code>idle_prompt</code>: Claude terminó hace unos 60 segundos y no has escrito nada.</li></ul>
+<p>Con <code class="nowrap">matcher</code> vacío, el hook responde a todas las notificaciones. Las dos que más importan son:</p>
+<ul><li><code class="nowrap">permission_prompt</code>: una aprobación lleva unos seis segundos esperando.</li><li><code class="nowrap">idle_prompt</code>: Claude terminó hace unos 60 segundos y no has escrito nada.</li></ul>
 <p>Escribe <code>"matcher": "permission_prompt"</code> si solo quieres saber de las aprobaciones. El hook funciona aunque tengas apagados los avisos de escritorio en Claude Code.</p>
 <h2 id="lejos-del-escritorio-un-push-en-el-telefono">Lejos del escritorio: un push en el teléfono</h2>
 <p>Remote Control es una función de Anthropic. Conecta una sesión de tu Mac con la app de Claude y puede mandarte un push cuando termina una tarea larga o cuando hace falta una decisión.</p>
-<ol><li>Instala la app de Claude y entra con la misma cuenta que usas en Claude Code.</li><li>En tu sesión, escribe <code>/remote-control</code>.</li><li>Ejecuta <code>/config</code> y activa <strong>Push when actions required</strong>. Agrega <strong>Push when Claude decides</strong> si también quieres avances.</li></ol>
+<ol><li>Instala la app de Claude y entra con la misma cuenta que usas en Claude Code.</li><li>En tu sesión, escribe <code class="nowrap">/remote-control</code>.</li><li>Ejecuta <code class="nowrap">/config</code> y activa <strong>Push when actions required</strong>. Agrega <strong>Push when Claude decides</strong> si también quieres avances.</li></ol>
 <p>También puedes pedirlo con tus palabras, por ejemplo: "avísame cuando terminen las pruebas". Claude Code no manda el push mientras escribes en la terminal, y un modo de concentración de iOS puede retrasarlo.</p>
 <p>Necesitas un plan Pro, Max, Ultra, Team o Enterprise. No funciona con claves de API. Comparamos las dos opciones en <a href="/es/guias/claudewatch-o-remote-control/">ClaudeWatch o Remote Control</a>.</p>
 <h2 id="en-el-escritorio-el-iphone-como-luz-de-estado">En el escritorio: el iPhone como luz de estado</h2>
@@ -100,9 +100,9 @@
 <ul><li><strong>Deja la app en pantalla.</strong> iOS pausa la conexión con tu Mac cuando sales de la app, así que los avisos llegan mientras ClaudeWatch está abierta. Con el teléfono en el bolsillo, usa Remote Control.</li><li><strong>Instala CC Status Bar en la Mac para ver el estado en vivo.</strong> ClaudeWatch lee el archivo que guarda esta app gratuita de la barra de menús y con eso marca las sesiones en curso o en espera. Sin ella, sigues viendo la lista de sesiones y sus mensajes.</li></ul>
 <p>La instalación completa está en <a href="/es/guias/iphone-segunda-pantalla-para-claude-code/">la guía de la segunda pantalla</a>.</p>
 <h2 id="muchas-sesiones-preguntale-a-la-terminal">Muchas sesiones: pregúntale a la terminal</h2>
-<p><code>claude agents</code> abre una pantalla con todas las sesiones en segundo plano y agrupa las que necesitan respuesta. Si quieres un dato rápido desde cualquier terminal, pide el JSON y quédate con las que esperan:</p>
+<p><code class="nowrap">claude agents</code> abre una pantalla con todas las sesiones en segundo plano y agrupa las que necesitan respuesta. Si quieres un dato rápido desde cualquier terminal, pide el JSON y quédate con las que esperan:</p>
 <div class="code"><div class="code-bar"><span>Terminal</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copiado">Copiar</button></div><pre tabindex="0"><code>claude agents --json | jq -r '.[] | select(.status == "waiting") | "\(.name // .cwd): \(.waitingFor)"'</code></pre></div>
-<p>Cada línea dice qué sesión es y qué espera: un permiso, por ejemplo, o una respuesta tuya. El comando usa <code>jq</code>, que puedes instalar con Homebrew.</p>
+<p>Cada línea dice qué sesión es y qué espera: un permiso, por ejemplo, o una respuesta tuya. El comando usa <code class="nowrap">jq</code>, que puedes instalar con Homebrew.</p>
 <h2 id="que-te-interrumpa-menos">Que te interrumpa menos</h2>
 <p>Los avisos resuelven el síntoma. Si apruebas lo mismo diez veces al día, escribe una regla para ese comando y la pregunta desaparece. La guía de <a href="/es/guias/modos-de-permiso-de-claude-code/">modos de permiso</a> explica cómo hacerlo sin abrir la puerta a todo.</p>
           <section class="cta" aria-label="ClaudeWatch">

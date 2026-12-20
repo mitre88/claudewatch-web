@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>15 Claude Code Prompts Ready to Copy and Adapt</title>
+  <meta name="description" content="Templates to understand a project, plan, fix bugs, review changes and wrap up the day with Claude Code. Copy one, change the brackets and send it.">
+  <meta name="theme-color" content="#131416">
+  <meta name="apple-itunes-app" content="app-id=6760924403">
+  <link rel="canonical" href="https://claudemonitor.app/guides/claude-code-prompt-templates/">
+  <link rel="alternate" hreflang="en" href="https://claudemonitor.app/guides/claude-code-prompt-templates/">
+  <link rel="alternate" hreflang="es" href="https://claudemonitor.app/es/guias/mensajes-para-claude-code/">
+  <link rel="alternate" hreflang="x-default" href="https://claudemonitor.app/guides/claude-code-prompt-templates/">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="ClaudeWatch" href="/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ClaudeWatch">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="15 Claude Code Prompts Ready to Copy and Adapt">
+  <meta property="og:description" content="Templates to understand a project, plan, fix bugs, review changes and wrap up the day with Claude Code. Copy one, change the brackets and send it.">
+  <meta property="og:url" content="https://claudemonitor.app/guides/claude-code-prompt-templates/">
+  <meta property="og:image" content="https://claudemonitor.app/img/og/en-prompts.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="article:published_time" content="2026-12-20">
+  <meta property="article:modified_time" content="2026-12-20">
+  <link rel="stylesheet" href="/landing.css">
+  <link rel="stylesheet" href="/guides.css">
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+  <script defer src="/guides.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://claudemonitor.app/guides/claude-code-prompt-templates/#article","headline":"15 Claude Code prompts, ready to copy","description":"Templates to understand a project, plan, fix bugs, review changes and wrap up the day with Claude Code. Copy one, change the brackets and send it.","datePublished":"2026-12-20","dateModified":"2026-12-20","inLanguage":"en","mainEntityOfPage":"https://claudemonitor.app/guides/claude-code-prompt-templates/","image":"https://claudemonitor.app/img/og/en-prompts.jpg","author":{"@id":"https://claudemonitor.app/#organization"},"publisher":{"@id":"https://claudemonitor.app/#organization"},"citation":["https://code.claude.com/docs/en/prompt-library","https://code.claude.com/docs/en/best-practices","https://code.claude.com/docs/en/skills"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://claudemonitor.app/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://claudemonitor.app/guides/"},{"@type":"ListItem","position":3,"name":"15 Claude Code prompts, ready to copy","item":"https://claudemonitor.app/guides/claude-code-prompt-templates/"}]},{"@type":"Organization","@id":"https://claudemonitor.app/#organization","name":"ClaudeWatch","url":"https://claudemonitor.app/","logo":{"@type":"ImageObject","url":"https://claudemonitor.app/img/icon-512.png","width":512,"height":512}}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav-shell">
+      <a class="wordmark" href="/" aria-label="ClaudeWatch"><span class="wordmark-icon" aria-hidden="true">[cw]</span> ClaudeWatch</a>
+      <nav class="nav-links" aria-label="Main menu">
+        <a href="/guides/" aria-current="page">Guides</a>
+        <a href="/guides/tips/">Tips</a>
+        <a href="/news/">News</a>
+        <a href="/#howto">Set up on Mac</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="lang-link" href="/es/guias/mensajes-para-claude-code/" hreflang="es" lang="es">Español</a>
+        <a class="nav-store store-link" href="https://apps.apple.com/app/id6760924403"><span>App Store</span><span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <nav class="wrap crumbs" aria-label="Breadcrumb"><ol><li><a href="/guides/">Guides</a></li><li>Templates</li></ol></nav>
+    <article class="wrap">
+      <header class="article-head">
+        <h1>15 Claude Code prompts, ready to copy</h1>
+        <p class="deck">Each one says what you want, what stays untouched and how to check it. Change what's in brackets and send it.</p>
+        <p class="meta"><span>Updated <time datetime="2026-12-20">December 20, 2026</time></span><span>4 min read</span><span>Based on the docs for Claude Code 2.1.353</span></p>
+      </header>
+      <div class="article-body">
+        <div class="prose">
+<div class="box box-answer"><p class="box-title">How to use them</p><p>Copy one, change the brackets and paste it into your session. If you already have the file, the error or the screenshot, hand it over instead of describing it: type <code class="nowrap">@</code> and the path, or paste the image.</p></div>
+<h2 id="before-touching-code">Before touching code</h2>
+<h3 id="1-understand-a-project-you-don-t-know">1. Understand a project you don't know</h3>
+<div class="code" data-wrap><div class="code-bar"><span>A map of the project</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre><code>Explain this project in one page: what it does, its main folders, and what a request goes through from start to finish. Cite the files. Don't change anything.</code></pre></div>
+<h3 id="2-think-out-loud">2. Think out loud</h3>
+<p>For when you know what you want but not how it should work.</p>
+<div class="code" data-wrap><div class="code-bar"><span>Have it interview you</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre><code>I want to [add discount codes] and I haven't thought it through yet. Interview me until you could write the spec, then save it to SPEC.md. Don't write code.</code></pre></div>
+<p>Then open a new session and ask it to build what <code class="nowrap">SPEC.md</code> says.</p>
+<h3 id="3-see-the-plan-first">3. See the plan first</h3>
+<div class="code" data-wrap><div class="code-bar"><span>Plan without edits</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre><code>Plan how to [charge in several currencies]. List the files you'd touch, in what order, and what could break. Don't edit anything until I say so.</code></pre></div>
+<h3 id="4-delete-without-surprises">4. Delete without surprises</h3>
+<div class="code" data-wrap><div class="code-bar"><span>Before you delete</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre><code>What would break if I deleted [the retryWithBackoff helper]? Check config, tests and copy too. Just answer, don't delete it.</code></pre></div>
+<h2 id="to-build">To build</h2>
+<h3 id="5-fix-a-bug-with-a-test">5. Fix a bug with a test</h3>
+<p>Give the symptom and when it happens. The failing test is what proves the fix later.</p>
+<div class="code" data-wrap><div class="code-bar"><span>Bug with a test</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre><code>[The session closes] when [30 minutes pass without activity]. Write a test that fails because of it, fix the cause, and show me the test output before and after.</code></pre></div>
+<h3 id="6-follow-what-s-already-there">6. Follow what's already there</h3>
+<div class="code" data-wrap><div class="code-bar"><span>Just like this one</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre><code>Build [the invoices page] with the same structure as [src/pages/Orders.tsx]: same naming, same error handling. No new libraries.</code></pre></div>
+<h3 id="7-match-a-design">7. Match a design</h3>
+<p>Paste the screenshot with the prompt. Claude needs a way to see the result, such as the desktop app or the Chrome extension.</p>
+<div class="code" data-wrap><div class="code-bar"><span>From screenshot to screen</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre><code>Build this design. Take a screenshot of the result, compare it with the original, and fix the differences before you tell me you're done.</code></pre></div>
+<h3 id="8-ask-for-the-full-version">8. Ask for the full version</h3>
+<p>Claude tends to build the smallest thing that meets your request. If you want more, say so.</p>
+<div class="code" data-wrap><div class="code-bar"><span>Don&#x27;t stop short</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre><code>Build [the settings page]. Be ambitious: empty and error states, saving that really works, and keyboard navigation, not just the layout.</code></pre></div>
+<h2 id="to-review">To review</h2>
+<h3 id="9-review-before-you-commit">9. Review before you commit</h3>
+<div class="code" data-wrap><div class="code-bar"><span>Second look</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre><code>Review my uncommitted changes. Tell me what looks risky, most serious first, with file and line. Don't fix anything.</code></pre></div>
+<h3 id="10-a-reviewer-who-didn-t-write-the-code">10. A reviewer who didn't write the code</h3>
+<p>If it hasn't seen the conversation, it judges the result and not the intentions.</p>
+<div class="code" data-wrap><div class="code-bar"><span>Check against the spec</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre><code>Use a new subagent that hasn't seen this conversation to compare the changes with SPEC.md. Have it check every requirement and report only what affects how it works. Skip style.</code></pre></div>
+<h3 id="11-ask-for-proof-not-promises">11. Ask for proof, not promises</h3>
+<div class="code" data-wrap><div class="code-bar"><span>Show me the output</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre><code>Before you say you're done, run [npm test] and paste the end of the output. If there's something you couldn't check, tell me.</code></pre></div>
+<h3 id="12-write-the-pull-request">12. Write the pull request</h3>
+<div class="code" data-wrap><div class="code-bar"><span>Describe the change</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre><code>Write the pull request description: what changes, why, how to test it and what the risk is. 150 words at most, and don't repeat the file list.</code></pre></div>
+<h2 id="when-something-goes-wrong">When something goes wrong</h2>
+<h3 id="13-change-course-without-losing-everything">13. Change course without losing everything</h3>
+<div class="code" data-wrap><div class="code-bar"><span>Not like that</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre><code>Not like that: [the function has to keep accepting the same parameters]. Keep [the new tests], undo the rest of your changes and try a different approach.</code></pre></div>
+<h3 id="14-get-to-the-cause">14. Get to the cause</h3>
+<div class="code" data-wrap><div class="code-bar"><span>The cause, not a patch</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre><code>Here's the error: [paste the full error]. Explain why it happens before you change anything. Then fix the cause and check that it's gone.</code></pre></div>
+<h2 id="to-wrap-up">To wrap up</h2>
+<h3 id="15-set-up-the-next-session">15. Set up the next session</h3>
+<div class="code" data-wrap><div class="code-bar"><span>End of the day</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre><code>Write what we did, what's left and what we decided in NOTES.md. Then suggest up to three lines for CLAUDE.md based on what I had to correct today.</code></pre></div>
+<h2 id="what-they-have-in-common">What they have in common</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">Ingredient</th><th scope="col">What it looks like in the prompt</th></tr></thead><tbody><tr><th scope="row">A result</th><td data-label="What it looks like in the prompt">"Saving that really works", not "improve settings"</td></tr><tr><th scope="row">A reference</th><td data-label="What it looks like in the prompt">A file, a screenshot or a pasted error</td></tr><tr><th scope="row">A limit</th><td data-label="What it looks like in the prompt">"No new libraries", "don't edit anything"</td></tr><tr><th scope="row">A check</th><td data-label="What it looks like in the prompt">The command that has to pass, and its output</td></tr></tbody></table></div>
+<p>You don't need all four every time. When one is missing, it's usually the check.</p>
+<h2 id="turn-your-favorite-into-a-command">Turn your favorite into a command</h2>
+<p>Save it as a <em>skill</em> and it's one slash away. Create this file in your project:</p>
+<div class="code" data-wrap><div class="code-bar"><span>.claude/skills/second-look/SKILL.md</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre><code>---
+description: Reviews uncommitted changes before a commit.
+---
+Review my uncommitted changes. Tell me what looks risky, most serious first, with file and line. Don't fix anything.</code></pre></div>
+<p>From then on, <code class="nowrap">/second-look</code> does the job. Save it in <code class="nowrap">~/.claude/skills/</code> instead and it works in all your projects.</p>
+<h2 id="which-ones-work-from-your-phone">Which ones work from your phone</h2>
+<p>The ones that only read: 1, 3, 4 and 9. Prompts that edit or run commands need permission, and from ClaudeWatch there's no one to grant it. <a href="/guides/claude-code-permission-modes/">Here's how to give them just enough room</a>.</p>
+          <section class="cta" aria-label="ClaudeWatch">
+            <div>
+              <h2>Send the next one from your iPhone</h2>
+              <p>Pick a session in ClaudeWatch, type the prompt and follow the result without going back to your desk.</p>
+              <a class="button button-dark store-link" href="https://apps.apple.com/app/id6760924403"><span>Download on the App Store</span><span class="arrow" aria-hidden="true">↗</span></a>
+              <small>Free download. 5-day trial, then a paid Pro plan.</small>
+            </div>
+            <img src="/img/preview-home.webp" width="720" height="1565" loading="lazy" decoding="async" alt="">
+          </section>
+          <section class="sources" aria-labelledby="sources">
+            <h2 id="sources">Sources</h2>
+            <ul><li><a href="https://code.claude.com/docs/en/prompt-library" rel="noopener">Claude Code docs: Prompt library</a></li><li><a href="https://code.claude.com/docs/en/best-practices" rel="noopener">Claude Code docs: Best practices</a></li><li><a href="https://code.claude.com/docs/en/skills" rel="noopener">Claude Code docs: Skills</a></li></ul>
+          </section>
+        </div>
+        <aside class="toc">
+          <nav aria-label="On this page">
+            <details open>
+              <summary>On this page</summary>
+              <ol>
+            <li><a href="#before-touching-code">Before touching code</a></li>
+            <li><a href="#to-build">To build</a></li>
+            <li><a href="#to-review">To review</a></li>
+            <li><a href="#when-something-goes-wrong">When something goes wrong</a></li>
+            <li><a href="#to-wrap-up">To wrap up</a></li>
+            <li><a href="#what-they-have-in-common">What they have in common</a></li>
+            <li><a href="#turn-your-favorite-into-a-command">Turn your favorite into a command</a></li>
+            <li><a href="#which-ones-work-from-your-phone">Which ones work from your phone</a></li>
+              </ol>
+            </details>
+          </nav>
+        </aside>
+      </div>
+    </article>
+    <section class="related" aria-labelledby="related">
+      <div class="wrap">
+        <h2 id="related">Keep reading</h2>
+        <ul class="rows">
+        <li><a href="/guides/tips/"><span class="key">Tips</span><div><h3>20 Claude Code tips you can use today</h3><p>Short Claude Code tips checked against the official docs: better prompts, shortcuts, lower usage, parallel sessions and prompts from your iPhone.</p></div><span class="time">3 min</span></a></li>
+        <li><a href="/guides/what-to-put-in-claude-md/"><span class="key">Project memory</span><div><h3>CLAUDE.md: what to write and what to remove</h3><p>What to put in CLAUDE.md so Claude Code stops repeating mistakes, which lines to delete, where each rule belongs, and a short template to copy.</p></div><span class="time">3 min</span></a></li>
+        <li><a href="/guides/claude-code-stuck/"><span class="key">Troubleshooting</span><div><h3>Is Claude Code stuck? What each sign means and how to get out</h3><p>How to tell whether Claude Code is working, waiting or frozen, what each terminal message means, and how to pick up again without losing your progress.</p></div><span class="time">4 min</span></a></li>
+      </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-shell">
+      <div>
+        <a class="wordmark" href="/" aria-label="ClaudeWatch"><span class="wordmark-icon" aria-hidden="true">[cw]</span> ClaudeWatch</a>
+        <p>ClaudeWatch is an independent app and is not affiliated with Anthropic.</p>
+      </div>
+      <nav aria-label="Resources">
+        <a href="/guides/">Guides</a>
+        <a href="/news/">News</a>
+        <a href="/support">Support</a>
+        <a href="/privacy">Privacy policy</a>
+        <a href="/terms">Terms</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
