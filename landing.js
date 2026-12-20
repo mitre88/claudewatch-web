@@ -30,9 +30,52 @@ function initialLanguage() {
   return preferred.map((value) => value?.split('-')[0]).find((value) => supported.includes(value)) ?? 'en';
 }
 
+// The guides block comes prebuilt in each language. The main page keeps the others as templates.
+const content = document.querySelector('[data-content]');
+const contentInEnglish = [...content.childNodes];
+const copyStatus = document.createElement('p');
+copyStatus.className = 'sr-only';
+copyStatus.setAttribute('role', 'status');
+document.body.append(copyStatus);
+
+function showContent(language) {
+  const template = document.querySelector(`template[data-content-lang="${language}"]`);
+  content.replaceChildren(...(template ? template.content.cloneNode(true).childNodes : contentInEnglish));
+  showDailyTip();
+}
+
+function showDailyTip() {
+  const tips = [...content.querySelectorAll('[data-daily] > li')];
+  const today = new Date();
+  const day = Math.round(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) / 864e5);
+  for (const [index, tip] of tips.entries()) tip.hidden = index !== day % tips.length;
+  for (const button of content.querySelectorAll('[data-copy-code]')) button.hidden = !navigator.clipboard?.writeText;
+}
+
+content.addEventListener('click', async (event) => {
+  const button = event.target.closest('[data-copy-code]');
+  if (!button || 'copied' in button.dataset) return;
+  const code = button.closest('.code').querySelector('code');
+  const label = button.textContent;
+  try {
+    await navigator.clipboard.writeText(code.textContent);
+  } catch {
+    getSelection().selectAllChildren(code);
+    return;
+  }
+  button.dataset.copied = '';
+  button.textContent = copyStatus.textContent = button.dataset.copiedLabel;
+  setTimeout(() => {
+    delete button.dataset.copied;
+    button.textContent = label;
+    copyStatus.textContent = '';
+  }, 1600);
+});
+
 function showLanguage(language) {
   document.documentElement.lang = language;
   languagePicker.value = language;
+  showContent(language);
 
   for (const link of document.querySelectorAll('[data-href-es]')) {
     link.dataset.hrefEn ??= link.getAttribute('href');
@@ -48,6 +91,8 @@ function showLanguage(language) {
     }
   }
 }
+
+showDailyTip();
 
 if (Object.keys(translations).length) {
   languagePicker.closest('label').hidden = false;

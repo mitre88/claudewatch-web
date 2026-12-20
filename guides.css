@@ -120,12 +120,6 @@
 .prose li::marker { color: var(--accent); }
 .prose code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .9em; }
 .prose :not(pre) > code { padding: .12em .38em; border-radius: .32rem; background: #28292c; color: #f5dcc9; overflow-wrap: anywhere; }
-.code { border: 1px solid var(--rule); border-radius: .7rem; background: #1d1e21; overflow: hidden; }
-.code-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 44px; padding: .25rem .4rem .25rem 1rem; border-block-end: 1px solid var(--rule); color: var(--muted); font: .875rem/1.4 ui-monospace, "SF Mono", Menlo, monospace; }
-.code-bar .copy-button { min-height: 36px; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
-.code pre { margin: 0; padding: .95rem 1rem 1.05rem; overflow-x: auto; color: #f1e4d8; font-size: .875rem; line-height: 1.65; tab-size: 2; }
-.code pre code { font-size: 1em; }
-.code[data-wrap] pre { white-space: pre-wrap; }
 .box { border-radius: .8rem; padding: 1.2rem 1.3rem 1.3rem; background: #2a211b; color: #ecdfd4; }
 .box > * + * { margin-block-start: .6rem; }
 .box :not(pre) > code { background: #3d2f25; }

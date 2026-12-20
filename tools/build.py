@@ -74,6 +74,25 @@ T = {
     },
 }
 
+# The content block of the landings. French visitors get their own titles and read the articles in English.
+HOME = {
+    "en": {"title": "Get more from Claude Code.", "links": ("Guides", "Tips", "Ways to use it", "News"), "today": "Today’s tip", "latest": "Latest news",
+           "all_guides": "See all the guides"},
+    "es": {"title": "Sácale más a Claude Code.", "links": ("Guías", "Trucos", "Formas de uso", "Noticias"), "today": "El truco de hoy", "latest": "Lo más reciente",
+           "all_guides": "Ver todas las guías"},
+    "fr": {"title": "Tirez le meilleur de Claude Code.", "links": ("Guides", "Astuces", "Idées d’utilisation", "Actualités"), "today": "L’astuce du jour", "latest": "Dernières actualités",
+           "all_guides": "Voir tous les guides", "all_tips": "Voir les 20 astuces", "all_news": "Voir toutes les actualités", "copy": "Copier", "copied": "Copié",
+           "note": "Les articles sont en anglais.",
+           "pages": {
+               "waiting": ("Savoir quand Claude Code vous attend", "Une alerte macOS, une notification push ou un iPhone sur le bureau : lequel choisir, et quand."),
+               "limits": ("Les limites d’utilisation de Claude Code : deux horloges", ""),
+               "permissions": ("Les modes d’autorisation, et ce que votre téléphone ne peut pas approuver", ""),
+               "parallel": ("Plusieurs sessions Claude Code sans perdre le fil", ""),
+               "remote": ("ClaudeWatch ou Remote Control : lequel vous convient", "")}},
+}
+HOME_LEAD, HOME_LIST = "waiting", ("limits", "permissions", "parallel", "remote")
+DAILY_TIPS = (1, 5, 8, 11, 12, 14, 18)  # one for each day of the week, all with something to copy
+
 
 def esc(text):
     return html.escape(text, quote=True)
@@ -401,6 +420,77 @@ def news_page(lang):
     return shell(lang, "news", f'{t["news_title"]}', t["news_description"], path, pair, f"{lang}-news", main, graph)
 
 
+def daily_tips(lang):
+    body = PAGES[lang]["tips"]["body"] if lang in PAGES else (ROOT / "content" / lang / "tips.md").read_text(encoding="utf-8")
+    words = T.get(lang, HOME[lang])
+    tips = {}
+    for block in re.split(r"(?m)^### ", body)[1:]:
+        title, _, text = block.partition("\n")
+        number, _, title = title.partition(". ")
+        text = re.sub(r"(?ms)^## .*", "", text).strip()
+        tips[int(number)] = f'<h4>{mdlite.inline(title)}</h4>{mdlite.render(text, {"copy": words["copy"], "copied": words["copied"]})}'
+    return [tips[n] for n in DAILY_TIPS]
+
+
+def content_block(lang):
+    """Guides, the tip of the day and the latest news, right below the hero of each landing."""
+    h, read = HOME[lang], lang if lang in PAGES else "en"
+    pages, t = PAGES[read], {**T[read], **h}
+    name = lambda key: h.get("pages", {}).get(key, (pages[key]["title"], ""))[0]
+    minutes = lambda key: f'{pages[key]["minutes"]} min'
+    lead = pages[HOME_LEAD]
+    summary = h.get("pages", {}).get(HOME_LEAD, ("", lead["description"]))[1]
+    english = "" if read == lang else ' hreflang="en"'
+    paths = (HUBS[read], pages["tips"]["path"], pages["uses"]["path"], NEWS[read])
+    links = "".join(f'<a href="{path}"{english}>{label}</a>' for label, path in zip(h["links"], paths))
+    listed = "".join(f'<li><a href="{pages[k]["path"]}"{english}><h3>{mdlite.inline(name(k))}</h3><span>{minutes(k)}</span></a></li>' for k in HOME_LIST)
+    tips = "".join(f'<li{"" if i == 0 else " hidden"}>{tip}</li>' for i, tip in enumerate(daily_tips(lang)))
+    news = "".join(
+        f'<li><a href="{NEWS[read]}#{n["id"]}"{english}><time datetime="{n["date"]}">{nice_date(n["date"], read)}</time>'
+        f'<h4{"" if read == lang else " lang=" + chr(34) + "en" + chr(34)}>{mdlite.inline(n["title"])}</h4></a></li>' for n in NEWS_ITEMS[read][:3])
+    note = f'<p class="home-note">{h["note"]}</p>' if "note" in h else ""
+    return f"""<header class="home-head">
+          <h2>{h["title"]}</h2>
+          <nav aria-label="{h["title"].rstrip(".")}">{links}</nav>
+        </header>{note}
+        <div class="home-grid">
+          <article class="home-lead">
+            <a href="{lead["path"]}"{english}>
+              <span class="home-stage"><img src="/img/preview-sessions.webp" width="720" height="1565" loading="lazy" decoding="async" alt=""></span>
+              <h3>{mdlite.inline(name(HOME_LEAD))}</h3>
+              <p>{mdlite.inline(summary)}</p>
+              <span>{minutes(HOME_LEAD)}</span>
+            </a>
+          </article>
+          <div class="home-list">
+            <ul>{listed}</ul>
+            <a class="text-link" href="{HUBS[read]}"{english}>{t["all_guides"]}</a>
+          </div>
+          <section class="home-tip">
+            <h3>{h["today"]}</h3>
+            <ul data-daily>{tips}</ul>
+            <a class="text-link" href="{pages["tips"]["path"]}"{english}>{t["all_tips"]}</a>
+          </section>
+          <section class="home-news">
+            <h3>{h["latest"]}</h3>
+            <ul>{news}</ul>
+            <a class="text-link" href="{NEWS[read]}"{english}>{t["all_news"]}</a>
+          </section>
+        </div>"""
+
+
+def home_content(lang):
+    """The main address is in English and switches language in place, so it carries the other two as templates."""
+    others = "".join(f'\n      <template data-content-lang="{l}">{content_block(l)}</template>' for l in LANDINGS if l != "en") if lang == "en" else ""
+    return f"""<!-- build:content -->
+    <section class="home-content" id="guides" aria-label="{HOME[lang]["links"][0]}">
+      <div class="wrap" data-content>
+        {content_block(lang)}
+      </div>{others}
+    </section>
+    <!-- /build:content -->"""
+
+
 def landing(lang, source, copy):
     """Returns index.html with fresh search tags and, for es and fr, its texts in place."""
     page, words = source, copy.get(lang, {})
@@ -438,6 +528,8 @@ def landing(lang, source, copy):
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": get("hero_note")}, "publisher": {"@id": ORG["@id"]},
     }, {"@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/", "name": "ClaudeWatch", "inLanguage": ["en", "es", "fr"], "publisher": {"@id": ORG["@id"]}},
         video("island", "demo-island"), video("duo", "demo-duo"), ORG]
+    page, count = re.subn(r"(?s)<!-- build:content -->.*?<!-- /build:content -->", lambda _: home_content(lang), page)
+    assert count == 1, "index.html needs one build:content block"
     block = head_tags(title, description, LANDINGS[lang], lang, f"{lang}-home", LANDINGS) + "\n  " + json_ld(graph)
     return re.sub(r"(?s)<!-- build:seo -->.*?<!-- /build:seo -->", lambda _: f"<!-- build:seo -->\n  {block}\n  <!-- /build:seo -->", page)
 

@@ -46,10 +46,11 @@
         ClaudeWatch
       </a>
       <nav class="nav-links" aria-label="Main menu" data-label="navigation">
-        <a href="#demo" data-copy="demo_nav">Demo</a>
-        <a href="#howto" data-copy="setup">Set up on Mac</a>
-        <a href="#pricing" data-copy="pricing">Pricing</a>
         <a href="/guides/" data-href-es="/es/guias/" data-copy="guides">Guides</a>
+        <a href="/guides/tips/" data-href-es="/es/guias/trucos/" data-copy="tips">Tips</a>
+        <a href="/news/" data-href-es="/es/noticias/" data-copy="news">News</a>
+        <a class="nav-setup" href="#howto" data-copy="setup">Set up on Mac</a>
+        <a href="#pricing" data-copy="pricing">Pricing</a>
       </nav>
       <div class="nav-actions">
         <label class="language-picker" hidden>
@@ -79,6 +80,7 @@
           </a>
           <a class="button button-outline" href="#demo" data-copy="demo_cta">Try the demo</a>
         </div>
+        <a class="text-link hero-read" href="/guides/tips/" data-href-es="/es/guias/trucos/" data-copy="hero_read">20 Claude Code tips to use today</a>
         <p class="hero-note" data-copy="hero_note">5-day trial. A paid Pro plan is required to keep using ClaudeWatch.</p>
       </div>
 
@@ -108,6 +110,118 @@
         </div>
       </div>
     </section>
+
+    <!-- build:content -->
+    <section class="home-content" id="guides" aria-label="Guides">
+      <div class="wrap" data-content>
+        <header class="home-head">
+          <h2>Get more from Claude Code.</h2>
+          <nav aria-label="Get more from Claude Code"><a href="/guides/">Guides</a><a href="/guides/tips/">Tips</a><a href="/guides/ways-to-use/">Ways to use it</a><a href="/news/">News</a></nav>
+        </header>
+        <div class="home-grid">
+          <article class="home-lead">
+            <a href="/guides/know-when-claude-code-is-waiting/">
+              <span class="home-stage"><img src="/img/preview-sessions.webp" width="720" height="1565" loading="lazy" decoding="async" alt=""></span>
+              <h3>How to know when Claude Code is waiting for you</h3>
+              <p>Find out when Claude Code needs an answer without watching the terminal: a macOS notification hook, a phone push, or an iPhone open on your desk.</p>
+              <span>4 min</span>
+            </a>
+          </article>
+          <div class="home-list">
+            <ul><li><a href="/guides/claude-code-usage-limits/"><h3>Claude Code usage limits: the two clocks behind them</h3><span>3 min</span></a></li><li><a href="/guides/claude-code-permission-modes/"><h3>Claude Code permission modes, and what your phone can't approve</h3><span>3 min</span></a></li><li><a href="/guides/parallel-claude-code-sessions/"><h3>Run several Claude Code sessions without losing track</h3><span>3 min</span></a></li><li><a href="/guides/claudewatch-vs-remote-control/"><h3>ClaudeWatch or Remote Control: which one fits your day</h3><span>3 min</span></a></li></ul>
+            <a class="text-link" href="/guides/">See all the guides</a>
+          </div>
+          <section class="home-tip">
+            <h3>Today’s tip</h3>
+            <ul data-daily><li><h4>Give it a way to check itself</h4><p>Say how you'll know it's done: a test that must pass, an expected output, a screenshot to match. Claude catches its own mistakes when it has something to compare with.</p>
+<div class="code" data-wrap><div class="code-bar"><span>Example</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre><code>Add a 10% discount for orders over $100. Done means npm test passes and an order of exactly $100 gets no discount.</code></pre></div></li><li hidden><h4>Ask on the side</h4><p><code>/btw</code> answers a quick question about the session without adding it to the conversation.</p>
+<div class="code" data-wrap><div class="code-bar"><span>Claude Code</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre><code>/btw which file did you change first?</code></pre></div></li><li hidden><h4>Run a command without leaving</h4><p>Start with <code>!</code> to run something in the shell. The output joins the session, so Claude can use it.</p>
+<div class="code" data-wrap><div class="code-bar"><span>Claude Code</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre><code>! git status</code></pre></div></li><li hidden><h4>Clear between tasks</h4><p>A conversation about the old task makes every new message heavier. Give it a name on the way out and you can come back to it.</p>
+<div class="code" data-wrap><div class="code-bar"><span>Claude Code</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre><code>/clear invoice-export</code></pre></div></li><li hidden><h4>Compact with instructions</h4><p>Say what has to survive the summary.</p>
+<div class="code" data-wrap><div class="code-bar"><span>Claude Code</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre><code>/compact keep the failing test names and the decisions we made</code></pre></div></li><li hidden><h4>Keep your limits in view</h4><p>Ask for a status line in plain words and Claude Code writes the script.</p>
+<div class="code" data-wrap><div class="code-bar"><span>Claude Code</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre><code>/statusline show my five-hour and weekly usage percentages</code></pre></div></li><li hidden><h4>Ask for text that fits the screen</h4><p>Phones are good for decisions and bad for diffs. Set the length in the prompt.</p>
+<div class="code" data-wrap><div class="code-bar"><span>Short on purpose</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copied">Copy</button></div><pre><code>Summarize today's changes in five lines. End with the one decision you need from me.</code></pre></div></li></ul>
+            <a class="text-link" href="/guides/tips/">See all 20 tips</a>
+          </section>
+          <section class="home-news">
+            <h3>Latest news</h3>
+            <ul><li><a href="/news/#mac-helper-2-1"><time datetime="2026-12-20">December 20, 2026</time><h4>Your iPhone now stays paired when the Mac restarts</h4></a></li><li><a href="/news/#plan-mode-february-2027"><time datetime="2026-12-19">December 19, 2026</time><h4>Plan mode may ask for more approvals from February 16, 2027</h4></a></li><li><a href="/news/#claude-code-2-1-353"><time datetime="2026-12-18">December 18, 2026</time><h4>Desktop alerts now say which session finished</h4></a></li></ul>
+            <a class="text-link" href="/news/">See all the news</a>
+          </section>
+        </div>
+      </div>
+      <template data-content-lang="es"><header class="home-head">
+          <h2>Sácale más a Claude Code.</h2>
+          <nav aria-label="Sácale más a Claude Code"><a href="/es/guias/">Guías</a><a href="/es/guias/trucos/">Trucos</a><a href="/es/guias/formas-de-uso/">Formas de uso</a><a href="/es/noticias/">Noticias</a></nav>
+        </header>
+        <div class="home-grid">
+          <article class="home-lead">
+            <a href="/es/guias/saber-cuando-claude-code-te-espera/">
+              <span class="home-stage"><img src="/img/preview-sessions.webp" width="720" height="1565" loading="lazy" decoding="async" alt=""></span>
+              <h3>Cómo saber cuándo Claude Code te está esperando</h3>
+              <p>Entérate de que Claude Code necesita una respuesta sin vigilar la terminal: un aviso de macOS, un push en el teléfono o el iPhone abierto en tu escritorio.</p>
+              <span>4 min</span>
+            </a>
+          </article>
+          <div class="home-list">
+            <ul><li><a href="/es/guias/limites-de-uso-de-claude-code/"><h3>Límites de uso de Claude Code: los dos relojes que los controlan</h3><span>4 min</span></a></li><li><a href="/es/guias/modos-de-permiso-de-claude-code/"><h3>Modos de permiso de Claude Code y lo que tu teléfono no puede aprobar</h3><span>3 min</span></a></li><li><a href="/es/guias/sesiones-en-paralelo-de-claude-code/"><h3>Varias sesiones de Claude Code sin perder el hilo</h3><span>3 min</span></a></li><li><a href="/es/guias/claudewatch-o-remote-control/"><h3>ClaudeWatch o Remote Control: cuál te conviene</h3><span>3 min</span></a></li></ul>
+            <a class="text-link" href="/es/guias/">Ver todas las guías</a>
+          </div>
+          <section class="home-tip">
+            <h3>El truco de hoy</h3>
+            <ul data-daily><li><h4>Dale una forma de comprobar su trabajo</h4><p>Di cómo sabrás que terminó: una prueba que debe pasar, un resultado esperado, una captura que debe igualar. Claude detecta sus errores cuando tiene con qué comparar.</p>
+<div class="code" data-wrap><div class="code-bar"><span>Ejemplo</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copiado">Copiar</button></div><pre><code>Agrega 10% de descuento a pedidos de más de $1,000. Está listo cuando npm test pasa y un pedido de exactamente $1,000 no recibe descuento.</code></pre></div></li><li hidden><h4>Pregunta aparte</h4><p><code>/btw</code> contesta una duda rápida sobre la sesión sin agregarla a la conversación.</p>
+<div class="code" data-wrap><div class="code-bar"><span>Claude Code</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copiado">Copiar</button></div><pre><code>/btw ¿qué archivo cambiaste primero?</code></pre></div></li><li hidden><h4>Ejecuta un comando sin salir</h4><p>Empieza con <code>!</code> para usar la terminal. El resultado entra en la sesión y Claude puede aprovecharlo.</p>
+<div class="code" data-wrap><div class="code-bar"><span>Claude Code</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copiado">Copiar</button></div><pre><code>! git status</code></pre></div></li><li hidden><h4>Limpia entre tareas</h4><p>La conversación de la tarea anterior hace más pesado cada mensaje nuevo. Ponle nombre al salir y podrás volver.</p>
+<div class="code" data-wrap><div class="code-bar"><span>Claude Code</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copiado">Copiar</button></div><pre><code>/clear exportar-facturas</code></pre></div></li><li hidden><h4>Compacta con instrucciones</h4><p>Di qué tiene que sobrevivir al resumen.</p>
+<div class="code" data-wrap><div class="code-bar"><span>Claude Code</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copiado">Copiar</button></div><pre><code>/compact conserva los nombres de las pruebas que fallan y las decisiones que tomamos</code></pre></div></li><li hidden><h4>Ten tus límites a la vista</h4><p>Pide una línea de estado con tus palabras y Claude Code escribe el script.</p>
+<div class="code" data-wrap><div class="code-bar"><span>Claude Code</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copiado">Copiar</button></div><pre><code>/statusline muestra el porcentaje de uso de cinco horas y el semanal</code></pre></div></li><li hidden><h4>Pide texto que quepa en la pantalla</h4><p>El teléfono es bueno para decidir y malo para leer diffs. Pon la extensión en el mensaje.</p>
+<div class="code" data-wrap><div class="code-bar"><span>Corto a propósito</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copiado">Copiar</button></div><pre><code>Resume los cambios de hoy en cinco líneas. Termina con la única decisión que necesitas de mí.</code></pre></div></li></ul>
+            <a class="text-link" href="/es/guias/trucos/">Ver los 20 trucos</a>
+          </section>
+          <section class="home-news">
+            <h3>Lo más reciente</h3>
+            <ul><li><a href="/es/noticias/#mac-helper-2-1"><time datetime="2026-12-20">20 de diciembre de 2026</time><h4>Tu iPhone ya sigue vinculado cuando reinicias la Mac</h4></a></li><li><a href="/es/noticias/#modo-plan-febrero-2027"><time datetime="2026-12-19">19 de diciembre de 2026</time><h4>El modo plan podría pedir más aprobaciones desde el 16 de febrero de 2027</h4></a></li><li><a href="/es/noticias/#claude-code-2-1-353"><time datetime="2026-12-18">18 de diciembre de 2026</time><h4>Los avisos de escritorio ya dicen qué sesión terminó</h4></a></li></ul>
+            <a class="text-link" href="/es/noticias/">Ver todas las noticias</a>
+          </section>
+        </div></template>
+      <template data-content-lang="fr"><header class="home-head">
+          <h2>Tirez le meilleur de Claude Code.</h2>
+          <nav aria-label="Tirez le meilleur de Claude Code"><a href="/guides/" hreflang="en">Guides</a><a href="/guides/tips/" hreflang="en">Astuces</a><a href="/guides/ways-to-use/" hreflang="en">Idées d’utilisation</a><a href="/news/" hreflang="en">Actualités</a></nav>
+        </header><p class="home-note">Les articles sont en anglais.</p>
+        <div class="home-grid">
+          <article class="home-lead">
+            <a href="/guides/know-when-claude-code-is-waiting/" hreflang="en">
+              <span class="home-stage"><img src="/img/preview-sessions.webp" width="720" height="1565" loading="lazy" decoding="async" alt=""></span>
+              <h3>Savoir quand Claude Code vous attend</h3>
+              <p>Une alerte macOS, une notification push ou un iPhone sur le bureau : lequel choisir, et quand.</p>
+              <span>4 min</span>
+            </a>
+          </article>
+          <div class="home-list">
+            <ul><li><a href="/guides/claude-code-usage-limits/" hreflang="en"><h3>Les limites d’utilisation de Claude Code : deux horloges</h3><span>3 min</span></a></li><li><a href="/guides/claude-code-permission-modes/" hreflang="en"><h3>Les modes d’autorisation, et ce que votre téléphone ne peut pas approuver</h3><span>3 min</span></a></li><li><a href="/guides/parallel-claude-code-sessions/" hreflang="en"><h3>Plusieurs sessions Claude Code sans perdre le fil</h3><span>3 min</span></a></li><li><a href="/guides/claudewatch-vs-remote-control/" hreflang="en"><h3>ClaudeWatch ou Remote Control : lequel vous convient</h3><span>3 min</span></a></li></ul>
+            <a class="text-link" href="/guides/" hreflang="en">Voir tous les guides</a>
+          </div>
+          <section class="home-tip">
+            <h3>L’astuce du jour</h3>
+            <ul data-daily><li><h4>Donnez-lui un moyen de vérifier son travail</h4><p>Dites comment vous saurez que c’est terminé : un test qui doit passer, un résultat attendu, une capture à reproduire.</p>
+<div class="code" data-wrap><div class="code-bar"><span>Exemple</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copié">Copier</button></div><pre><code>Ajoute 10 % de remise aux commandes de plus de 100 €. C’est terminé quand npm test passe et qu’une commande d’exactement 100 € n’a pas de remise.</code></pre></div></li><li hidden><h4>Posez une question à part</h4><p><code>/btw</code> répond à une petite question sur la session sans l’ajouter à la conversation.</p>
+<div class="code" data-wrap><div class="code-bar"><span>Claude Code</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copié">Copier</button></div><pre><code>/btw quel fichier as-tu modifié en premier ?</code></pre></div></li><li hidden><h4>Lancez une commande sans sortir</h4><p>Commencez par <code>!</code> pour utiliser le terminal. Le résultat entre dans la session et Claude peut s’en servir.</p>
+<div class="code" data-wrap><div class="code-bar"><span>Claude Code</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copié">Copier</button></div><pre><code>! git status</code></pre></div></li><li hidden><h4>Repartez de zéro entre deux tâches</h4><p>La conversation de la tâche précédente alourdit chaque nouveau message. Donnez-lui un nom en sortant et vous pourrez y revenir.</p>
+<div class="code" data-wrap><div class="code-bar"><span>Claude Code</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copié">Copier</button></div><pre><code>/clear export-factures</code></pre></div></li><li hidden><h4>Compactez avec des consignes</h4><p>Dites ce qui doit survivre au résumé.</p>
+<div class="code" data-wrap><div class="code-bar"><span>Claude Code</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copié">Copier</button></div><pre><code>/compact garde les noms des tests en échec et les décisions prises</code></pre></div></li><li hidden><h4>Gardez vos limites sous les yeux</h4><p>Demandez une ligne d’état avec vos mots et Claude Code écrit le script.</p>
+<div class="code" data-wrap><div class="code-bar"><span>Claude Code</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copié">Copier</button></div><pre><code>/statusline affiche le pourcentage utilisé sur cinq heures et sur la semaine</code></pre></div></li><li hidden><h4>Demandez un texte qui tient sur l’écran</h4><p>Le téléphone est bon pour décider et mauvais pour lire des diffs. Indiquez la longueur dans le message.</p>
+<div class="code" data-wrap><div class="code-bar"><span>Court exprès</span><button type="button" class="copy-button" data-copy-code hidden data-copied-label="Copié">Copier</button></div><pre><code>Résume les changements d’aujourd’hui en cinq lignes. Termine par la seule décision que tu attends de moi.</code></pre></div></li></ul>
+            <a class="text-link" href="/guides/tips/" hreflang="en">Voir les 20 astuces</a>
+          </section>
+          <section class="home-news">
+            <h3>Dernières actualités</h3>
+            <ul><li><a href="/news/#mac-helper-2-1" hreflang="en"><time datetime="2026-12-20">December 20, 2026</time><h4 lang="en">Your iPhone now stays paired when the Mac restarts</h4></a></li><li><a href="/news/#plan-mode-february-2027" hreflang="en"><time datetime="2026-12-19">December 19, 2026</time><h4 lang="en">Plan mode may ask for more approvals from February 16, 2027</h4></a></li><li><a href="/news/#claude-code-2-1-353" hreflang="en"><time datetime="2026-12-18">December 18, 2026</time><h4 lang="en">Desktop alerts now say which session finished</h4></a></li></ul>
+            <a class="text-link" href="/news/" hreflang="en">Voir toutes les actualités</a>
+          </section>
+        </div></template>
+    </section>
+    <!-- /build:content -->
 
     <section class="section product-demo" id="demo" aria-labelledby="demo-title" data-demo data-demo-active="island">
       <div class="wrap">
@@ -339,24 +453,6 @@
       </div>
     </section>
 
-    <section class="wrap section landing-guides" id="guides" aria-labelledby="guides-title">
-      <div class="section-intro">
-        <h2 id="guides-title" data-copy="guides_title">Get more from Claude Code.</h2>
-        <p data-copy="guides_body">Short guides, tips and news for people who run Claude Code on a Mac and follow it from an iPhone.</p>
-        <p class="guide-links">
-          <a class="text-link" href="/guides/tips/" data-href-es="/es/guias/trucos/" data-copy="guides_tips">20 quick tips</a>
-          <a class="text-link" href="/guides/ways-to-use/" data-href-es="/es/guias/formas-de-uso/" data-copy="guides_uses">Ways to use it</a>
-          <a class="text-link" href="/news/" data-href-es="/es/noticias/" data-copy="guides_news">News</a>
-        </p>
-      </div>
-      <ul class="guide-list">
-        <li><a href="/guides/know-when-claude-code-is-waiting/" data-href-es="/es/guias/saber-cuando-claude-code-te-espera/"><h3 data-copy="guide_waiting">How to know when Claude Code is waiting for you</h3><p data-copy="guide_waiting_body">A macOS alert, a phone push or an iPhone on your desk: which one to use and when.</p></a></li>
-        <li><a href="/guides/claude-code-usage-limits/" data-href-es="/es/guias/limites-de-uso-de-claude-code/"><h3 data-copy="guide_limits">Claude Code usage limits: the two clocks behind them</h3><p data-copy="guide_limits_body">When each limit resets, how to see what you have left and how to make it last.</p></a></li>
-        <li><a href="/guides/claude-code-permission-modes/" data-href-es="/es/guias/modos-de-permiso-de-claude-code/"><h3 data-copy="guide_permissions">Permission modes, and what your phone can’t approve</h3><p data-copy="guide_permissions_body">Why a prompt sent from the iPhone can be denied, and the short list of rules that fixes it.</p></a></li>
-        <li><a href="/guides/" data-href-es="/es/guias/"><h3 data-copy="guides_all">See all the guides</h3></a></li>
-      </ul>
-    </section>
-
     <section class="wrap section download" id="download" aria-labelledby="download-title">
       <div>
         <h2 id="download-title" data-copy="download_title">Take Claude Code with you.</h2>
@@ -383,7 +479,7 @@
         <a href="/terms.html" data-copy="terms">Terms</a>
         <a href="/support.html" data-copy="support">Support</a>
         <a href="/guides/" data-href-es="/es/guias/" data-copy="guides">Guides</a>
-        <a href="/news/" data-href-es="/es/noticias/" data-copy="guides_news">News</a>
+        <a href="/news/" data-href-es="/es/noticias/" data-copy="news">News</a>
       </nav>
     </div>
   </footer>

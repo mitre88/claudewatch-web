@@ -59,7 +59,6 @@ globalThis.CW_LANDING_COPY = {
     "remote_alt": "Pantalla remota con comandos rápidos y un campo de prompt",
     "copied": "Copiado",
     "copy_error": "Selecciona y copia el comando manualmente.",
-    "demo_nav": "Demo",
     "demo_cta": "Probar la demo",
     "demo_title": "Prueba un flujo de trabajo de Claude Code.",
     "demo_body": "Mira qué pasa cuando Claude necesita una respuesta, simula el envío de un prompt o cambia entre las pantallas de iPhone Duo.",
@@ -109,18 +108,9 @@ globalThis.CW_LANDING_COPY = {
     "meta_title": "ClaudeWatch | Sigue Claude Code desde tu iPhone",
     "meta_description": "Sigue tus sesiones de Claude Code en iPhone o iPhone Duo. Mira su estado en Dynamic Island y manda mensajes a tu Mac por tu red Wi-Fi.",
     "guides": "Guías",
-    "guides_title": "Sácale más a Claude Code.",
-    "guides_body": "Guías cortas, trucos y noticias para quienes usan Claude Code en una Mac y lo siguen desde un iPhone.",
-    "guides_tips": "20 trucos rápidos",
-    "guides_uses": "Formas de uso",
-    "guides_news": "Noticias",
-    "guide_waiting": "Cómo saber cuándo Claude Code te está esperando",
-    "guide_waiting_body": "Un aviso de macOS, un push en el teléfono o el iPhone en tu escritorio: cuál usar y cuándo.",
-    "guide_limits": "Límites de uso de Claude Code: los dos relojes que los controlan",
-    "guide_limits_body": "Cuándo se reinicia cada límite, cómo ver lo que te queda y cómo hacer que rinda.",
-    "guide_permissions": "Modos de permiso y lo que tu teléfono no puede aprobar",
-    "guide_permissions_body": "Por qué puede rechazarse un mensaje enviado desde el iPhone y la lista corta de reglas que lo resuelve.",
-    "guides_all": "Ver todas las guías"
+    "tips": "Trucos",
+    "news": "Noticias",
+    "hero_read": "20 trucos de Claude Code para usar hoy"
   },
   "fr": {
     "skip": "Aller au contenu",
@@ -182,7 +172,6 @@ globalThis.CW_LANDING_COPY = {
     "remote_alt": "Écran à distance avec des commandes rapides et un champ de prompt",
     "copied": "Copié",
     "copy_error": "Sélectionnez et copiez la commande manuellement.",
-    "demo_nav": "Démo",
     "demo_cta": "Essayer la démo",
     "demo_title": "Essayez un flux de travail Claude Code.",
     "demo_body": "Voyez ce qui se passe lorsque Claude a besoin de vous, envoyez un suivi d’exemple ou passez d’une disposition iPhone Duo à l’autre.",
@@ -232,17 +221,8 @@ globalThis.CW_LANDING_COPY = {
     "meta_title": "ClaudeWatch | Suivez Claude Code depuis votre iPhone",
     "meta_description": "Suivez vos sessions Claude Code sur iPhone ou iPhone Duo. Voyez leur état dans Dynamic Island et envoyez des prompts à votre Mac en Wi-Fi local.",
     "guides": "Guides",
-    "guides_title": "Tirez le meilleur de Claude Code.",
-    "guides_body": "Des guides courts, des astuces et des actualités, en anglais, pour suivre depuis un iPhone le travail de Claude Code sur votre Mac.",
-    "guides_tips": "20 astuces rapides",
-    "guides_uses": "Idées d’utilisation",
-    "guides_news": "Actualités",
-    "guide_waiting": "Savoir quand Claude Code vous attend",
-    "guide_waiting_body": "Une alerte macOS, une notification push ou un iPhone sur le bureau : lequel choisir, et quand.",
-    "guide_limits": "Les limites d’utilisation de Claude Code : deux horloges",
-    "guide_limits_body": "Quand chaque limite se réinitialise, comment voir ce qu’il reste et comment le faire durer.",
-    "guide_permissions": "Les modes d’autorisation, et ce que votre téléphone ne peut pas approuver",
-    "guide_permissions_body": "Pourquoi un prompt envoyé depuis l’iPhone peut être refusé, et les quelques règles qui corrigent cela.",
-    "guides_all": "Voir tous les guides"
+    "tips": "Astuces",
+    "news": "Actualités",
+    "hero_read": "20 astuces Claude Code à essayer (en anglais)"
   }
 };
