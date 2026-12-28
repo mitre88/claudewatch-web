@@ -4,6 +4,19 @@
   "outputDirectory": ".",
   "routes": [
     {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.claudemonitor.app"
+        }
+      ],
+      "headers": {
+        "Location": "https://claudemonitor.app/$1"
+      },
+      "status": 308
+    },
+    {
       "src": "/",
       "dest": "/index.html"
     },
@@ -18,9 +31,31 @@
     {
       "src": "/terms",
       "dest": "/terms.html"
+    },
+    {
+      "src": "/(privacy|support|terms)\\.html",
+      "headers": {
+        "Location": "/$1"
+      },
+      "status": 308
     }
   ],
   "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "claudewatch-web.vercel.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
     {
       "source": "/(.*)",
       "headers": [
