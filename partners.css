@@ -1,0 +1,22 @@
+/* Partner links follow the existing footer, including on narrow screens. */
+.partner-sites {
+  border-top: 1px solid var(--rule, var(--border));
+  padding-top: 1rem;
+  font-size: .9375rem;
+  min-width: 0;
+}
+.partner-sites h2 { margin: 0; font-size: 1rem; line-height: 1.5; color: inherit; }
+.partner-sites ul { margin: .375rem 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 1.25rem; list-style: none; }
+.partner-sites a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.partner-sites a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.footer-shell > :is(.partner-sites, [data-partners]) { flex: 1 0 100%; min-width: 0; }
+.footer [data-partners] { margin-top: 1.25rem; }
+.partner-sites a { color: var(--muted, var(--text-sec)); }
+.partner-sites a:hover { color: var(--text); }
+.partner-sites .advertise { color: var(--accent); font-weight: 700; }

@@ -74,6 +74,7 @@ content.addEventListener('click', async (event) => {
 
 function showLanguage(language) {
   document.documentElement.lang = language;
+  globalThis.showPartners?.(language);
   languagePicker.value = language;
   showContent(language);
 
