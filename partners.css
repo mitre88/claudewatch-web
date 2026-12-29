@@ -7,16 +7,77 @@
 }
 .partner-sites h2 { margin: 0; font-size: 1rem; line-height: 1.5; color: inherit; }
 .partner-sites ul { margin: .375rem 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 1.25rem; list-style: none; }
-.partner-sites a {
+.partner-sites li a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   text-decoration: underline;
   text-underline-offset: .2em;
 }
-.partner-sites a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.partner-sites li a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .footer-shell > :is(.partner-sites, [data-partners]) { flex: 1 0 100%; min-width: 0; }
 .footer [data-partners] { margin-top: 1.25rem; }
-.partner-sites a { color: var(--muted, var(--text-sec)); }
-.partner-sites a:hover { color: var(--text); }
-.partner-sites .advertise { color: var(--accent); font-weight: 700; }
+.partner-sites li a { color: var(--muted, var(--text-sec)); }
+.partner-sites li a:hover { color: var(--text); }
+
+.partner-sites { container: partners / inline-size; }
+
+/* The whole example is a single email link. */
+.partner-sites a.partner-invitation {
+  --ad-bg: #ffbf91;
+  --ad-ink: #251f1d;
+  --ad-pop: #ff8747;
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 1.5rem 0 0;
+  padding: 1.25rem 2rem 1.25rem 1.25rem;
+  color: var(--ad-ink);
+  background: var(--ad-bg);
+  border-radius: 12px;
+  text-align: start;
+  text-decoration: none;
+  line-height: 1.35;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+.partner-sites a.partner-invitation:hover { color: var(--ad-ink); text-decoration: none; }
+.partner-sites a.partner-invitation:focus-visible { outline: 3px solid currentColor; outline-offset: -6px; }
+.ad-window { flex: none; display: block; width: 21%; max-width: 13rem; height: auto; }
+.ad-message { flex: 1; min-width: 0; display: block; }
+.ad-kicker { display: block; font-size: .69rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.ad-heading { display: block; font-size: clamp(1.75rem, 3vw, 2.65rem); line-height: 1.13; font-weight: 800; letter-spacing: -.035em; margin-block: .32rem; text-wrap: balance; }
+.ad-copy { display: block; font-size: 1rem; text-wrap: pretty; }
+.ad-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .7rem;
+  min-height: 46px;
+  padding: .7rem 1.15rem;
+  box-sizing: border-box;
+  max-width: 32%;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.35;
+  border-radius: 7px;
+  color: white;
+  background: var(--ad-ink);
+  text-align: center;
+}
+.ad-cta svg { flex: none; }
+.partner-invitation:hover .ad-cta, .partner-invitation:focus-visible .ad-cta { text-decoration: underline; text-underline-offset: .2em; }
+@container partners (max-width: 740px) {
+  .partner-sites a.partner-invitation { flex-wrap: wrap; gap: 1rem; padding: 1.25rem; }
+  .ad-window { order: 1; width: 29%; max-width: 10rem; }
+  .ad-message { flex: 1 1 50%; }
+  .ad-cta { order: 2; width: 100%; max-width: none; }
+}
+@container partners (max-width: 380px) {
+  .partner-sites a.partner-invitation { gap: .85rem; padding: 1rem; }
+  .ad-window { width: 31%; }
+  .ad-heading { font-size: 1.575rem; }
+  .ad-copy { font-size: .925rem; }
+}
