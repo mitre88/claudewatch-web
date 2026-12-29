@@ -78,6 +78,9 @@ for url, (file, page) in pages.items():
     if len(blocks) != 1 + text.count('<template data-partners-lang='):
         say("missing or duplicate partner footer")
     for block in blocks:
+        banner = re.search(r'<a class="partner-invitation" href="mailto:.*?</a>', block, re.S)
+        if not banner or not all(f'class="{part}"' in banner[0] for part in ("ad-window", "ad-heading", "ad-copy", "ad-cta")):
+            say("missing illustration, message or action in the advertising banner")
         links = [urlsplit(href) for href in Page(block).links]
         if len(links) != 9 or {link.hostname for link in links[:-1] if link.scheme == "https"} != PARTNERS:
             say("expected one link to each partner site")
