@@ -5,12 +5,17 @@ import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://claudemonitor.app"
 SKIP = {"tools", "content", ".claude", ".git", ".playwright-mcp", ".vercel"}
 VOID = {"meta", "link", "br", "img", "input", "source", "hr"}
 problems = []
+PARTNERS = {
+    'gtavi.page', 'veracruzdocente.com', 'robotikum.app', 'anatomiaen3d.com',
+    'zootomia.com', 'nextechia.dev', 'dronesim.app', 'mirofish.page',
+}
 
 
 class Page(HTMLParser):
@@ -69,6 +74,16 @@ titles, descriptions = {}, {}
 for url, (file, page) in pages.items():
     text = file.read_text(encoding="utf-8")
     say = lambda message: problems.append(f"{url}: {message}")
+    blocks = re.findall(r'(?s)<section class="partner-sites".*?</section>', text)
+    if len(blocks) != 1 + text.count('<template data-partners-lang='):
+        say("missing or duplicate partner footer")
+    for block in blocks:
+        links = [urlsplit(href) for href in Page(block).links]
+        if len(links) != 9 or {link.hostname for link in links[:-1] if link.scheme == "https"} != PARTNERS:
+            say("expected one link to each partner site")
+        elif (links[-1].scheme != "mailto" or links[-1].path != "bedr10_capacitacion@hotmail.com"
+              or urlsplit(SITE).hostname not in parse_qs(links[-1].query).get("subject", [""])[0]):
+            say("missing advertising contact or site name in subject")
     if page.h.count(1) != 1:
         say(f"{page.h.count(1)} h1 headings")
     if url not in ("/support", "/privacy", "/terms") and any(b - a > 1 for a, b in zip(page.h, page.h[1:])):

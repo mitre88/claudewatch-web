@@ -11,6 +11,7 @@ import math
 import re
 from datetime import date
 from pathlib import Path
+from urllib.parse import quote
 from xml.sax.saxutils import escape as xml
 
 import mdlite
@@ -96,6 +97,56 @@ HOME_LEAD, HOME_LIST = "waiting", ("prompts", "claude-md", "stuck", "autonomy", 
 DAILY_TIPS = (1, 5, 8, 11, 12, 14, 18)  # one for each day of the week, all with something to copy
 
 
+PARTNER_COPY = {
+    "es": ["Webs amigas", "Anúnciate aquí", "Publicidad en "],
+    "en": ["Partner sites", "Advertise here", "Advertising on "],
+    "fr": ["Sites amis", "Annoncez ici", "Publicité sur "],
+}
+
+
+def partner_sites(lang):
+    title, label, subject = PARTNER_COPY[lang]
+    app = 'es' if lang == 'es' else 'en'
+    links = [
+        ('GTA VI · La Guía Definitiva', 'https://gtavi.page/' + lang, lang),
+        ('Veracruz Docente', 'https://veracruzdocente.com/', 'es'),
+        ('Robotikum', 'https://robotikum.app/' + lang, lang),
+        ('Soma Atlas 3D', 'https://anatomiaen3d.com/' + lang, lang),
+        ('Zootomía', 'https://zootomia.com/' + lang, lang),
+        ('NextechIA', 'https://nextechia.dev/' + ('' if lang == 'es' else '?lang=' + lang), lang),
+        ('DroneSim', 'https://dronesim.app/' + lang, lang),
+        ('MiroFish', 'https://mirofish.page/' + ('' if app == 'es' else 'en'), app),
+    ]
+    items = "\n".join(
+        f'<li><a href="{url}" hreflang="{locale}" target="_blank" rel="noopener" translate="no">{name}</a></li>'
+        for name, url, locale in links
+    )
+    mail = 'mailto:bedr10_capacitacion@hotmail.com?subject=' + quote(subject + SITE.removeprefix('https://'))
+    return f"""<section class="partner-sites" aria-label="{title}">
+<h2>{title}</h2>
+<ul>
+{items}
+</ul>
+<a class="advertise" href="{mail}">{label}</a>
+</section>"""
+
+
+def switchable_partners(lang):
+    """Only the root and help pages can change language without navigating."""
+    alternates = "".join(
+        f'<template data-partners-lang="{other}">{partner_sites(other)}</template>'
+        for other in LANDINGS if other != lang
+    )
+    return f'<div data-partners="{lang}">{partner_sites(lang)}</div>{alternates}'
+
+
+def update_partners(page, content):
+    page, count = re.subn(r"(?s)<!-- build:partners -->.*?<!-- /build:partners -->",
+                          lambda _: f"<!-- build:partners -->\n{content}\n<!-- /build:partners -->", page)
+    assert count == 1, "Expected one partner block"
+    return page
+
+
 def esc(text):
     return html.escape(text, quote=True)
 
@@ -177,6 +228,7 @@ def shell(lang, active, title, description, path, pair, image, main, graph, kind
   {head_tags(title, description, path, lang, image, alternates, kind, extra)}
   <link rel="stylesheet" href="/landing.css">
   <link rel="stylesheet" href="/guides.css">
+  <link rel="stylesheet" href="/partners.css">
   <script defer src="/_vercel/insights/script.js"></script>
   <script defer src="/_vercel/speed-insights/script.js"></script>
   <script defer src="/guides.js"></script>
@@ -212,6 +264,7 @@ def shell(lang, active, title, description, path, pair, image, main, graph, kind
         <a href="/privacy">{t["privacy"]}</a>
         <a href="/terms">{t["terms"]}</a>
       </nav>
+      {partner_sites(lang)}
     </div>
   </footer>
 </body>
@@ -532,6 +585,7 @@ def landing(lang, source, copy):
         video("island", "demo-island"), video("duo", "demo-duo"), ORG]
     page, count = re.subn(r"(?s)<!-- build:content -->.*?<!-- /build:content -->", lambda _: home_content(lang), page)
     assert count == 1, "index.html needs one build:content block"
+    page = update_partners(page, switchable_partners(lang) if lang == "en" else partner_sites(lang))
     block = head_tags(title, description, LANDINGS[lang], lang, f"{lang}-home", LANDINGS) + "\n  " + json_ld(graph)
     return re.sub(r"(?s)<!-- build:seo -->.*?<!-- /build:seo -->", lambda _: f"<!-- build:seo -->\n  {block}\n  <!-- /build:seo -->", page)
 
@@ -606,6 +660,10 @@ def main():
     copy = json.loads(raw[raw.index("{"):raw.rindex("}") + 1])
     for lang, path in LANDINGS.items():
         write("/index.html" if lang == "en" else path, landing(lang, source, copy))
+
+    for name in ("support.html", "privacy.html", "terms.html"):
+        file = ROOT / name
+        file.write_text(update_partners(file.read_text(encoding="utf-8"), switchable_partners("es")), encoding="utf-8")
 
     groups = [(LANDINGS, latest), (HUBS, latest), (NEWS, newest)] + sorted(groups, key=lambda g: g[0]["en"])
     groups += [({"en": p}, d) for p, d in (("/support", "2026-12-19"), ("/privacy", ""), ("/terms", ""))]

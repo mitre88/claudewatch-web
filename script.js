@@ -455,6 +455,7 @@ function setLanguage(lang) {
   });
 
   document.documentElement.lang = lang;
+  globalThis.showPartners?.(lang);
 
   // Re-run typing animation with translated text
   if (t.hero_tagline) {
