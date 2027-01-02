@@ -1,6 +1,6 @@
 const translations = globalThis.CW_LANDING_COPY ?? {};
 const languagePicker = document.querySelector('#language');
-// /es/ and /fr/ are prebuilt pages. They keep their own language and link to the others.
+// /es/ and /fr/ are prebuilt pages that keep their own language. The main page follows the visitor's on load.
 const pageLanguage = document.documentElement.dataset.locale;
 const languageHome = { en: '/', es: '/es/', fr: '/fr/' };
 const translatable = [
@@ -103,16 +103,22 @@ if (Object.keys(translations).length) {
     showLanguage(initialLanguage());
   }
   languagePicker.addEventListener('change', () => {
+    const language = languagePicker.value;
     try {
-      localStorage.setItem('cw_lang', languagePicker.value);
+      localStorage.setItem('cw_lang', language);
     } catch {
-      // The current page still uses the chosen language when storage is disabled.
+      // The chosen page still opens when storage is disabled.
     }
-    if (pageLanguage) {
-      location.href = languageHome[languagePicker.value];
-    } else {
-      showLanguage(languagePicker.value);
+    if (!pageLanguage && language === 'en') {
+      // Already at the English address. Reloading it would detect the language again.
+      showLanguage(language);
+      return;
     }
+    location.href = languageHome[language];
+  });
+  // Going back can restore the picker as it was left, so match it to the page again.
+  addEventListener('pageshow', () => {
+    languagePicker.value = document.documentElement.lang;
   });
 }
 

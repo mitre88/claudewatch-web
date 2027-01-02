@@ -168,7 +168,7 @@ def partner_sites(lang):
 
 
 def switchable_partners(lang):
-    """Only the root and help pages can change language without navigating."""
+    """Only the root, on load, and the help pages can change language without navigating."""
     alternates = "".join(
         f'<template data-partners-lang="{other}">{partner_sites(other)}</template>'
         for other in LANDINGS if other != lang
@@ -571,7 +571,7 @@ def content_block(lang):
 
 
 def home_content(lang):
-    """The main address is in English and switches language in place, so it carries the other two as templates."""
+    """The main address is in English and adapts to the visitor's language on load, so it carries the other two as templates."""
     others = "".join(f'\n      <template data-content-lang="{l}">{content_block(l)}</template>' for l in LANDINGS if l != "en") if lang == "en" else ""
     return f"""<!-- build:content -->
     <section class="home-content" id="guides" aria-label="{HOME[lang]["links"][0]}">
